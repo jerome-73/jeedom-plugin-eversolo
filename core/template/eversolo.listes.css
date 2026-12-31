@@ -1,0 +1,154 @@
+/* Listes de la tuile template (fenêtre modale) : mêmes couleurs que la tuile, tout est préfixé « evs- ».
+   --evs-sur-accent : texte posé sur la couleur d'accent, foncé quand elle est claire */
+.evs-modale { --evs-carte: #FFFFFF; --evs-barre: #F1F3F6; --evs-ligne: #E4E7EB; --evs-encre: #1F2933; --evs-doux: #52606D; --evs-accent: #1D4ED8; --evs-accent-doux: #DBEAFE; --evs-sur-accent: #FFFFFF; }
+.evs-modale.evs-c-ambre { --evs-accent: #C2410C; --evs-accent-doux: #FFEDD5; }
+.evs-modale.evs-c-ocean { --evs-accent: #1D4ED8; --evs-accent-doux: #DBEAFE; }
+.evs-modale.evs-c-foret { --evs-accent: #15803D; --evs-accent-doux: #DCFCE7; }
+.evs-modale.evs-c-framboise { --evs-accent: #BE185D; --evs-accent-doux: #FCE7F3; }
+.evs-modale.evs-nuit.evs-sombre { --evs-carte: #171A20; --evs-barre: #22262E; --evs-ligne: #2C313A; --evs-encre: #E6E8EB; --evs-doux: #A3ACB9; --evs-sur-accent: #111318; }
+.evs-modale.evs-nuit.evs-sombre.evs-c-ambre { --evs-accent: #F59E0B; --evs-accent-doux: #2A2112; }
+.evs-modale.evs-nuit.evs-sombre.evs-c-ocean { --evs-accent: #60A5FA; --evs-accent-doux: #14202F; }
+.evs-modale.evs-nuit.evs-sombre.evs-c-foret { --evs-accent: #4ADE80; --evs-accent-doux: #13241A; }
+.evs-modale.evs-nuit.evs-sombre.evs-c-framboise { --evs-accent: #F472B6; --evs-accent-doux: #2A1621; }
+
+.evs-modale { background: var(--evs-carte); color: var(--evs-encre); border-radius: 0; padding: 14px 16px 16px; min-height: 100%; box-sizing: border-box; text-align: left; font-size: 14px; line-height: 1.35; }
+.evs-modale * { box-sizing: border-box; }
+.evs-modale .evs-message { font-size: 13px; color: var(--evs-doux); padding: 8px 2px; }
+.evs-modale .evs-liste { display: flex; flex-direction: column; }
+.evs-modale .evs-liste-ligne { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 2px; border-bottom: 1px solid var(--evs-ligne); }
+.evs-modale .evs-liste-ligne:last-child { border-bottom: none; }
+.evs-modale .evs-liste-num { width: 24px; flex: none; text-align: right; font-size: 12px; color: var(--evs-doux); font-variant-numeric: tabular-nums; }
+.evs-modale .evs-liste-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.evs-modale .evs-liste-texte b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-modale .evs-liste-texte small { font-size: 12px; color: var(--evs-doux); }
+.evs-modale .evs-liste-duree { font-size: 12px; color: var(--evs-doux); font-variant-numeric: tabular-nums; }
+.evs-modale .evs-albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.evs-modale .evs-album { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.evs-modale .evs-album b { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-modale .evs-album small { font-size: 11px; color: var(--evs-doux); }
+.evs-modale .evs-entrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.evs-modale .evs-entrees button { height: 72px !important; margin: 0 !important; border-radius: 12px !important; border: 1px solid var(--evs-ligne) !important; background: transparent !important; box-shadow: none !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--evs-doux) !important; padding: 0 6px !important; text-align: center; cursor: pointer; }
+.evs-modale .evs-entrees button i { font-size: 22px; }
+.evs-modale .evs-entrees button[aria-pressed="true"] { border: 2px solid var(--evs-accent) !important; background: var(--evs-accent-doux) !important; color: var(--evs-encre) !important; }
+.evs-modale .evs-entrees button:focus-visible { outline: 2px solid var(--evs-accent); outline-offset: 2px; }
+.evs-modale .evs-entrees button img { width: 30px; height: 30px; border-radius: 7px; object-fit: contain; }
+/* Styles de VU-mètres et de spectre : l'aperçu de l'écran du lecteur remplit le bouton, sans texte (nom en infobulle) */
+.evs-modale .evs-entrees.evs-apercus button { height: 64px !important; padding: 4px !important; }
+.evs-modale .evs-entrees.evs-apercus button img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; }
+/* Styles de la pochette : dessins du plugin, toujours vus en entier */
+.evs-modale [data-evs-styles="pochette"] .evs-apercus button img { height: auto; max-height: 100%; }
+.evs-modale .evs-entrees.evs-apercus button span { display: none; }
+/* Thèmes de la molette : image du lecteur entière (contain) et nom du thème dessous */
+.evs-modale .evs-entrees.evs-themes button { height: 92px !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.evs-modale .evs-entrees.evs-themes button img { width: auto; height: 58px; max-width: 100%; object-fit: contain; border-radius: 8px; }
+.evs-modale .evs-entrees.evs-themes button span { display: block; font-size: 12px; line-height: 14px; }
+/* Thèmes de la molette sur quatre colonnes ; numéro du thème (ou « Off ») en haut à gauche, à la place du nom */
+.evs-modale .evs-entrees.evs-apercus.evs-numeros { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px; }
+.evs-modale .evs-entrees.evs-numeros button { position: relative; min-width: 0 !important; height: 68px !important; }
+.evs-modale .evs-entrees.evs-numeros button img { height: 54px; max-width: 72%; }
+.evs-modale .evs-entrees.evs-numeros .evs-coin { position: absolute; top: 4px; left: 7px; font-size: 11.5px; font-weight: 700; line-height: 14px; }
+.evs-modale .evs-entrees button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-modale .evs-section { font-size: 12px; font-weight: 600; color: var(--evs-doux); margin: 14px 0 8px; }
+.evs-modale .evs-section:first-child { margin-top: 0; }
+.evs-modale [data-evs-styles] > .evs-section:first-child { margin-top: 14px; }
+.evs-modale .evs-liste-image { width: 40px; height: 40px; flex: none; border-radius: 6px; object-fit: cover; background: var(--evs-accent-doux); }
+/* Téléphone : boutons un peu plus petits pour en mettre trois par ligne */
+@media (max-width: 430px) {
+  .evs-modale { padding: 12px; }
+  .evs-modale .evs-entrees { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .evs-modale .evs-entrees button { height: 66px !important; font-size: 11px; }
+}
+/* Icônes du sprite du plugin (prises, écran, modes de lecture) */
+.evs-modale .evs-entrees button svg.evs-ico { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.evs-modale .evs-entrees button[aria-pressed="true"] svg.evs-ico { color: var(--evs-accent); }
+/* Version mobile : la fenêtre prend la largeur de ses choix (3 colonnes au plus), sans s'étirer */
+.evs-modale.evs-modale-mobile { width: max-content; max-width: 92vw; min-height: 0 !important; }
+.evs-modale-mobile .evs-entrees.evs-cols-1 { grid-template-columns: 96px; }
+.evs-modale-mobile .evs-entrees.evs-cols-2 { grid-template-columns: repeat(2, 96px); }
+.evs-modale-mobile .evs-entrees.evs-cols-3 { grid-template-columns: repeat(3, 96px); }
+.evs-modale-mobile .evs-liste, .evs-modale-mobile .evs-albums, .evs-modale-mobile .evs-message { width: min(560px, 88vw); }
+.evs-modale-mobile.evs-mob-large .evs-liste, .evs-modale-mobile.evs-mob-large .evs-albums, .evs-modale-mobile.evs-mob-large .evs-message { width: auto; }
+.evs-modale-mobile.evs-mob-large { max-width: none; }
+.evs-modale-mobile.evs-mob-large .evs-entrees { justify-content: center; }
+
+[data-evs-styles][hidden] { display: none !important; }
+
+/* Roue d'attente : bouton dont la commande est en cours (changement d'écran ou de style) */
+.evs-modale .evs-entrees button.evs-attente { position: relative; }
+.evs-modale .evs-entrees button.evs-attente > * { opacity: .35; }
+.evs-modale .evs-entrees button.evs-attente::after { content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--evs-ligne); border-top-color: var(--evs-accent); background: var(--evs-carte); animation: evs-tourne .8s linear infinite; }
+@keyframes evs-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .evs-modale .evs-entrees button.evs-attente::after { animation-duration: 2.4s; } }
+
+/* Playlists de l'appareil : lignes cliquables (pochette, nom, nombre de morceaux, icône lecture) */
+.evs-modale .evs-liste-choix .evs-liste-ligne { width: 100%; background: transparent !important; border: none; border-bottom: 1px solid var(--evs-ligne); box-shadow: none !important; margin: 0 !important; font: inherit; color: var(--evs-encre) !important; text-align: left; cursor: pointer; border-radius: 0 !important; border-top: none !important; border-left: none !important; border-right: none !important; }
+.evs-modale .evs-liste-choix .evs-liste-ligne:hover { background: var(--evs-accent-doux) !important; }
+.evs-modale .evs-liste-choix .evs-liste-ligne:focus-visible { outline: 2px solid var(--evs-accent); outline-offset: -2px; }
+.evs-modale .evs-liste-icone { display: flex; align-items: center; justify-content: center; color: var(--evs-accent); font-size: 18px; }
+.evs-modale .evs-liste-lancer { color: var(--evs-accent); font-size: 14px; flex: none; padding: 0 6px; }
+.evs-modale .evs-liste-choix .evs-liste-ligne.evs-attente { position: relative; }
+.evs-modale .evs-liste-choix .evs-liste-ligne.evs-attente > * { opacity: .35; }
+.evs-modale .evs-liste-choix .evs-liste-ligne.evs-attente::after { content: ''; position: absolute; top: 50%; right: 8px; width: 20px; height: 20px; margin-top: -10px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--evs-ligne); border-top-color: var(--evs-accent); background: var(--evs-carte); animation: evs-tourne .8s linear infinite; }
+/* « À suivre » : cœur et « + » à droite de chaque titre, puis choix de la playlist à la place de la liste */
+.evs-modale .evs-file .evs-file-rang { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--evs-ligne); }
+.evs-modale .evs-file .evs-file-rang:last-child { border-bottom: none; }
+.evs-modale .evs-file .evs-file-rang > .evs-liste-ligne { flex: 1; width: auto; min-width: 0; border-bottom: none; }
+.evs-modale-mobile .evs-file { width: min(560px, 88vw); }
+.evs-modale-mobile.evs-mob-large .evs-file { width: auto; }
+/* Couleurs de la molette : pastille ronde de la teinte (ou du dégradé) annoncée par le lecteur */
+.evs-modale .evs-pastille { display: block; width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+/* Fenêtre Écran en deux colonnes : écran à gauche, molette à droite (séparées par un filet) ; une seule sous 700 px */
+.evs-modale .evs-colonnes { display: grid; grid-template-columns: minmax(0, 456fr) minmax(0, 392fr); gap: 24px; align-items: start; }
+.evs-modale .evs-colonne-molette { border-left: 1px solid var(--evs-ligne); padding-left: 24px; }
+@media (max-width: 700px) {
+  .evs-modale .evs-colonnes { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .evs-modale .evs-colonne-molette { border-left: 0; padding-left: 0; margin-top: 18px; }
+}
+/* « i » d'aide à côté d'un titre de section ; la bulle s'ouvre au survol, ou à l'appui (focus) sur mobile */
+.evs-modale .evs-section { position: relative; }
+.evs-modale .evs-info { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; border: 1px solid var(--evs-doux); color: var(--evs-doux); font-style: italic; font-weight: 700; font-size: 11px; line-height: 1; cursor: help; vertical-align: 1px; position: relative; outline: none; }
+.evs-modale .evs-info:hover, .evs-modale .evs-info:focus { border-color: var(--evs-accent); color: var(--evs-accent); }
+.evs-modale .evs-bulle { display: none; position: absolute; z-index: 20; top: 22px; left: -8px; width: max-content; max-width: min(320px, 80vw); padding: 8px 10px; border-radius: 8px; background: var(--evs-encre); color: var(--evs-carte); font-style: normal; font-weight: 400; font-size: 12px; line-height: 1.4; font-family: inherit; text-align: left; white-space: normal; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.evs-modale .evs-info:hover .evs-bulle, .evs-modale .evs-info:focus .evs-bulle, .evs-modale .evs-info:focus-within .evs-bulle { display: block; }
+/* Colonne de droite (molette) : la bulle s'ouvre vers la gauche pour rester dans la fenêtre */
+.evs-modale .evs-colonne-molette .evs-bulle { left: auto; right: -8px; }
+/* Services non installés : grisés et non cliquables */
+.evs-modale .evs-entrees.evs-non-installes button[disabled] { opacity: .45; filter: grayscale(1); cursor: not-allowed; pointer-events: none; }
+/* Repli d'icône (image du lecteur indisponible) et pastille « mise à jour » */
+.evs-modale .evs-entrees button { position: relative; }
+.evs-modale .evs-repli { display: contents; }
+.evs-modale .evs-repli[hidden] { display: none; }
+.evs-modale .evs-badge-maj { position: absolute; top: 4px; right: 4px; padding: 1px 5px; border-radius: 6px; background: #D97706; color: #FFFFFF; font-size: 9px; font-style: normal; font-weight: 700; line-height: 13px; text-transform: none; }
+/* Choix masqués avec le thème « Off » de la molette (les boutons ont un display forcé) */
+.evs-modale [data-evs-cache-off][hidden] { display: none !important; }
+/* Services intégrés affichés sans action (aucun appel connu ne les ouvre sur le lecteur) */
+.evs-modale .evs-entrees button[data-evs-sans-action] { cursor: default; }
+
+/* Fenêtre « Écran de veille » */
+.evs-modale .evs-veille, .evs-modale-std .evs-veille { display: flex; flex-direction: column; }
+.evs-modale .evs-veille-l, .evs-modale-std .evs-veille-l { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 4px 2px; border-bottom: 1px solid var(--evs-ligne, rgba(128,128,128,.35)); }
+.evs-modale .evs-veille-l > span, .evs-modale-std .evs-veille-l > span { min-width: 0; flex: 1 1 auto; }
+.evs-modale .evs-veille [disabled], .evs-modale-std .evs-veille [disabled] { opacity: .55; cursor: default; }
+.evs-modale .evs-veille-etat, .evs-modale-std .evs-veille-etat { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: var(--evs-doux, #888); }
+/* Bouton « Écran de veille » : toujours au début d'une nouvelle rangée, sous « Allumé » */
+.evs-modale .evs-entrees > [data-evs-ouvre="veille"] { grid-column: 1; }
+.evs-modale-std [data-evs-ouvre="veille"] { display: block; width: max-content; }
+
+/* Image de la playlist donnée par le lecteur, posée sur l'icône de repli */
+.evs-modale .evs-liste-icone { position: relative; overflow: hidden; }
+.evs-modale .evs-liste-image.evs-liste-sup { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Fenêtre « Ajouter à une playlist » (formulaire de nouvelle playlist, état) et fenêtre du fondu (explication du choix) */
+.evs-modale .evs-pl-creer { display: block; padding: 6px 0 8px; }
+.evs-modale .evs-pl-creer[hidden] { display: none !important; }
+.evs-modale .evs-pl-creer input { display: block; width: 100%; box-sizing: border-box; margin-bottom: 6px; min-width: 0; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--evs-ligne); background: transparent; color: inherit; font: inherit; }
+.evs-modale .evs-pl-etat[hidden] { display: none !important; }
+.evs-modale .evs-fo-aide { margin-top: 12px; }
+
+/* Fenêtres Applications, Connect et Cloud : noms sur deux lignes au besoin (« Spotify Connect »), consigne sous les icônes et bouton « Revenir au lecteur » */
+.evs-modale .evs-entrees.evs-cat-grille button > span:last-child { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; text-align: center; }
+.evs-modale .evs-cat-consigne { margin: 14px 2px 0; font-size: 13px; line-height: 1.45; color: var(--evs-doux); }
+.evs-modale .evs-cat-retour { display: block; width: 100%; box-sizing: border-box; min-height: 40px; margin-top: 12px; padding: 8px 14px; border: 1px solid var(--evs-ligne); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.evs-modale .evs-cat-retour:hover { border-color: var(--evs-accent); color: var(--evs-accent); }
+.evs-modale .evs-cat-retour[hidden] { display: none !important; }
+.evs-modale-mobile .evs-cat-consigne, .evs-modale-mobile .evs-cat-retour { max-width: min(560px, 88vw); }

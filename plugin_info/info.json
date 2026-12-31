@@ -1,0 +1,35 @@
+{
+	"id": "eversolo",
+	"name": "Eversolo",
+	"pluginVersion": "0.2.13",
+	"description": {
+		"fr_FR": "Pilotez vos lecteurs réseau Eversolo (DMP-A6, DMP-A8, DMP-A10, Play...) depuis Jeedom : lecture, volume, sources, sorties, écran et alimentation, en local sur votre réseau."
+	},
+	"licence": "AGPL",
+	"author": "jerome-73",
+	"require": "4.4",
+	"os": {
+		"min": 11,
+		"max": 12.99
+	},
+	"category": "multimedia",
+	"hasDependency": false,
+	"hasOwnDeamon": true,
+	"maxDependancyInstallTime": 0,
+	"changelog": "https://github.com/jerome-73/jeedom-plugin-eversolo/blob/main/docs/fr_FR/changelog.md",
+	"documentation": "https://github.com/jerome-73/jeedom-plugin-eversolo/blob/main/docs/fr_FR/index.md",
+	"changelog_beta": "https://github.com/jerome-73/jeedom-plugin-eversolo/blob/develop/docs/fr_FR/changelog.md",
+	"documentation_beta": "https://github.com/jerome-73/jeedom-plugin-eversolo/blob/develop/docs/fr_FR/index.md",
+	"language": [
+		"fr_FR"
+	],
+	"compatibility": [
+		"smart",
+		"luna",
+		"atlas",
+		"rpi",
+		"docker",
+		"diy",
+		"mobile"
+	]
+}

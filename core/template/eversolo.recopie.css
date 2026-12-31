@@ -1,0 +1,36 @@
+/* Recopie de l'écran du lecteur (fenêtre commune aux affichages template et standard) */
+.evs-rc { --rc-ligne: var(--evs-ligne, rgba(128,128,128,.45)); --rc-accent: var(--evs-accent, #f5a623); --rc-doux: var(--evs-doux, #8a94a6); min-width: 0; }
+.evs-rc * { box-sizing: border-box; min-width: 0; }
+.evs-rc-tete { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.evs-rc-etat { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: rgba(95,211,141,.18); color: #3fae6c; white-space: nowrap; }
+.evs-rc-etat[data-evs-rc-etat="ko"] { background: rgba(255,90,90,.18); color: #e65b5b; }
+.evs-rc-etat[data-evs-rc-etat="att"] { background: rgba(245,166,35,.2); color: #c98312; }
+.evs-rc-ecran { position: relative; width: 100%; aspect-ratio: 2 / 1; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--rc-ligne); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.evs-rc-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; background: #000; pointer-events: none; }
+.evs-rc-doigt { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #f5a623; background: rgba(245,166,35,.25); pointer-events: none; transition: opacity .35s; }
+.evs-rc-doigt[hidden] { display: none; }
+.evs-rc-voile { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; text-align: center; background: rgba(0,0,0,.78); color: #e8ecf3; font-size: 14px; cursor: default; }
+.evs-rc-voile[hidden] { display: none; }
+.evs-rc-voile-bt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.evs-rc-voile-bt .evs-rc-bt[hidden] { display: none; }
+.evs-rc-outils { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.evs-rc-esp { flex: 1 1 0; }
+.evs-rc .evs-rc-bt { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--rc-ligne); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.evs-rc .evs-rc-bt:hover, .evs-rc .evs-rc-bt:focus-visible, .evs-rc .evs-rc-bt[aria-pressed="true"] { border-color: var(--rc-accent); outline: none; }
+.evs-rc .evs-rc-bt svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.evs-rc-texte { display: flex; gap: 8px; margin-top: 10px; }
+.evs-rc-texte[hidden] { display: none; }
+.evs-rc-texte input { flex: 1 1 auto; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--rc-ligne); background: transparent; color: inherit; font: inherit; }
+.evs-rc-aide { margin: 10px 0 0; font-size: 12px; color: var(--rc-doux); }
+/* Plein écran : l'image seule, sur tout l'écran (repli de requestFullscreen, absent sur iPhone) */
+.evs-rc-ecran.evs-rc-plein { position: fixed; inset: 0; z-index: 99999; width: 100vw; height: 100vh; aspect-ratio: auto; border: 0; border-radius: 0; }
+.evs-rc-ecran.evs-rc-plein .evs-rc-video { object-fit: contain; }
+.evs-rc .evs-rc-sortie { display: none; position: absolute; top: 10px; right: 10px; z-index: 3; }
+.evs-rc-ecran.evs-rc-plein .evs-rc-sortie { display: inline-flex; }
+/* Téléphone : boutons sur plusieurs lignes, icônes seules sauf Retour et le volume */
+@media (max-width: 560px) {
+  .evs-rc .evs-rc-bt:not(.evs-rc-court) span { display: none; }
+  .evs-rc .evs-rc-bt:not(.evs-rc-court) { padding: 6px 10px; }
+  .evs-rc-esp { display: none; }
+}
+.evs-rc-diag { margin: 8px 0 0; font-size: 11px; color: var(--rc-doux); overflow-wrap: anywhere; }

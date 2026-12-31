@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "atelier",
+ "nom": "Atelier",
+ "famille": "Américain professionnel",
+ "inspiration": "Inspiration : façades de préamplis à lampes américains, aluminium épais et poignées de rack (type Audio Research).",
+ "description": "Plaque d’aluminium épaisse, boutons presque carrés, deux vumètres à face crème, lettrage étroit en capitales.",
+ "polices": {
+  "titre": {
+   "famille": "Archivo Narrow",
+   "graisse": 700,
+   "taille": "21px",
+   "interlettrage": ".06em",
+   "casse": "uppercase"
+  },
+  "corps": {
+   "famille": "Archivo"
+  },
+  "nombres": {
+   "famille": "Archivo Narrow"
+  }
+ },
+ "formes": {
+  "rayon": "8px",
+  "bouton": "8px",
+  "puce": "6px",
+  "transport": "10px",
+  "lecture": "10px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "linear-gradient(180deg,#1b1b1b,#0e0e0e)",
+  "relief": "inset 0 1px 0 rgba(255,255,255,.07)",
+  "encre": "#F2F2F2",
+  "doux": "#ABABAB",
+  "ligne": "#2a2a2a",
+  "bouton": "#202020",
+  "boutonBord": "#363636",
+  "accent": "#FF4B3A",
+  "surAccent": "#1a0300",
+  "pochette": "#2a1210",
+  "piste": "#2a2a2a",
+  "puceActive": "rgba(255,75,58,.12)",
+  "molette": {
+   "haut": "#e6e6e6",
+   "bas": "#6d6d6d",
+   "bord": "#9a9a9a",
+   "encre": "#111"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu",
+   "fond": "linear-gradient(180deg,#e9e1c6,#c9bf9d)",
+   "echelle": "#2b2b2b",
+   "aiguille": "#111111",
+   "cadre": "#3a3a3a",
+   "zoneRouge": "#c0392b"
+  }
+ },
+ "clair": {
+  "fond": "repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 3px),linear-gradient(180deg,#dadcdd,#c2c5c7)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#111",
+  "doux": "#20262b",
+  "ligne": "#a9adb1",
+  "bouton": "#e9eaeb",
+  "boutonBord": "#9ea3a8",
+  "accent": "#C42318",
+  "surAccent": "#fff",
+  "pochette": "#e8c9c5",
+  "piste": "#b0b4b8",
+  "puceActive": "#f2d9d6",
+  "molette": {
+   "haut": "#fff",
+   "bas": "#8d9297",
+   "bord": "#6f757b",
+   "encre": "#111"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu",
+   "fond": "linear-gradient(180deg,#f2ecd6,#d6cca9)",
+   "echelle": "#2b2b2b",
+   "aiguille": "#111111",
+   "cadre": "#2a2a2a",
+   "zoneRouge": "#c0392b"
+  }
+ },
+ "icones": {
+  "trait": 2.4,
+  "cap": "butt",
+  "cadre": "plate",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": false
+ }
+}

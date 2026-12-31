@@ -1,0 +1,89 @@
+{
+ "format": 1,
+ "id": "epure",
+ "nom": "Épure",
+ "famille": "Moderne",
+ "inspiration": "Inspiration : design fonctionnaliste européen (école Bauhaus, électroménager allemand des années 60), une seule couleur vive.",
+ "description": "Aplats mats sans texture, grands rayons, typographie grotesque grasse, rien de superflu.",
+ "polices": {
+  "titre": {
+   "famille": "Manrope",
+   "graisse": 800,
+   "taille": "20px",
+   "interlettrage": "-.01em",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "Manrope"
+  },
+  "nombres": {
+   "famille": "Manrope"
+  }
+ },
+ "formes": {
+  "rayon": "28px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "#1b1d1a",
+  "relief": "none",
+  "encre": "#EEEDE6",
+  "doux": "#A5A99D",
+  "ligne": "#2c2f2a",
+  "bouton": "#262924",
+  "boutonBord": "transparent",
+  "accent": "#9DB8A0",
+  "surAccent": "#0f1a11",
+  "pochette": "#26332a",
+  "piste": "#2c2f2a",
+  "puceActive": "rgba(157,184,160,.16)",
+  "molette": {
+   "haut": "#3b3f38",
+   "bas": "#161815",
+   "bord": "#4b5047",
+   "encre": "#EEEDE6"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "dot"
+  }
+ },
+ "clair": {
+  "fond": "#EFEBE2",
+  "relief": "none",
+  "encre": "#26261f",
+  "doux": "#5d5e52",
+  "ligne": "#dcd7ca",
+  "bouton": "#e4dfd2",
+  "boutonBord": "transparent",
+  "accent": "#4F6F56",
+  "surAccent": "#f4f2ea",
+  "pochette": "#d9e3d6",
+  "piste": "#d8d3c5",
+  "puceActive": "rgba(79,111,86,.14)",
+  "molette": {
+   "haut": "#f7f4ec",
+   "bas": "#d3cebf",
+   "bord": "#bdb8a8",
+   "encre": "#26261f"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "dot"
+  }
+ },
+ "icones": {
+  "trait": 2.2,
+  "cap": "round",
+  "cadre": "none",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": false
+ }
+}

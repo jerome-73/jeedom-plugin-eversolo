@@ -1,0 +1,187 @@
+/* Style commun des boutons et des curseurs, chargé en dernier dans toutes les fenêtres de la tuile (classe evs-fen).
+   Option « Format des boutons » de l'équipement : evs-f-rond (arrondi, par défaut) ou evs-f-rect (rectangulaire).
+   Les gros boutons (entrées, sorties, écran, services, qualités) gardent leur propre style. Jeedom impose ses angles et ses ombres : d'où les !important. */
+.evs-fen { --b-accent: var(--evs-accent, #337ab7); --b-fond: var(--evs-accent-doux, rgba(51,122,183,.15)); --b-ligne: var(--evs-ligne, rgba(128,128,128,.4)); --b-doux: var(--evs-doux, inherit); --b-encre: var(--evs-encre, inherit); --b-rail: rgba(127,127,127,.4); --b-r: 999px; --b-champ: 18px; }
+.evs-fen.evs-f-rect { --b-r: 4px; --b-champ: 4px; }
+/* La fenêtre prend la hauteur de son contenu (desktop/js/eversolo.taille.js), qui ne doit donc plus remplir la fenêtre */
+.evs-ajuste.evs-ajuste { min-height: 0 !important; }
+/* Version mobile : largeur donnée par window.eversoloLargeurFenetre (eversolo.mobile.js) */
+.evs-fen.evs-mob-large { box-sizing: border-box; }
+.evs-modale-std.evs-mob-large { padding: 12px; }
+/* Affichage standard : une seule couleur d'accent pour toutes les fenêtres */
+.evs-modale-std.evs-fen { --evs-accent: #337ab7; --evs-accent-doux: rgba(51,122,183,.15); }
+
+/* Choix : onglets, filtres, listes ; le choix en cours est cerclé et teinté de la couleur d'accent */
+.evs-fen.evs-fen :is(.evs-rb-og, .evs-rb-pc, .evs-lh-onglets button, .evs-lh-puces button, .evs-reg-onglets button, .evs-st-sous button, .evs-reg-ed-chips button) { border: 1px solid var(--b-ligne) !important; border-radius: var(--b-r) !important; box-shadow: none !important; background: transparent !important; color: var(--b-doux) !important; font-weight: 600; }
+.evs-fen.evs-fen :is(.evs-rb-og, .evs-rb-pc, .evs-lh-onglets button, .evs-lh-puces button, .evs-reg-onglets button, .evs-st-sous button) { box-sizing: border-box; min-height: 34px; margin: 0; padding: 5px 14px; font-size: 13px; line-height: 1.2; }
+/* Bouton « ← Retour » d'une fiche : écarté de la pochette qui suit */
+.evs-fen.evs-fen button.evs-pc-retour { margin-bottom: 10px; }
+.evs-fen.evs-fen .evs-rb-og:not(.evs-rb-lien) { padding-left: 8px; }
+.evs-fen.evs-fen :is(.evs-rb-og.evs-rb-on, .evs-rb-pc[aria-pressed="true"], .evs-lh-onglets button[aria-selected="true"], .evs-lh-puces button[aria-pressed="true"], .evs-reg-onglets button[aria-selected="true"], .evs-st-sous button[aria-selected="true"], .evs-reg-ed-chips button[aria-pressed="true"]) { border-color: var(--b-accent) !important; background: var(--b-fond) !important; color: var(--b-encre) !important; }
+.evs-fen.evs-fen :is(.evs-rb-onglets, .evs-rb-puces, .evs-lh-onglets, .evs-lh-puces) { gap: 6px; }
+.evs-fen.evs-fen .evs-rb-lettres .evs-rb-pc { min-width: 34px; padding: 5px 6px; text-align: center; }
+
+/* Actions : cerclées de la couleur d'accent (le rouge et l'ambre des actions à risque sont gardés) */
+.evs-fen.evs-fen :is(.evs-reg-act button, .evs-reg-pnouveau button, .evs-reg-pacts button, .evs-reg-ed-actions button, .evs-reg-voir, .evs-st-pied button, .evs-cat-retour, .evs-lh-bouton, .evs-rc-bt, .evs-rb-reessayer) { box-sizing: border-box; min-height: 34px; padding: 5px 14px; border-radius: var(--b-r) !important; box-shadow: none !important; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.evs-fen.evs-fen :is(.evs-cat-retour, .evs-lh-bouton, .evs-rc-bt:not(.evs-rc-sortie)) { border: 1px solid var(--b-accent) !important; background: transparent; color: var(--b-encre); }
+.evs-fen.evs-fen .evs-rc-voile .evs-rc-bt { color: #fff; }
+.evs-fen.evs-fen .evs-rc-bt[aria-pressed="true"] { background: var(--b-fond); }
+.evs-fen.evs-fen .evs-reg-ed-actions button { padding: 5px 10px; }
+.evs-fen.evs-fen .evs-reg-pacts button { padding: 5px 6px; font-size: 12.5px; white-space: nowrap; }
+.evs-fen.evs-fen :is(.evs-rb-reessayer, .evs-reg-pnouveau button) { min-height: 28px; padding: 3px 12px; }
+.evs-fen.evs-fen :is(.evs-rb-plus, .evs-lh-plus) { min-height: 34px; border-radius: var(--b-r) !important; box-shadow: none !important; }
+/* Bouton « 20 suivants » sous une liste ; les lignes pas encore montrées sont cachées */
+.evs-fen.evs-fen .evs-suite { display: block; box-sizing: border-box; width: 100%; min-height: 34px; margin: 10px 0 0; padding: 5px 14px; border: 1px solid var(--b-accent) !important; border-radius: var(--b-r) !important; box-shadow: none !important; background: transparent; color: var(--b-encre); font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.evs-fen.evs-fen .evs-suite:hover { background: var(--b-fond); }
+.evs-fen.evs-fen .evs-suite[disabled] { opacity: .6; cursor: progress; }
+.evs-fen.evs-fen .evs-suite-cache { display: none !important; }
+
+/* Boutons d'une seule icône */
+.evs-fen.evs-fen :is(.evs-am-lire, .evs-am-ouvrir, .evs-am-plus, .evs-am-coeur, .evs-bi-act, .evs-bi-retour, .evs-pl-voir, .evs-pl-retirer, .evs-pl-retour, .evs-bi-recherche > button) { flex: none; box-sizing: border-box; width: 34px; min-width: 34px; height: 34px; padding: 0; border: 1px solid var(--b-ligne) !important; border-radius: var(--b-r) !important; box-shadow: none !important; background: transparent; text-align: center; }
+.evs-fen.evs-fen :is(.evs-am-lire, .evs-am-ouvrir, .evs-am-plus, .evs-am-coeur) { line-height: 32px; }
+.evs-fen.evs-fen .evs-bi-act[aria-pressed="true"] { border-color: var(--b-accent) !important; }
+.evs-fen.evs-fen .evs-kar-b { border-radius: var(--b-r) !important; box-shadow: none !important; }
+
+/* Champs et listes à choix */
+.evs-fen.evs-fen :is(.evs-rb-filtres label, .evs-bi-champ input, .evs-bi-recherche input, .evs-pl-creer input, .evs-rc-texte input, .evs-reg-sel, .evs-reg-pacts select, .evs-reg-ed-preset select, .evs-reg-ed-c2 select) { box-sizing: border-box; min-height: 36px; border: 1px solid var(--b-ligne) !important; border-radius: var(--b-champ) !important; box-shadow: none !important; background-color: transparent !important; }
+.evs-fen.evs-fen :is(.evs-rb-filtres label, .evs-bi-champ input, .evs-bi-recherche input, .evs-pl-creer input, .evs-rc-texte input, .evs-reg-sel) { padding-left: 14px; }
+.evs-fen.evs-fen :is(.evs-rb-filtres label, .evs-reg-sel) { padding-right: 12px; }
+.evs-fen.evs-fen :is(.evs-rb-filtres label:focus-within, .evs-bi-champ input:focus, .evs-bi-recherche input:focus, .evs-pl-creer input:focus, .evs-rc-texte input:focus) { border-color: var(--b-accent) !important; }
+.evs-fen.evs-fen .evs-rb-filtres :is(input, select) { border-radius: 0 !important; }
+/* Listes à choix : flèche dessinée ici, de la couleur du texte (celle du navigateur ou de Jeedom change d'un thème à l'autre) */
+.evs-fen.evs-fen :is(.evs-rb-filtres select, .evs-reg-pacts select, .evs-reg-ed-preset select, .evs-reg-ed-c2 select) { -webkit-appearance: none !important; appearance: none !important; padding: 4px 28px 4px 12px; color: inherit; text-overflow: ellipsis; background: linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 15px) 50% / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) calc(100% - 10px) 50% / 5px 5px no-repeat transparent !important; }
+.evs-fen.evs-fen .evs-rb-filtres select { padding: 7px 22px 7px 0; }
+/* Texte à saisir et recherche : fond et texte de la fenêtre, jamais ceux du thème de Jeedom (le :not avec un identifiant passe devant toutes ses règles) */
+.evs-fen :is(input[type=text], input[type=search], select):not(#evs-prioritaire) { color: var(--b-encre) !important; background-color: transparent !important; box-shadow: none !important; }
+.evs-fen :is(input[type=text], input[type=search]):not(#evs-prioritaire) { -webkit-appearance: none !important; appearance: none !important; background-image: none !important; border-radius: var(--b-champ) !important; caret-color: var(--b-accent); }
+.evs-fen .evs-rb-filtres :is(input, select):not(#evs-prioritaire) { border-radius: 0 !important; }
+.evs-fen :is(.evs-bi-champ input, .evs-bi-recherche input, .evs-pl-creer input, .evs-rc-texte input, .evs-rv-champ input, .evs-ls-filtre, span.evs-ls select):not(#evs-prioritaire) { border: 1px solid var(--b-ligne) !important; }
+.evs-fen :is(.evs-bi-champ input, .evs-bi-recherche input, .evs-pl-creer input, .evs-rc-texte input, .evs-ls-filtre, span.evs-ls select):not(#evs-prioritaire):focus, .evs-fen span.evs-ls:hover select:not(#evs-prioritaire), .evs-fen span.evs-ls select[data-evs-ls-ouvert]:not(#evs-prioritaire) { border-color: var(--b-accent) !important; }
+/* Champ actif : contour à la couleur du template, au lieu de celui du navigateur (bleu ou noir) */
+.evs-fen :is(.evs-bi-champ input, .evs-bi-recherche input, .evs-pl-creer input, .evs-rc-texte input):not(#evs-prioritaire):focus { outline: 1px solid var(--b-accent) !important; outline-offset: 0; }
+.evs-fen :is(input[type=text], input[type=search]):not(#evs-prioritaire)::placeholder { color: var(--b-doux) !important; opacity: .85; }
+
+/* Liste ouverte d'un champ à choix (desktop/js/eversolo.menus.js) : le champ laisse passer le clic à l'élément evs-ls qui l'entoure */
+.evs-fen .evs-ls { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.evs-fen span.evs-ls { display: block; flex: 1 1 200px; min-width: 0; }
+.evs-fen span.evs-ls select:not(#evs-prioritaire) { border-radius: var(--b-champ) !important; font-family: inherit; font-size: 13px; }
+.evs-fen.evs-ls-js .evs-ls select { pointer-events: none; }
+.evs-fen.evs-fen .evs-ls :is(select, select:focus) { outline: none !important; }
+.evs-fen.evs-fen span.evs-ls :is(select:focus, select[data-evs-ls-ouvert]), .evs-fen.evs-fen label.evs-ls:hover, .evs-fen.evs-fen span.evs-ls:hover select { border-color: var(--b-accent) !important; }
+.evs-ls-menu { position: fixed; z-index: 100001; display: flex; flex-direction: column; box-sizing: border-box; width: max-content; overflow: hidden; border: 1px solid var(--b-accent); border-radius: 12px; background: var(--evs-fond, var(--evs-carte, #fff)); color: var(--evs-encre, #1F2933); box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 13px; line-height: 1.3; text-align: left; }
+.evs-f-rect .evs-ls-menu { border-radius: 4px; }
+.evs-ls-menu.evs-ls-sombre { --evs-fond: #1b1d22; --evs-encre: #e8e8e8; --evs-doux: #a3acb9; --evs-ligne: #3a404a; }
+.evs-ls-rangs { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; outline: none; }
+.evs-ls-rang { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 42px; padding: 4px 16px 4px 12px; border-bottom: 1px solid var(--evs-ligne, rgba(128,128,128,.35)); cursor: pointer; }
+.evs-ls-rang[hidden] { display: none; }
+.evs-ls-rang:last-child { border-bottom: 0; }
+.evs-ls-rang::before { content: ""; flex: none; width: 14px; color: var(--b-accent); font-weight: 700; }
+.evs-ls-rang[aria-selected="true"]::before { content: "✓"; }
+.evs-ls-rang[aria-selected="true"], .evs-ls-rang.evs-ls-vise { background: var(--b-fond); }
+.evs-ls-rang[aria-selected="true"] { font-weight: 700; }
+.evs-ls-rang[aria-disabled] { opacity: .45; cursor: default; }
+.evs-ls-rang span { min-width: 0; overflow-wrap: anywhere; }
+@media (hover: hover) { .evs-ls-rang:not([aria-disabled]):hover { background: var(--b-fond); } }
+.evs-fen.evs-fen input.evs-ls-filtre { flex: none; display: block; box-sizing: border-box; width: calc(100% - 16px); height: 36px !important; margin: 8px !important; padding: 0 14px !important; border: 1px solid var(--b-ligne) !important; border-radius: var(--b-champ) !important; font-family: inherit; font-size: 13px; outline: none; }
+.evs-fen.evs-fen input.evs-ls-filtre:focus { border-color: var(--b-accent) !important; }
+@media (pointer: coarse) { .evs-fen.evs-fen input.evs-ls-filtre { font-size: 16px; } }
+.evs-ls-menu p.evs-ls-vide { margin: 0; padding: 12px 16px; color: var(--evs-doux, inherit); }
+
+/* États : simples étiquettes, au même format que les boutons */
+.evs-fen.evs-fen :is(.evs-reg-pastille, .evs-reg-type, .evs-par-origine, .evs-rc-etat) { border-radius: var(--b-r) !important; }
+
+/* Curseurs : « − », barre, « + » et valeur, partout pareils (luminosité, DSP, égaliseur, style sonore) */
+.evs-fen .evs-reg-ed-v { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.evs-fen.evs-fen .evs-reg-ed-v button { flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 30px; min-width: 0; height: 30px; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--b-accent) !important; border-radius: var(--b-r) !important; box-shadow: none !important; background: transparent !important; color: var(--b-encre) !important; font-family: inherit; font-size: 17px; font-weight: 400; line-height: 1; cursor: pointer; }
+.evs-fen.evs-fen .evs-reg-ed-v button:active:not(:disabled) { background: var(--b-fond) !important; }
+/* Appui maintenu : ni défilement de la page, ni sélection, ni menu du navigateur */
+.evs-fen .evs-reg-ed-v button { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Barre et bouton dessinés ici : le dessin du navigateur disparaît en partie dans Safari sous Jeedom. --b-d et --b-f (0 à 1) : début et fin de la partie colorée, posés par eversoloReglages::scriptCurseurs */
+.evs-fen.evs-fen input[type=range] { -webkit-appearance: none !important; appearance: none !important; display: block; flex: 1 1 40px; box-sizing: border-box; width: 100%; min-width: 0; height: 24px !important; min-height: 0; margin: 0 !important; padding: 0 !important; border: 0 !important; outline: none; box-shadow: none !important; background: transparent !important; cursor: pointer; }
+.evs-fen.evs-fen input[type=range]:disabled { cursor: default; }
+/* Curseur qui passe par 0 (de négatif à positif) : la couleur part du 0, marqué par un trait à --b-z */
+.evs-fen.evs-fen input[type=range][data-evs-zero] { background: linear-gradient(var(--b-doux), var(--b-doux)) no-repeat calc(8px + (100% - 16px) * var(--b-z, 0)) 50% / 2px 14px !important; }
+.evs-fen.evs-fen input[type=range]::-webkit-slider-runnable-track { -webkit-appearance: none !important; appearance: none !important; box-sizing: border-box; width: 100%; height: 6px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 3px !important; box-shadow: none !important; background: linear-gradient(to right, var(--b-rail) calc(9px + (100% - 18px) * var(--b-d, -1)), var(--b-accent) calc(9px + (100% - 18px) * var(--b-d, -1)), var(--b-accent) calc(9px + (100% - 18px) * var(--b-f, 0)), var(--b-rail) calc(9px + (100% - 18px) * var(--b-f, 0))) !important; }
+.evs-fen.evs-fen input[type=range]::-webkit-slider-thumb { -webkit-appearance: none !important; appearance: none !important; box-sizing: border-box; width: 18px !important; height: 18px !important; margin: -6px 0 0 !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; background: var(--b-accent) !important; }
+.evs-fen.evs-fen input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--b-fond) !important; }
+.evs-fen.evs-fen input[type=range]::-moz-range-track { box-sizing: border-box; width: 100%; height: 6px !important; border: 0 !important; border-radius: 3px !important; background: linear-gradient(to right, var(--b-rail) calc(9px + (100% - 18px) * var(--b-d, -1)), var(--b-accent) calc(9px + (100% - 18px) * var(--b-d, -1)), var(--b-accent) calc(9px + (100% - 18px) * var(--b-f, 0)), var(--b-rail) calc(9px + (100% - 18px) * var(--b-f, 0))) !important; }
+.evs-fen.evs-fen input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 18px !important; height: 18px !important; border: 0 !important; border-radius: 50% !important; background: var(--b-accent) !important; }
+.evs-fen.evs-fen input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--b-fond) !important; }
+.evs-fen.evs-fen .evs-reg-ed-v output { flex: none; min-width: 62px; padding: 0; text-align: right; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Réglage écrit aussitôt : barres alignées à droite des noms ; sans la place pour les deux, la barre passe dessous sur toute la largeur */
+.evs-fen .evs-reg-edition .evs-reg-l:is([data-evs-edit="pas"], [data-evs-barre]) { flex-wrap: wrap; row-gap: 5px; padding: 6px 2px; }
+.evs-fen .evs-reg-edition .evs-reg-l[data-evs-edit="interrupteur"] > .evs-reg-ctl { flex: 0 0 auto; }
+.evs-fen .evs-reg-edition .evs-reg-l:is([data-evs-edit="pas"], [data-evs-barre]) > .evs-reg-n { flex: 1000 1 auto; }
+.evs-fen .evs-reg-edition .evs-reg-l:is([data-evs-edit="pas"], [data-evs-barre]) > .evs-reg-ctl { flex: 1 1 clamp(250px, 50%, 420px); }
+.evs-fen .evs-reg-ctl > .evs-reg-pas { flex: 1 1 auto; }
+.evs-fen .evs-reg-ctl > [hidden] { display: none; }
+/* Style sonore : valeurs courtes (« +100 »), la barre gagne la place */
+.evs-fen.evs-fen .evs-st .evs-reg-ed-2 .evs-reg-ed-v output { min-width: 40px; }
+/* Luminosité de l'écran et de la molette : libellé à gauche, roue d'attente à la place de la valeur pendant l'envoi */
+.evs-fen .evs-curseurs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+.evs-fen .evs-curseur { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 10px; margin: 0; font-weight: 600; color: var(--b-encre); position: relative; }
+/* « Lecture seule » : écran et molette visibles mais grisés, le choix en cours reste repérable */
+.evs-fen .evs-entrees button[data-evs-fige], .evs-fen .evs-entrees-std [data-evs-fige], .evs-fen .evs-curseur[data-evs-fige] { opacity: .45; cursor: default; }
+.evs-fen .evs-entrees button[data-evs-fige][aria-pressed="true"], .evs-fen .evs-entrees-std [data-evs-fige][aria-pressed="true"] { opacity: .75; }
+.evs-fen .evs-note-fige { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: var(--b-doux, inherit); }
+.evs-fen .evs-curseur.evs-attente output { visibility: hidden; }
+.evs-fen .evs-curseur.evs-attente::after { content: ''; position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--b-ligne); border-top-color: var(--b-accent); animation: evs-fen-tourne .8s linear infinite; }
+@keyframes evs-fen-tourne { to { transform: rotate(360deg); } }
+/* Téléphone : boutons, onglets et champs plus petits dans toutes les fenêtres, 30 px de haut au moins pour le doigt */
+@media (max-width: 480px) {
+  .evs-fen.evs-fen :is(.evs-rb-og, .evs-rb-pc, .evs-lh-onglets button, .evs-lh-puces button, .evs-reg-onglets button, .evs-st-sous button) { min-height: 30px; padding: 3px 10px; font-size: 12.5px; }
+  .evs-fen.evs-fen :is(.evs-reg-act button, .evs-reg-pnouveau button, .evs-reg-pacts button, .evs-reg-ed-actions button, .evs-reg-voir, .evs-st-pied button, .evs-cat-retour, .evs-lh-bouton, .evs-rc-bt, .evs-rb-plus, .evs-lh-plus, .evs-suite) { min-height: 30px; padding: 3px 10px; font-size: 12.5px; }
+  .evs-fen.evs-fen .evs-reg-pacts button { padding: 3px 5px; }
+  .evs-fen.evs-fen :is(.evs-reg-sel, .evs-reg-ed-preset select, .evs-reg-ed-c2 select) { min-height: 32px; font-size: 12.5px; }
+  .evs-fen.evs-fen .evs-reg-sel { padding: 3px 10px; }
+  .evs-fen.evs-fen .evs-reg-onglets button { padding: 2px 3px; font-size: 11.5px; line-height: 1.1; }
+  .evs-fen.evs-fen .evs-st-sous button { flex: 1 1 auto; padding: 3px 5px; font-size: 11.5px; }
+  .evs-fen .evs-reg-ed-v { gap: 6px; }
+  .evs-fen.evs-fen .evs-reg-ed-v output { min-width: 54px; }
+}
+
+/* Question du plugin (desktop/js/eversolo.question.js) : carte centrée, deux gros boutons carrés comme « Redémarrer le lecteur », mêmes couleurs que la fenêtre */
+.evs-dlg { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 16px; background: rgba(0,0,0,.55); }
+.evs-dlg.evs-dlg-sombre { --evs-fond: #1b1d22; --evs-encre: #e8e8e8; --evs-doux: #a3acb9; --evs-ligne: #3a404a; }
+.evs-dlg-corps { box-sizing: border-box; width: 100%; max-width: 400px; max-height: 100%; overflow: auto; padding: 18px; border: 1px solid var(--evs-ligne, #E4E7EB); border-radius: 12px; background: var(--evs-fond, var(--evs-carte, #fff)); color: var(--evs-encre, #1F2933); font-size: 14px; line-height: 1.45; text-align: left; white-space: normal; }
+.evs-dlg .evs-dlg-titre { display: block; margin: 0 0 8px; font-size: 16px; font-weight: 700; color: inherit; }
+.evs-dlg .evs-dlg-corps p { margin: 0 0 12px; font-size: 14px; color: inherit; overflow-wrap: anywhere; }
+.evs-dlg .evs-dlg-corps p.evs-dlg-note { font-size: 12px; color: var(--evs-doux, #52606D); }
+.evs-dlg input.evs-dlg-champ { display: block; box-sizing: border-box; width: 100%; height: 40px !important; margin: 0 0 14px !important; padding: 0 14px !important; border: 1px solid var(--evs-doux, #52606D) !important; border-radius: var(--b-champ) !important; box-shadow: none !important; background: transparent !important; color: inherit !important; font-family: inherit; font-size: 16px; }
+/* Contour toujours visible, de la couleur de la fenêtre : Jeedom retire celui des champs (même :not que plus haut, pour passer devant) */
+.evs-dlg input.evs-dlg-champ:not(#evs-prioritaire) { border: 2px solid var(--b-accent) !important; outline: none !important; }
+.evs-dlg input.evs-dlg-champ:not(#evs-prioritaire):focus { box-shadow: 0 0 0 3px var(--b-fond) !important; }
+.evs-dlg .evs-dlg-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.evs-dlg .evs-dlg-seul { grid-template-columns: minmax(0, 1fr); }
+.evs-dlg .evs-dlg-choix button { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; width: 100%; min-width: 0; height: 72px !important; margin: 0 !important; padding: 0 6px !important; border: 1px solid var(--evs-ligne, #D5DAE0) !important; border-radius: 12px !important; box-shadow: none !important; background: transparent !important; color: var(--evs-encre, #1F2933) !important; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; white-space: normal; cursor: pointer; }
+.evs-dlg .evs-dlg-choix button i { font-size: 22px; line-height: 1; }
+.evs-dlg .evs-dlg-choix button.evs-dlg-ok { border-color: var(--b-accent) !important; }
+.evs-dlg .evs-dlg-choix button.evs-dlg-ok i { color: var(--b-accent); }
+.evs-dlg.evs-dlg-danger .evs-dlg-choix button.evs-dlg-ok { border-color: #dc2626 !important; }
+.evs-dlg.evs-dlg-danger .evs-dlg-choix button.evs-dlg-ok i { color: #dc2626; }
+.evs-dlg .evs-dlg-choix button:disabled { opacity: .4; cursor: default; }
+.evs-dlg .evs-dlg-choix button:not(:disabled):hover { background: var(--b-fond) !important; }
+.evs-dlg .evs-dlg-choix button:focus-visible { outline: 2px solid var(--b-accent); outline-offset: 2px; }
+
+/* Message bref en bas de la fenêtre (scriptFurtif) : sa place est réservée sous le contenu, et il reste en vue quel que soit le défilement */
+.evs-fen.evs-avec-furtif { display: flex; flex-direction: column; min-height: 100%; }
+.evs-fen.evs-avec-furtif > * { flex: none; min-width: 0; }
+.evs-fen > .evs-furtif { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 6; display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; min-height: 52px; margin-top: auto; padding: 8px 0 6px; pointer-events: none; }
+.evs-furtif > div { display: flex; align-items: center; gap: 9px; box-sizing: border-box; max-width: 100%; padding: 9px 16px; border: 1px solid var(--b-accent); border-radius: var(--b-champ); background: var(--evs-carte, #fff); color: var(--evs-encre, #1F2933); box-shadow: 0 4px 16px rgba(0,0,0,.35); font-size: 13px; font-weight: 600; line-height: 1.3; text-align: left; opacity: 0; visibility: hidden; transform: translateY(5px); transition: opacity .25s, transform .25s, visibility .25s; }
+.evs-furtif > div.evs-furtif-vu { opacity: 1; visibility: visible; transform: none; }
+.evs-furtif > div > i { flex: none; font-size: 15px; color: var(--b-accent); }
+.evs-furtif > div > span { min-width: 0; overflow-wrap: anywhere; }
+.evs-furtif > div.evs-furtif-erreur { border-color: #dc2626; }
+.evs-furtif > div.evs-furtif-erreur > i { color: #dc2626; }
+/* Simple information (titre déjà dans la playlist) : orange doux, le rouge reste aux erreurs */
+.evs-furtif > div.evs-furtif-info { border-color: #c98b46; }
+.evs-furtif > div.evs-furtif-info > i { color: #c98b46; }
+/* Affichage standard sous un thème sombre de Jeedom */
+[data-theme*="Dark"] .evs-modale-std .evs-furtif > div, .evs-modale-std.evs-sombre .evs-furtif > div { background: #1b1d22; color: #e8e8e8; }
+@media (prefers-reduced-motion: reduce) { .evs-furtif > div { transition: none; } }
+/* Playlist qui vient de recevoir le titre : nombre de morceaux et coche dans la couleur d'accent */
+.evs-fen .evs-pl-fait :is(small, .evs-rb-dt, .evs-liste-lancer, .evs-am-signe) { color: var(--b-accent) !important; font-weight: 700; opacity: 1; }
+.evs-fen .evs-am-signe { flex: none; margin-left: auto; padding: 0 8px; font-size: 14px; color: var(--b-accent); }
+.evs-fen .list-group-item[data-evs-ajout-pl] { width: 100%; text-align: left; }
+.evs-fen .list-group-item[data-evs-ajout-pl] .evs-liste-lancer { float: right; margin-top: 3px; color: var(--b-accent); }
+.evs-fen :is(.list-group-item[data-evs-ajout-pl], .evs-pl-creer).evs-attente { opacity: .55; }

@@ -1,0 +1,61 @@
+{
+  "_commentaire": "Fiche résumée de chaque modèle Eversolo (info-bulle « i » à côté du modèle sur la tuile). Résumé des documentations du constructeur, à ne pas recopier en entier. « motifs » : textes cherchés dans le modèle annoncé par le lecteur (sans casse ni espaces), le plus long d'abord. « lien » : documentation officielle (ouverte dans une nouvelle fenêtre).",
+  "lienGeneral": "https://www.eversolo.com/en/downloads",
+  "modeles": [
+    {
+      "id": "dmp-a10",
+      "motifs": ["dmpa10"],
+      "titre": "Eversolo DMP-A10 · streamer réseau, DAC et préampli",
+      "lignes": [
+        ["Numérique", "DAC ES9039Pro, horloges OCXO, double alimentation. PCM jusqu'à 768 kHz / 32 bits, DSD512 natif."],
+        ["Entrées", "USB-B isolée, 2 optiques, 2 coaxiales, HDMI ARC, Bluetooth 5.0 (SBC, AAC), 3 analogiques (XLR, RCA)."],
+        ["Sorties", "USB audio isolée, optique, coaxiale, XLR et RCA (préampli), 2 sorties caisson."],
+        ["Limites", "Optique et coaxiale : PCM 192 kHz / 24 bits, DSD64 (DoP). ARC : PCM 192 kHz / 24 bits."],
+        ["Streaming", "Tidal (Connect), Qobuz, Deezer, Amazon Music, HIGHRESAUDIO, UPnP/DLNA, WebDAV, SMB, NFS."],
+        ["Formats", "DSD (DSF, DFF, ISO SACD), FLAC, WAV, AIFF, APE, MP3, AAC, CUE."],
+        ["Réseau", "Gigabit Ethernet, fibre SFP, Wi-Fi 6."],
+        ["Stockage", "2 baies NVMe M.2, jusqu'à 4 To chacune (SSD non fournis), 2 USB 3.0."],
+        ["DSP", "Égaliseur paramétrique, passe-haut et passe-bas, loudness, compresseur, délai G/D, correction de salle (jusqu'à 192 kHz)."],
+        ["Performances", "Sortie XLR 4,2 V, RCA 2,1 V ; dynamique > 130 dB ; distorsion < −122 dB."],
+        ["Écran", "Tactile couleur 6,5 pouces."]
+      ],
+      "lien": "https://www.eversolo.com/en/downloads/dmp-a10"
+    },
+    {
+      "id": "dmp-a8",
+      "motifs": ["dmpa8"],
+      "titre": "Eversolo DMP-A8 · streamer réseau, DAC et préampli",
+      "lignes": [
+        ["Numérique", "DAC AK4191EQ + AK4499EX, processeur XMOS XU316. PCM jusqu'à 768 kHz / 32 bits, DSD512 natif."],
+        ["Entrées", "USB-B, optique, coaxiale, HDMI ARC, Bluetooth 5.0 (SBC, AAC, aptX HD, LDAC), analogiques (XLR, RCA)."],
+        ["Sorties", "USB audio, I²S, optique, coaxiale, XLR et RCA (préampli)."],
+        ["Limites", "Optique et coaxiale : PCM 192 kHz / 24 bits, DSD64 (DoP). ARC : PCM 192 kHz / 24 bits."],
+        ["Streaming", "Tidal (Connect), Qobuz, Deezer, Amazon Music, HIGHRESAUDIO, AirPlay, UPnP/DLNA, WebDAV."],
+        ["Réseau", "Gigabit Ethernet, Wi-Fi 2,4 et 5 GHz."],
+        ["Stockage", "1 baie NVMe M.2, jusqu'à 4 To (SSD non fourni), 2 USB 3.0."],
+        ["Performances", "Sortie XLR 4,2 V, RCA 2,1 V ; dynamique > 128 dB (XLR) ; distorsion < −120 dB."],
+        ["Écran", "Tactile 6 pouces."]
+      ],
+      "lien": "https://www.eversolo.com/en/downloads"
+    },
+    {
+      "id": "dmp-a6",
+      "motifs": ["dmpa6"],
+      "titre": "Eversolo DMP-A6 · streamer réseau et DAC",
+      "lignes": [
+        ["Numérique", "2 DAC ES9038Q2M, processeur XMOS XU316. PCM jusqu'à 768 kHz / 32 bits, DSD512 natif, MQA."],
+        ["Entrées", "USB-C audio, optique, coaxiale, HDMI ARC, Bluetooth 5.0 (SBC, AAC, aptX HD, LDAC)."],
+        ["Sorties", "USB audio, HDMI (jusqu'à 5.1), optique, coaxiale, XLR et RCA."],
+        ["Limites", "Optique et coaxiale : PCM 192 kHz / 24 bits, DSD64 (DoP). ARC : PCM 192 kHz / 24 bits."],
+        ["Streaming", "Tidal (Connect), Qobuz, Amazon Music, HIGHRESAUDIO, Roon Ready, UPnP/DLNA, WebDAV."],
+        ["Formats", "DSD (DSF, DFF, ISO SACD), FLAC, WAV, AIFF, APE, MP3, AAC, CUE."],
+        ["Réseau", "Gigabit Ethernet, Wi-Fi 2,4 et 5 GHz."],
+        ["Stockage", "1 baie NVMe M.2, jusqu'à 4 To (SSD non fourni), 2 USB 3.0."],
+        ["Performances", "Sortie XLR 5 V, RCA 2,5 V ; dynamique > 128 dB (XLR) ; distorsion < −120 dB."],
+        ["Écran", "Tactile 6 pouces."]
+      ],
+      "lien": "https://www.eversolo.com/en/downloads",
+      "note": "Caractéristiques de la DMP-A6 Gen 2 ; elles peuvent varier selon la génération."
+    }
+  ]
+}

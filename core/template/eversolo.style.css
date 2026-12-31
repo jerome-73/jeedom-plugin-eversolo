@@ -1,0 +1,52 @@
+/* Onglets « Style sonore » et « Qualité » des réglages avancés : compléments de eversolo.reglages.css, chargé avant */
+.evs-st [data-evs-st-val], .evs-st output { font-variant-numeric: tabular-nums; }
+.evs-reg h4 .evs-reg-i { text-transform: none; letter-spacing: 0; }
+.evs-st-corps { transition: opacity .12s; }
+.evs-st-attente { opacity: .45; pointer-events: none; }
+/* Lecture : valeurs seules ; « Modifier » affiche les contrôles */
+.evs-reg-edition .evs-st-l .evs-reg-ctl { display: flex; }
+.evs-reg-edition .evs-st-l .evs-reg-v { display: none; }
+.evs-fen.evs-fen .evs-reg:not(.evs-reg-edition) .evs-st .evs-reg-ed-v button, .evs-reg:not(.evs-reg-edition) .evs-st-pied { display: none; }
+.evs-st .evs-reg-l .evs-reg-n .evs-reg-t { white-space: normal; }
+.evs-st .evs-reg-l > .evs-reg-v, .evs-st .evs-reg-l > .evs-reg-ctl { flex: 0 1 auto; }
+/* Sorties : petits boutons sous le titre */
+.evs-st-sous { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 0; }
+.evs-st-sous button { padding: 5px 10px; border: 1px solid var(--r-ligne); background: transparent; color: var(--r-doux); font-size: 12px; font-weight: 600; line-height: 1.35; }
+.evs-st-sous button[aria-selected=true] { border-color: var(--r-accent); background: var(--r-accent-doux); color: var(--evs-encre, inherit); }
+/* Gain, curseurs et réinitialisation */
+.evs-st-gain { flex-wrap: wrap; row-gap: 0; padding-bottom: 6px; }
+.evs-st-gain .evs-reg-n, .evs-st-gain .evs-reg-ed-v { flex: 1 1 100%; }
+.evs-fen .evs-reg:not(.evs-reg-edition) .evs-st .evs-reg-ed-v input[type=range] { --b-accent: var(--r-doux); opacity: .7; }
+.evs-st .evs-reg-ed-2 { grid-template-columns: minmax(0, 1fr); margin-top: 4px; }
+.evs-st .evs-reg-ed-c2 > small { font-size: 13px; color: var(--evs-encre, inherit); }
+.evs-st .evs-reg-sel { min-width: 112px; justify-content: space-between; }
+.evs-st-pied { display: flex; align-items: center; gap: 4px; margin: 0 0 14px; }
+.evs-st-pied button { flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 5px 14px; border: 1px solid #b26a00; background: transparent; color: var(--evs-encre, inherit); font-size: 13px; font-weight: 600; }
+/* Remettre un seul réglage à sa valeur de départ : même taille que le « i », de la couleur du modèle quand il y a quelque chose à remettre ; zone du doigt plus grande que le dessin */
+.evs-fen.evs-fen .evs-st button.evs-st-raz { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 16px; min-width: 0; height: 16px; min-height: 0; margin: 0 0 0 8px; padding: 0; border: 1px solid var(--r-accent) !important; border-radius: 50% !important; box-shadow: none !important; background: transparent !important; color: var(--r-accent) !important; font-size: 0; line-height: 1; vertical-align: middle; cursor: pointer; }
+.evs-fen .evs-st button.evs-st-raz svg { display: block; flex: none; pointer-events: none; }
+.evs-fen.evs-fen .evs-st button.evs-st-raz::after { content: ""; position: absolute; inset: -8px -12px -4px -5px; }
+.evs-fen.evs-fen .evs-st button.evs-st-raz:disabled { border-color: var(--r-doux) !important; color: var(--r-doux) !important; opacity: .45; cursor: default; }
+.evs-fen.evs-fen .evs-reg:not(.evs-reg-edition) .evs-st button.evs-st-raz { display: none; }
+/* Qualité : services et leur qualité actuelle, puis une ligne haute par qualité, cochée à droite */
+.evs-reg button.evs-qu-serv { width: 100%; min-height: 46px; padding: 4px 10px; border: 0; border-bottom: 1px solid var(--r-ligne); border-radius: 0 !important; background: transparent; color: var(--evs-encre, inherit); font-size: 14px; text-align: left; }
+.evs-reg button.evs-qu-serv[aria-pressed=true] { border-bottom-color: transparent; border-radius: 8px !important; background: var(--r-accent-doux); box-shadow: inset 3px 0 0 var(--r-accent) !important; }
+.evs-qu-choix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.evs-reg button.evs-st-choix { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; min-height: 54px; height: auto; padding: 10px 14px; margin: 0; border: 1px solid var(--r-ligne); border-radius: 12px !important; background: transparent; color: var(--evs-encre, inherit); font-size: 15px; text-align: left; }
+.evs-reg button.evs-st-choix > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.evs-reg button.evs-st-choix:hover:not(:disabled), .evs-reg button.evs-st-choix.evs-st-actif { background: var(--r-accent-doux); }
+.evs-reg button.evs-st-choix.evs-st-actif { border: 2px solid var(--r-accent); font-weight: 600; }
+.evs-reg button.evs-st-choix:disabled { cursor: default; opacity: .5; }
+.evs-reg button.evs-st-choix.evs-st-actif:disabled { opacity: 1; }
+.evs-st-coche { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--r-ligne); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: var(--evs-sur-accent, #fff); }
+.evs-st-actif .evs-st-coche { background: var(--r-accent); border-color: var(--r-accent); }
+@container evsreg (min-width: 900px) {
+  .evs-st .evs-reg-ed-2, .evs-qu-choix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Téléphone : lignes et choix de qualité moins hauts */
+@container evsreg (max-width: 560px) {
+  .evs-reg button.evs-qu-serv { min-height: 36px; font-size: 13px; }
+  .evs-qu-choix { gap: 6px; }
+  .evs-reg button.evs-st-choix { min-height: 40px; padding: 5px 12px; font-size: 13px; }
+  .evs-st-coche { width: 20px; height: 20px; font-size: 12px; }
+}

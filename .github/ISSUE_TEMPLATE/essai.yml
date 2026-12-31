@@ -1,0 +1,57 @@
+name: Partager un essai
+description: Dites ce qui marche, ou pas, avec votre lecteur, un service ou un appareil.
+labels: [essai]
+body:
+  - type: markdown
+    attributes:
+      value: Merci ! Vos essais complètent la page « Ce qui a été essayé ».
+  - type: dropdown
+    id: modele
+    attributes:
+      label: Modèle du lecteur
+      options: [DMP-A10, DMP-A8, DMP-A8 Gen 2, DMP-A6, DMP-A6 Gen 2, DMP-A6 Master Edition, Play, T8, T10, SA200, Autre]
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware du lecteur
+      description: Page de l'équipement, section « Informations ».
+      placeholder: 1.6.40
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Version du plugin
+      description: Configuration du plugin, section « Informations ».
+      placeholder: 0.2.13
+    validations:
+      required: true
+  - type: input
+    id: jeedom
+    attributes:
+      label: Version de Jeedom
+      placeholder: 4.6.2
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Appareil et navigateur
+      placeholder: iPhone, Safari
+  - type: textarea
+    id: marche
+    attributes:
+      label: Ce qui marche
+    validations:
+      required: true
+  - type: textarea
+    id: marche-pas
+    attributes:
+      label: Ce qui ne marche pas
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Fichier de diagnostic
+      description: Facultatif. Relisez-le avant de le joindre.

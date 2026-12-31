@@ -1,0 +1,101 @@
+{
+ "format": 1,
+ "id": "lampe",
+ "nom": "Lampe",
+ "famille": "Vintage",
+ "inspiration": "Inspiration : amplis à tubes artisanaux, châssis émaillé, joues en noyer et lueur orangée des lampes.",
+ "description": "Noyer sombre, deux vumètres à lampe ambrés, molette façon bakélite, nom en serif généreux, halo ambré.",
+ "polices": {
+  "titre": {
+   "famille": "Fraunces",
+   "graisse": 600,
+   "taille": "21px",
+   "interlettrage": "0",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "Source Sans 3"
+  },
+  "nombres": {
+   "famille": "Source Sans 3"
+  }
+ },
+ "formes": {
+  "rayon": "16px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "radial-gradient(ellipse at 30% 0%,rgba(255,159,67,.10),transparent 60%),linear-gradient(180deg,#1d150f,#120c08)",
+  "relief": "none",
+  "encre": "#F7E8D2",
+  "doux": "#C6AC8B",
+  "ligne": "#33261b",
+  "bouton": "#261b13",
+  "boutonBord": "#3d2d20",
+  "accent": "#FF9F43",
+  "surAccent": "#2a1300",
+  "pochette": "#2e1c0d",
+  "piste": "#33261b",
+  "puceActive": "rgba(255,159,67,.14)",
+  "molette": {
+   "haut": "#6b4528",
+   "bas": "#1a0f08",
+   "bord": "#8a6240",
+   "encre": "#F7E8D2"
+  },
+  "halo": "0 0 22px rgba(255,159,67,.5)",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu2",
+   "fond": "radial-gradient(ellipse at 50% 120%,#ffe9a8,#f3b44a 55%,#9a5a10)",
+   "echelle": "#3a1d05",
+   "aiguille": "#140800",
+   "cadre": "#3a2415",
+   "zoneRouge": "#a3200f",
+   "lampe": "#FF9F43"
+  }
+ },
+ "clair": {
+  "fond": "linear-gradient(180deg,#f7eee0,#ecdfca)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#2b1d10",
+  "doux": "#664e37",
+  "ligne": "#d6c3a6",
+  "bouton": "#fbf5ec",
+  "boutonBord": "#d1bb99",
+  "accent": "#B35400",
+  "surAccent": "#fff",
+  "pochette": "#f3d8b5",
+  "piste": "#dcc9ad",
+  "puceActive": "#f6e0c4",
+  "molette": {
+   "haut": "#6b4528",
+   "bas": "#24150b",
+   "bord": "#3d2615",
+   "encre": "#FFE9CF"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu2",
+   "fond": "radial-gradient(ellipse at 50% 120%,#fff0c2,#f0b955 55%,#a86418)",
+   "echelle": "#3a1d05",
+   "aiguille": "#140800",
+   "cadre": "#5a3a22",
+   "zoneRouge": "#a3200f",
+   "lampe": "#d9701a"
+  }
+ },
+ "icones": {
+  "trait": 1.8,
+  "cap": "round",
+  "cadre": "arch",
+  "remplissage": 0.22,
+  "halo": true,
+  "traitAccent": true
+ }
+}

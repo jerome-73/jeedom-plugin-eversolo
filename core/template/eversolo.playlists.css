@@ -1,0 +1,14 @@
+/* Fenêtre « Playlists » (affichages template et standard) : bouton « Voir les titres » à droite de chaque playlist, puis ses titres avec leur corbeille */
+.evs-pl .evs-pl-rang { display: flex; align-items: stretch; gap: 6px; border-bottom: 1px solid var(--evs-ligne, rgba(128,128,128,.3)); }
+.evs-pl .evs-pl-rang:last-child { border-bottom: none; }
+.evs-pl .evs-pl-rang > [data-evs-cmd] { flex: 1; min-width: 0; margin: 0; border-bottom: none !important; text-align: left; }
+.evs-pl .evs-pl-voir, .evs-pl .evs-pl-retirer, .evs-pl .evs-pl-retour { flex: none; align-self: center; min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid var(--evs-ligne, rgba(128,128,128,.3)) !important; border-radius: 10px; background: transparent !important; box-shadow: none !important; color: inherit; font-size: 14px; cursor: pointer; }
+.evs-pl .evs-pl-voir:hover, .evs-pl .evs-pl-retirer:hover, .evs-pl .evs-pl-retour:hover { background: var(--evs-accent-doux, rgba(128,128,128,.15)) !important; }
+.evs-pl .evs-pl-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.evs-pl .evs-pl-tete b { min-width: 0; overflow-wrap: anywhere; }
+.evs-pl .evs-pl-titre { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 2px; border-bottom: 1px solid var(--evs-ligne, rgba(128,128,128,.3)); }
+.evs-pl .evs-pl-titre:last-child { border-bottom: none; }
+.evs-pl .evs-pl-titre > span { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.evs-pl .evs-pl-titres[hidden], .evs-pl .evs-pl-liste[hidden], .evs-pl .evs-pl-etat[hidden] { display: none !important; }
+.evs-pl.evs-attente .evs-pl-titres { opacity: .5; }
+.evs-modale .evs-pl .evs-pl-titre b, .evs-modale .evs-pl .evs-pl-titre small, .evs-pl .evs-pl-titre b { white-space: normal; overflow: visible; overflow-wrap: anywhere; }

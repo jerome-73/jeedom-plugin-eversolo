@@ -1,0 +1,125 @@
+/* Fenêtre Radios, navigation Internet Radio (affichage template et standard).
+   Couleurs du template si présentes (variables --evs-*), sinon couleurs neutres qui suivent le thème Jeedom. */
+.evs-rb-onglets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.evs-rb-og { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--evs-ligne, rgba(128,128,128,.35)); border-radius: 18px; padding: 4px 12px 4px 5px; font-size: 13px; font-weight: 600; color: var(--evs-doux, inherit); }
+.evs-rb-og img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+/* Icône du plugin quand le lecteur ne sert pas de logo (Hotmix, BBC…) */
+.evs-rb-ico { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 22px; margin-left: 3px; line-height: 0; }
+.evs-rb-ico[hidden] { display: none; }
+.evs-rb-ico svg { width: 25px; height: 25px; fill: currentColor; }
+.evs-rb-og.evs-rb-on { border: 2px solid var(--evs-accent, #C2410C); background: var(--evs-accent-doux, rgba(194,65,12,.12)); color: var(--evs-encre, inherit); }
+.evs-rb-og.evs-rb-off { opacity: .4; }
+.evs-rb-puces { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.evs-rb .evs-rb-pc { font: inherit; font-size: 12px; border: 1px solid var(--evs-ligne, rgba(128,128,128,.35)); background: transparent; color: var(--evs-doux, inherit); border-radius: 14px; padding: 4px 10px; cursor: pointer; }
+.evs-rb .evs-rb-pc[aria-pressed="true"] { background: var(--evs-accent, #C2410C); border-color: var(--evs-accent, #C2410C); color: var(--evs-sur-accent, #fff); }
+.evs-rb-filtres { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; margin-bottom: 8px; }
+.evs-rb-filtres label { display: flex; align-items: center; gap: 6px; margin: 0; min-width: 0; border: 1px solid var(--evs-ligne, rgba(128,128,128,.35)); border-radius: 6px; padding: 0 8px; background: var(--evs-barre, transparent); font-weight: 400; }
+.evs-rb-filtres label span { font-size: 12px; color: var(--evs-doux, inherit); opacity: .85; flex: none; }
+/* Seule la couleur de fond est neutralisée : Jeedom garde sa flèche (image de fond non répétée) et la place à droite */
+.evs-rb-filtres select, .evs-rb-filtres input { flex: 1; min-width: 0; width: 100%; border: none !important; background-color: transparent !important; color: inherit; font: inherit; font-size: 13px; font-weight: 600; padding-top: 7px; padding-bottom: 7px; padding-left: 0; outline: none; box-shadow: none !important; height: auto; }
+.evs-rb-filtres input { padding-right: 0; }
+.evs-rb-filtres input { font-weight: 400; }
+.evs-rb-filtres select option { color: #1F2933; background: #fff; }
+.evs-rb-info { font-size: 12px; color: var(--evs-doux, inherit); opacity: .9; margin: 2px 2px 6px; min-height: 16px; }
+.evs-rb-liste { display: flex; flex-direction: column; }
+.evs-rb-st { display: flex; align-items: center; gap: 10px; padding: 6px; border-bottom: 1px solid var(--evs-ligne, rgba(128,128,128,.2)); cursor: pointer; border-radius: 6px; position: relative; }
+.evs-rb-st:hover, .evs-rb-st:focus-visible { background: var(--evs-barre, rgba(128,128,128,.1)); outline: none; }
+.evs-rb-st.evs-rb-actif { background: var(--evs-accent-doux, rgba(194,65,12,.12)); box-shadow: inset 0 0 0 2px var(--evs-accent, #C2410C); }
+.evs-rb-st.evs-attente { opacity: .55; cursor: progress; }
+.evs-rb-lg { width: 38px; height: 38px; flex: none; border-radius: 6px; background: var(--evs-doux, #52606D); color: var(--evs-carte, #fff); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; font-size: 13px; }
+.evs-rb-lg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+/* Miniature Radio (station sans logo) bord à bord, sans fond blanc */
+.evs-rb-lg img[src$="radio-miniature.svg"] { object-fit: cover; background: transparent; }
+.evs-rb-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.evs-rb-nm { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-rb-dt { font-size: 12px; color: var(--evs-doux, inherit); opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-rb-bd { flex: none; font-size: 11px; border: 1px solid var(--evs-accent, #C2410C); color: var(--evs-accent, #C2410C); border-radius: 4px; padding: 1px 5px; }
+.evs-rb-eq { display: none; flex: none; font-size: 11px; font-weight: 700; color: var(--evs-accent, #C2410C); }
+.evs-rb-eq::before { content: "▶ "; }
+.evs-rb-actif .evs-rb-eq { display: inline; }
+.evs-rb-fav { flex: none; width: 26px; text-align: center; font-size: 19px; color: var(--evs-doux, #999); opacity: .7; cursor: pointer; }
+.evs-rb-fav[data-evs-rb-fav="1"] { color: #E6A400; opacity: 1; }
+/* « Lecture seule » : étoiles visibles mais figées */
+.evs-listes-figees [data-evs-rb-fav], .evs-listes-figees [data-evs-pc-abo] { opacity: .4; cursor: default; }
+.evs-listes-figees .evs-pc-abo:disabled { opacity: .5; cursor: default; }
+.evs-rb .evs-rb-plus { display: block; width: 100%; margin-top: 10px; font: inherit; font-size: 13px; color: var(--evs-doux, inherit); background: transparent; border: 1px dashed var(--evs-ligne, rgba(128,128,128,.5)); border-radius: 6px; padding: 7px; cursor: pointer; }
+.evs-rb .evs-rb-plus[hidden] { display: none; }
+.evs-rb-note { font-size: 11px; color: var(--evs-doux, inherit); opacity: .75; margin: 8px 2px 0; }
+/* Flux à risque : ligne grisée, icône d'alerte avec son explication (survol, focus ou appui), confirmation avant lecture */
+.evs-rb-st.evs-rb-risque .evs-rb-lg, .evs-rb-st.evs-rb-risque .evs-rb-tx { opacity: .45; }
+.evs-rb-alerte { flex: none; position: relative; font-size: 17px; line-height: 1; color: #D97706; cursor: help; padding: 2px 4px; outline: none; }
+.evs-rb-bulle { display: none; position: absolute; right: -6px; top: calc(100% + 6px); z-index: 20; width: min(360px, 78vw); padding: 10px 12px; border-radius: 8px; background: #1F2933; color: #E6E8EB; font-size: 12.5px; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal; box-shadow: 0 6px 20px rgba(0,0,0,.35); cursor: default; }
+.evs-rb-alerte:hover .evs-rb-bulle, .evs-rb-alerte:focus .evs-rb-bulle, .evs-rb-alerte.evs-ouverte .evs-rb-bulle { display: block; }
+.evs-rb .evs-rb-reessayer { font: inherit; font-size: 12px; margin-left: 6px; border: 1px solid var(--evs-accent, #C2410C); color: var(--evs-accent, #C2410C); background: transparent; border-radius: 12px; padding: 2px 10px; cursor: pointer; }
+.evs-rb-info-risque { color: #D97706; margin-left: 8px; white-space: nowrap; }
+/* Fenêtre étroite (mobile) : filtres sur deux colonnes, recherche dessous, débit masqué */
+@media (max-width: 520px) {
+  .evs-rb-filtres { grid-template-columns: 1fr 1fr; }
+  .evs-rb-rech { grid-column: 1 / 3; }
+  .evs-rb-bd { display: none; }
+}
+.evs-modale-mobile .evs-rb-filtres { grid-template-columns: 1fr 1fr; }
+.evs-modale-mobile .evs-rb-rech { grid-column: 1 / 3; }
+.evs-modale-mobile .evs-rb-bd { display: none; }
+/* Fenêtre Podcasts (même base que les radios) : onglets, fiche d'un podcast, épisodes */
+.evs-pc .evs-rb-puces { margin-bottom: 10px; }
+.evs-pc .evs-rb-pc { font-size: 13px; padding: 5px 12px; }
+.evs-pc .evs-rb-st[hidden] { display: none; }
+.evs-pc .evs-rb-bd[hidden] { display: none; }
+.evs-pc .evs-pc-retour { margin-bottom: 10px; }
+.evs-pc-entete { display: flex; gap: 12px; margin-bottom: 8px; align-items: flex-start; }
+.evs-pc-couv { width: 84px; height: 84px; flex: none; border-radius: 10px; object-fit: cover; background: var(--evs-barre, rgba(128,128,128,.2)); }
+.evs-pc-fiche-tx { min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.evs-pc-fiche-titre { font-size: 17px; font-weight: 700; }
+.evs-pc-desc { white-space: normal; margin-bottom: 8px; }
+.evs-pc .evs-pc-abo[aria-pressed="true"] { background: var(--evs-accent, #C2410C); border-color: var(--evs-accent, #C2410C); color: var(--evs-sur-accent, #fff); }
+.evs-pc-ep .evs-pc-lecture { background: var(--evs-doux, #52606D); font-size: 15px; }
+.evs-pc-ep .evs-pc-titre { white-space: normal; }
+.evs-modale-mobile .evs-pc-couv { width: 68px; height: 68px; }
+.evs-rb-og.evs-rb-lien { cursor: pointer; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--evs-encre, inherit); }
+/* Podcasts avec le firmware récent : plus de filtres langue ni catégorie, seulement le moteur et la recherche */
+.evs-rb-filtres label[hidden] { display: none !important; }
+.evs-pc[data-evs-pc-simple] .evs-rb-filtres { grid-template-columns: 1fr 1.3fr; }
+@media (max-width: 520px) { .evs-pc[data-evs-pc-simple] .evs-rb-filtres label { grid-column: 1 / -1; } }
+/* Onglets des radios (Internet Radio, Radio Paradise, Hotmix, BBC) ; une radio à liste propre n'a ni listes, ni pays, ni style */
+.evs-rb-og.evs-rb-choix { cursor: pointer; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--evs-encre, inherit); }
+.evs-rb-og.evs-rb-choix.evs-rb-on { background: var(--evs-accent-doux, rgba(194,65,12,.12)); }
+.evs-rb-service .evs-rb-puces, .evs-rb-service .evs-rb-filtres label:not(.evs-rb-rech) { display: none; }
+.evs-rb-service .evs-rb-filtres .evs-rb-rech { grid-column: 1 / -1; }
+.evs-rb-service .evs-rb-st[hidden], .evs-rb-service .evs-rb-dt:empty { display: none; }
+/* Spreaker dans la fenêtre Podcasts (catégories en puces, recherche seule) et fenêtre Apple Music : même modèle que les radios */
+.evs-rb .evs-rb-pc[hidden], .evs-rb .evs-rb-puces[hidden], .evs-am [hidden] { display: none !important; }
+.evs-pc-spreaker .evs-rb-filtres label:not(.evs-rb-rech) { display: none !important; }
+.evs-pc-spreaker .evs-rb-filtres .evs-rb-rech, .evs-am .evs-rb-filtres .evs-rb-rech { grid-column: 1 / -1; }
+.evs-am .evs-dt-etat:empty { display: none; }
+.evs-am .evs-rb-info:empty { min-height: 0; margin: 0; }
+.evs-am .evs-am-lire, .evs-am .evs-am-plus, .evs-am .evs-am-coeur { width: 34px; height: 34px; line-height: 34px; opacity: 1; color: var(--evs-accent, #C2410C); }
+.evs-am .evs-am-lire { font-size: 15px; }
+.evs-am .evs-am-plus { font-size: 22px; }
+.evs-am .evs-am-plus[aria-disabled="true"], .evs-am .evs-am-coeur[aria-disabled="true"] { opacity: .4; }
+/* Cœur d'un titre trouvé, rouge s'il est dans les favoris (comme sur la tuile) */
+.evs-am .evs-am-coeur { font-size: 15px; }
+.evs-am .evs-am-coeur[aria-pressed="true"] i { color: #D64545; }
+.evs-am .evs-am-coeur[aria-busy="true"] { opacity: .5; cursor: progress; }
+.evs-am-reprise i { width: 22px; text-align: center; margin-left: 4px; }
+.evs-am .evs-rb-pc.evs-attente { opacity: .55; cursor: progress; }
+/* Laut.fm dans la fenêtre Radios : ses propres listes, ni pays ni style, genres par lettre */
+.evs-rb-pour-laut, .evs-rb-laut .evs-rb-pour-radio, .evs-rb-laut .evs-rb-filtres label:not(.evs-rb-rech), .evs-rb-genres[hidden] { display: none; }
+.evs-rb-laut .evs-rb-pour-laut { display: flex; }
+.evs-rb-laut .evs-rb-filtres .evs-rb-rech { grid-column: 1 / -1; }
+.evs-rb-laut .evs-rb-dt:empty { display: none; }
+.evs-rb-genres .evs-rb-lettres { gap: 4px; }
+.evs-rb .evs-rb-genres .evs-rb-lettres .evs-rb-pc { min-width: 30px; padding: 4px 6px; text-align: center; }
+.evs-rb .evs-rb-genres .evs-rb-noms .evs-rb-pc { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Fenêtres Qobuz et SoundCloud : boutons ronds « ▶ » et « › », avis (clé absente, album introuvable) */
+.evs-am .evs-am-lire, .evs-am .evs-am-ouvrir { flex: none; box-sizing: border-box; width: 34px; height: 34px; line-height: 32px; text-align: center; border: 1px solid var(--evs-ligne, rgba(127,127,127,.35)); border-radius: 50%; }
+.evs-am .evs-am-ouvrir { font-size: 18px; color: var(--evs-accent, #C2410C); }
+.evs-am .evs-rb-actif .evs-rb-eq ~ .evs-am-lire { display: none; }
+.evs-am .evs-am-avis { margin: 6px 0 10px; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; background: var(--evs-accent-doux, rgba(194,65,12,.12)); color: var(--evs-encre, inherit); }
+.evs-am .evs-am-avis a { color: var(--evs-accent, #C2410C); text-decoration: underline; }
+/* Playlist sans pochette connue : logo du service en grand ; croix du champ de recherche en gris (bleue sinon, dessinée par le navigateur) */
+.evs-am [data-evs-am-playlist] .evs-rb-ico { width: 32px; height: 32px; margin: 0; }
+.evs-am [data-evs-am-playlist] .evs-rb-ico svg { width: 32px; height: 32px; }
+.evs-rb-rech input::-webkit-search-cancel-button { filter: grayscale(1); }
+.evs-rb-og.evs-rb-retour { padding-left: 12px; }
+.evs-sc .evs-sc-derniers { margin-top: 4px; }

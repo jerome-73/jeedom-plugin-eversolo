@@ -1,0 +1,95 @@
+{
+ "format": 1,
+ "id": "monolithe",
+ "nom": "Monolithe",
+ "famille": "Moderne haut de gamme",
+ "inspiration": "Inspiration : électroniques suisses et japonaises contemporaines, blocs d’aluminium usinés dans la masse, détails cuivre.",
+ "description": "Aluminium anodisé titane ou argent, angles vifs, grands chiffres fins pour la fréquence, accent cuivre, nom en capitales très espacées.",
+ "polices": {
+  "titre": {
+   "famille": "Red Hat Display",
+   "graisse": 500,
+   "taille": "18px",
+   "interlettrage": ".16em",
+   "casse": "uppercase"
+  },
+  "corps": {
+   "famille": "Red Hat Text"
+  },
+  "nombres": {
+   "famille": "Red Hat Mono"
+  }
+ },
+ "formes": {
+  "rayon": "6px",
+  "bouton": "6px",
+  "puce": "4px",
+  "transport": "6px",
+  "lecture": "6px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),linear-gradient(180deg,#18191b,#0c0d0e)",
+  "relief": "inset 0 1px 0 rgba(255,255,255,.12)",
+  "encre": "#EDEDED",
+  "doux": "#A0A0A0",
+  "ligne": "#262729",
+  "bouton": "#1c1d1f",
+  "boutonBord": "#303135",
+  "accent": "#E08A5E",
+  "surAccent": "#2a1206",
+  "pochette": "#2a1a12",
+  "piste": "#262729",
+  "puceActive": "rgba(224,138,94,.13)",
+  "molette": {
+   "haut": "#3d3f43",
+   "bas": "#0f1011",
+   "bord": "#55585d",
+   "encre": "#EDEDED"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "barre",
+   "fond": "#0b0b0b",
+   "couleur": "#E08A5E",
+   "echelle": "#8d8d8d"
+  }
+ },
+ "clair": {
+  "fond": "repeating-linear-gradient(0deg,rgba(255,255,255,.2) 0 1px,transparent 1px 3px),linear-gradient(180deg,#d4d6d8,#bfc2c5)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#121314",
+  "doux": "#393d41",
+  "ligne": "#a8acb0",
+  "bouton": "#e2e4e6",
+  "boutonBord": "#9ea2a6",
+  "accent": "#9A4A22",
+  "surAccent": "#fff",
+  "pochette": "#e6cdbf",
+  "piste": "#a8acb0",
+  "puceActive": "#ecd8cd",
+  "molette": {
+   "haut": "#f5f5f5",
+   "bas": "#8f9397",
+   "bord": "#6b6f73",
+   "encre": "#121314"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "barre",
+   "fond": "#0b0b0b",
+   "couleur": "#E08A5E",
+   "echelle": "#8d8d8d"
+  }
+ },
+ "icones": {
+  "trait": 2,
+  "cap": "butt",
+  "cadre": "bar",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": true
+ }
+}

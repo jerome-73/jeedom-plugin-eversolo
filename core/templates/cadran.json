@@ -1,0 +1,95 @@
+{
+ "format": 1,
+ "id": "cadran",
+ "nom": "Cadran 75",
+ "famille": "Vintage",
+ "inspiration": "Inspiration : récepteurs hi-fi des années 70, façade argent brossé, coffret en noyer et grand cadran éclairé.",
+ "description": "Argent brossé, coffret noyer, échelle de vumètre en dB (−∞ à +3) à deux voies avec aiguilles rouges, nom en capitales géométriques.",
+ "polices": {
+  "titre": {
+   "famille": "Jost",
+   "graisse": 500,
+   "taille": "18px",
+   "interlettrage": ".07em",
+   "casse": "uppercase"
+  },
+  "corps": {
+   "famille": "Jost"
+  },
+  "nombres": {
+   "famille": "Jost"
+  }
+ },
+ "formes": {
+  "rayon": "10px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),linear-gradient(180deg,#35393d,#222528)",
+  "relief": "inset 0 1px 0 rgba(255,255,255,.1)",
+  "encre": "#EEF1F3",
+  "doux": "#ABB3BA",
+  "ligne": "#41464b",
+  "bouton": "#2b2f33",
+  "boutonBord": "#4a5056",
+  "accent": "#3FD6C6",
+  "surAccent": "#032b27",
+  "pochette": "#173533",
+  "piste": "#41464b",
+  "puceActive": "rgba(63,214,198,.14)",
+  "molette": {
+   "haut": "#f3f4f5",
+   "bas": "#8c9298",
+   "bord": "#5e646a",
+   "encre": "#111"
+  },
+  "halo": "0 0 14px rgba(63,214,198,.4)",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "dial",
+   "fond": "linear-gradient(180deg,#0b2e2b,#105049)",
+   "echelle": "#a5f5ec",
+   "pointeur": "#ff5a3c"
+  }
+ },
+ "clair": {
+  "fond": "repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px),linear-gradient(180deg,#e6e8ea,#cfd3d6)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#1a1e21",
+  "doux": "#434d55",
+  "ligne": "#b0b6bb",
+  "bouton": "#f1f2f3",
+  "boutonBord": "#aab0b6",
+  "accent": "#0B7F74",
+  "surAccent": "#fff",
+  "pochette": "#c9ebe7",
+  "piste": "#b8bec3",
+  "puceActive": "#d3efeb",
+  "molette": {
+   "haut": "#fff",
+   "bas": "#9aa1a7",
+   "bord": "#6e767d",
+   "encre": "#111"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "dial",
+   "fond": "linear-gradient(180deg,#0b2e2b,#105049)",
+   "echelle": "#a5f5ec",
+   "pointeur": "#ff5a3c"
+  }
+ },
+ "icones": {
+  "trait": 1.8,
+  "cap": "round",
+  "cadre": "dial",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": false
+ }
+}

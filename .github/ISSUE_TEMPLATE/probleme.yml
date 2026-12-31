@@ -1,0 +1,79 @@
+name: Signaler un problème
+description: Quelque chose ne marche pas comme prévu.
+labels: [problème]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        N'envoyez jamais un mot de passe, une clé ou un fichier de sauvegarde. Cachez les adresses IP et MAC sur vos captures.
+  - type: dropdown
+    id: modele
+    attributes:
+      label: Modèle du lecteur
+      options: [DMP-A10, DMP-A8, DMP-A8 Gen 2, DMP-A6, DMP-A6 Gen 2, DMP-A6 Master Edition, Play, T8, T10, SA200, Autre]
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware du lecteur
+      description: Page de l'équipement, section « Informations ».
+      placeholder: 1.6.40
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Version du plugin
+      description: Configuration du plugin, section « Informations ».
+      placeholder: 0.2.13
+    validations:
+      required: true
+  - type: input
+    id: jeedom
+    attributes:
+      label: Version de Jeedom
+      placeholder: 4.6.2
+    validations:
+      required: true
+  - type: input
+    id: navigateur
+    attributes:
+      label: Appareil et navigateur
+      placeholder: iPhone, Safari
+  - type: dropdown
+    id: sujet
+    attributes:
+      label: Sujet
+      options: [Tuile et templates, Streaming et recherche, Radios et podcasts, Favoris et playlists, Entrées et sorties, Écran et recopie, Réglages audio, Réveil, Commandes et scénarios, Installation et démon, Autre]
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Ce que vous avez fait
+      placeholder: |
+        1. J'ouvre…
+        2. Je clique sur…
+    validations:
+      required: true
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Ce que vous attendiez, et ce que vous avez vu
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Fichier de diagnostic et captures
+      description: Configuration du plugin, « Diagnostic et maintenance », « Exporter le diagnostic (JSON) ». Glissez le fichier ici.
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: Vérifications
+      options:
+        - label: J'ai lu la page « Dépannage » et les « Questions fréquentes ».
+          required: true
+        - label: J'ai relu mes fichiers, ils ne contiennent aucune donnée privée.
+          required: true

@@ -1,0 +1,345 @@
+/* Fenêtre « Réglages avancés » (lecture seule). Variables de la tuile (--evs-*) avec repli pour l'affichage standard.
+   Repli mobile par container query : aucun bouton ne dépasse l'écran (contrôlé à 390 et 320 px). */
+.evs-reg { --r-encre: var(--evs-encre, inherit); --r-doux: var(--evs-doux, #6b7280); --r-ligne: var(--evs-ligne, rgba(128,128,128,.3)); --r-barre: var(--evs-barre, rgba(128,128,128,.12)); --r-accent: var(--evs-accent, #337ab7); --r-accent-doux: var(--evs-accent-doux, rgba(51,122,183,.15)); --r-sur-accent: var(--evs-sur-accent, #fff);
+  container-type: inline-size; container-name: evsreg; max-width: 100%; font-size: 14px; line-height: 1.35; }
+.evs-reg, .evs-reg * { box-sizing: border-box; }
+.evs-reg button { font-family: inherit; cursor: pointer; }
+.evs-reg-bandeau { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 20px; padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--r-ligne); border-radius: 10px; background: var(--r-barre); }
+.evs-reg-bandeau span { min-width: 0; display: flex; flex-direction: column; }
+.evs-reg-bandeau small { font-size: 11px; color: var(--r-doux); display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.evs-reg-bandeau b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-reg-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.evs-reg-onglets button { flex: 0 1 auto; min-width: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--r-ligne); background: transparent; color: var(--r-doux); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-reg-onglets button[aria-selected="true"] { border-color: var(--r-accent); background: var(--r-accent-doux); color: var(--evs-encre, inherit); }
+.evs-reg-panneau { columns: 2 280px; column-gap: 22px; }
+.evs-reg-panneau[hidden] { display: none; }
+/* Une seule section (Lecture, Entrées, Sortie analogique) : ses lignes se partagent les deux colonnes */
+.evs-reg-panneau > .evs-reg-sec:only-child { break-inside: auto; }
+.evs-reg-panneau > .evs-reg-sec:only-child > .evs-reg-l { break-inside: avoid; }
+/* Onglets DSP, Égaliseur, Style sonore et Qualité : liste à gauche (40 %), courbes ou curseurs à droite (60 %) ; une colonne sur téléphone */
+.evs-reg-deux { columns: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; align-items: start; }
+.evs-reg-deux[hidden] { display: none; }
+@container evsreg (min-width: 561px) {
+  .evs-reg-deux { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; }
+  .evs-reg-deux { padding-top: 4px; }
+  .evs-reg-deux > * { grid-column: 1; }
+  .evs-reg-deux > .evs-reg-droite { grid-column: 2; grid-row: 1 / span 2; }
+  .evs-reg-deux > .evs-reg-vide { grid-column: 1 / -1; }
+  .evs-reg-deux > .evs-reg-avis { grid-column: 1 / -1; grid-row: 1; }
+  .evs-reg-avis ~ .evs-reg-droite { grid-row: 2 / span 2; }
+}
+.evs-reg-sec { break-inside: avoid; margin: 0 0 14px; min-width: 0; }
+.evs-reg-sec h4 { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--r-doux); }
+.evs-reg-l { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 4px 2px; border-bottom: 1px solid var(--r-ligne); }
+.evs-reg-l:last-child { border-bottom: none; }
+.evs-reg-n { min-width: 0; flex: 1 1 50%; display: flex; align-items: center; }
+.evs-reg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-reg-v { min-width: 0; flex: 0 1 50%; text-align: right; font-weight: 600; overflow: hidden; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.evs-reg-v small { font-weight: 400; color: var(--r-doux); overflow: hidden; text-overflow: ellipsis; }
+.evs-reg-i { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: none; margin-left: 6px; border: 1px solid var(--r-doux); border-radius: 50%; color: var(--r-doux); font-size: 10px; font-style: italic; cursor: help; position: relative; vertical-align: middle; }
+.evs-reg { position: relative; }
+.evs-reg-bulle { display: none; position: absolute; z-index: 60; width: max-content; padding: 6px 8px; border-radius: 8px; background: var(--evs-carte, #fff); color: var(--evs-encre, inherit); border: 1px solid var(--r-ligne); box-shadow: 0 4px 14px rgba(0,0,0,.25); font-style: normal; font-size: 12px; font-weight: 400; line-height: 1.35; text-align: left; white-space: pre-line; pointer-events: none; }
+.evs-reg-pastille { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--r-ligne); white-space: nowrap; }
+.evs-reg-oui { background: var(--r-accent-doux); border-color: var(--r-accent); }
+.evs-reg-non { color: var(--r-doux); }
+.evs-reg-jauge { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--r-ligne); overflow: hidden; flex: none; }
+.evs-reg-jauge i { display: block; height: 100%; background: var(--r-accent); }
+.evs-reg-courant { font-size: 11px; font-style: normal; color: var(--r-accent); margin-left: 4px; white-space: nowrap; flex: none; }
+.evs-reg-n:has(.evs-reg-courant) { flex-wrap: wrap; row-gap: 0; }
+.evs-reg-vide { padding: 8px 2px; color: var(--r-doux); font-size: 13px; }
+.evs-reg-avis { column-span: all; display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; padding: 8px 12px; border: 1px dashed var(--r-ligne); border-radius: 8px; color: var(--r-doux); font-size: 13px; line-height: 1.35; }
+.evs-reg-avis span { min-width: 0; overflow-wrap: anywhere; }
+.evs-reg-voir { padding: 7px 14px; border-radius: 10px; border: 1px solid var(--r-accent); background: transparent; color: var(--evs-encre, inherit); font-size: 13px; font-weight: 600; }
+.evs-reg-voir { margin-top: 6px; }
+.evs-reg-voir { display: none; }
+/* Profils (accordéon, une courbe ouverte) */
+.evs-reg-profils { columns: auto; }
+.evs-reg-profil { border: 1px solid var(--r-ligne); border-radius: 10px; margin-bottom: 6px; overflow: hidden; }
+.evs-reg-profil-tete { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 8px 10px; border: none; background: transparent; color: inherit; text-align: left; }
+.evs-reg-profil-tete b { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-reg-profil-tete small { color: var(--r-doux); white-space: nowrap; }
+.evs-reg-type { font-size: 11px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--r-ligne); color: var(--r-doux); }
+.evs-reg-gain { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.evs-reg-fort { color: #d97706; }
+.evs-reg-ouvert .evs-reg-profil-tete { background: var(--r-barre); }
+.evs-reg-profil-corps { padding: 8px 10px 10px; }
+.evs-reg-echelle { display: flex; justify-content: flex-end; font-size: 10px; color: var(--r-doux); }
+.evs-reg-courbe { display: block; width: 100%; height: 100px; background: var(--r-barre); border-radius: 6px; }
+.evs-reg-courbe polyline { stroke: var(--r-accent); stroke-width: 2; }
+.evs-reg-courbe polyline.evs-reg-peq { stroke: var(--r-accent); }
+.evs-reg-courbe polyline.evs-reg-geq { stroke: #38bdf8; }
+.evs-reg-echelle > span:last-child { margin-left: auto; }
+.evs-reg-legende { display: inline-flex; align-items: center; gap: 4px; }
+.evs-reg-legende i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-left: 4px; }
+.evs-reg-lg-peq { background: var(--r-accent); }
+.evs-reg-lg-geq { background: #38bdf8; }
+.evs-reg-zero { stroke: var(--r-ligne); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.evs-reg-freqs { display: flex; justify-content: space-between; font-size: 10px; color: var(--r-doux); font-variant-numeric: tabular-nums; }
+.evs-reg-freqs-log { display: block; position: relative; height: 13px; }
+.evs-reg-freqs-log .evs-reg-f2 { visibility: hidden; }
+.evs-reg-freqs-log span { position: absolute; top: 0; flex: none; transform: translateX(-50%); overflow: visible; white-space: nowrap; }
+.evs-reg-freqs span { flex: 1 1 0; min-width: 0; text-align: center; overflow: hidden; }
+/* Mode modification (contrôles cachés tant que « Modifier » n'est pas pressé) */
+.evs-reg-ctl { display: none; flex: 0 1 55%; min-width: 0; justify-content: flex-end; }
+.evs-reg-edition [data-evs-edit] .evs-reg-ctl { display: flex; }
+.evs-reg-edition [data-evs-edit] .evs-reg-v { display: none; }
+.evs-reg-sel { display: flex; align-items: center; gap: 6px; max-width: 100%; min-height: 36px; padding: 4px 10px; border: 1px solid var(--r-accent); border-radius: 8px; background: transparent; color: var(--evs-encre, inherit); font-weight: 600; font-size: 13px; }
+.evs-reg-sel span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-reg-sel::after { content: "▾"; color: var(--r-doux); flex: none; }
+.evs-reg-inter { width: 46px; height: 26px; border-radius: 13px; border: 0; background: var(--r-ligne); position: relative; flex: none; padding: 0; }
+.evs-reg-inter::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: left .12s; }
+.evs-reg-inter.on { background: var(--r-accent); }
+.evs-reg-inter.on::after { left: 23px; }
+.evs-reg-stat { display: block; align-self: flex-end; min-height: 14px; line-height: 14px; font-size: 11px; font-weight: 600; white-space: nowrap; text-align: right; }
+.evs-reg-stat.ok { color: #15803d; }
+.evs-modale.evs-sombre .evs-reg-stat.ok, .evs-sombre .evs-reg-stat.ok { color: #4ade80; }
+.evs-reg-stat.at::before { content: ""; display: inline-block; box-sizing: border-box; width: 10px; height: 10px; margin-right: 4px; border: 2px solid var(--r-ligne); border-top-color: var(--r-accent); border-radius: 50%; vertical-align: middle; animation: evs-reg-tourne 1s linear infinite; }
+@keyframes evs-reg-tourne { to { transform: rotate(360deg); } }
+.evs-reg-ecart { margin: 6px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid #b91c1c; background: rgba(185,28,28,.12); font-size: 12px; }
+/* Lot C : entrées DSP en mode modification (interrupteur + profil) ; l'état lu est remplacé par les contrôles */
+.evs-reg-edition [data-evs-edit="dsp"] .evs-reg-v { display: none; }
+[data-evs-edit="dsp"] .evs-reg-ctl { gap: 8px; align-items: center; }
+[data-evs-edit="dsp"] .evs-reg-sel { min-width: 0; }
+@container evsreg (max-width: 560px) {
+  .evs-reg-edition [data-evs-edit="dsp"] { flex-wrap: wrap; }
+  .evs-reg-edition [data-evs-edit="dsp"] .evs-reg-n { flex: 1 1 100%; }
+  .evs-reg-edition [data-evs-edit="dsp"] .evs-reg-ctl { flex: 1 1 auto; justify-content: space-between; }
+  .evs-reg-edition [data-evs-edit="dsp"] .evs-reg-sel { flex: 1 1 auto; justify-content: space-between; }
+}
+@container evsreg (max-width: 560px) {
+  .evs-reg-ctl { flex-basis: auto; }
+  .evs-reg-haut { flex-direction: column; align-items: stretch; }
+  .evs-reg-actions { align-items: stretch; }
+  .evs-reg-boutons { justify-content: space-between; gap: 10px; }
+  .evs-reg-act { flex: 1 1 0; }
+  .evs-reg-act button { flex: 1 1 auto; }
+}
+/* Fenêtre étroite (téléphone, application) : une colonne, onglets en grille de 3 colonnes (2 si la place manque), repli des entrées et des profils */
+@container evsreg (max-width: 560px) {
+  .evs-reg-panneau { columns: 1; }
+  .evs-reg-onglets { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+  .evs-reg-onglets button { width: 100%; padding: 6px 4px; font-size: 12px; line-height: 1.15; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+  .evs-reg-bandeau { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+  .evs-reg-sec:not(.evs-reg-tout) .evs-reg-repli { display: none; }
+  .evs-reg-voir { display: block; width: 100%; }
+    .evs-reg-profil-tete small { display: none; }
+}
+/* Grande fenêtre, courbes et curseurs sur deux colonnes à droite */
+@container evsreg (min-width: 900px) {
+  .evs-reg-profils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; align-items: start; }
+  .evs-reg-profils > .evs-reg-ptitre, .evs-reg-profils > .evs-reg-voir { grid-column: 1 / -1; margin-bottom: 0; }
+  .evs-reg-profils > .evs-reg-profil { margin: 0; }
+  .evs-reg-profil-tete .evs-reg-type { display: none; }
+  .evs-reg-freqs:not(.evs-reg-freqs-log) .evs-reg-f2 { visibility: hidden; }
+  .evs-reg-freqs span { overflow: visible; }
+}
+/* Fenêtre réduite, courbes sur une colonne à droite ; à gauche, l'état et le profil d'une entrée passent l'un sous l'autre */
+@container evsreg (min-width: 561px) and (max-width: 899px) {
+  .evs-reg-profil-tete .evs-reg-type { display: none; }
+  .evs-reg-src .evs-reg-v { flex: 0 1 auto; flex-direction: column; align-items: flex-end; gap: 1px; max-width: 52%; }
+  .evs-reg-src .evs-reg-v small { max-width: 100%; white-space: nowrap; }
+  .evs-reg-edition .evs-reg-src[data-evs-edit] { flex-wrap: wrap; row-gap: 4px; padding: 6px 2px; }
+  .evs-reg-edition .evs-reg-src[data-evs-edit] .evs-reg-n { flex: 1 1 60%; }
+  .evs-reg-edition .evs-reg-src[data-evs-edit] .evs-reg-ctl { display: contents; }
+  .evs-reg-edition .evs-reg-src[data-evs-edit] .evs-reg-sel { flex: 1 1 100%; max-width: 100%; justify-content: space-between; }
+}
+@container evsreg (max-width: 360px) {
+  .evs-reg-f2 { visibility: hidden; }
+  .evs-reg-freqs { font-size: 9px; }
+}
+/* Bandeau d'information avec « Relire » et « Modifier » (chacun avec son info-bulle) ; en-tête fixe pendant le défilement (fenêtre à thème) */
+.evs-reg-tete { margin-bottom: 4px; }
+.evs-modale .evs-reg-tete { position: sticky; top: -14px; z-index: 6; padding-top: 14px; margin-top: -14px; background: var(--evs-carte); }
+.evs-reg-haut { display: flex; align-items: stretch; gap: 10px; margin-bottom: 10px; }
+.evs-reg-haut .evs-reg-bandeau { flex: 1 1 auto; min-width: 0; margin-bottom: 0; }
+.evs-reg-actions { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 2px; flex: none; }
+.evs-reg-boutons { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.evs-reg-act { display: flex; align-items: center; gap: 4px; }
+.evs-reg-act .evs-reg-i { margin-left: 2px; }
+.evs-reg-act button { min-height: 32px; padding: 5px 16px; border: 1px solid var(--r-accent); background: transparent; color: var(--evs-encre, inherit); font-size: 13px; font-weight: 600; white-space: nowrap; flex: 1 1 auto; }
+.evs-reg-edition .evs-reg-modifier { background: var(--r-accent); color: var(--r-sur-accent); }
+/* « Modifier » ne sert pas dans l'onglet « Réveil » : caché, sa place est gardée pour que rien ne bouge */
+.evs-reg-tete:has([data-evs-onglet="reveil"][aria-selected="true"]) .evs-reg-act:has(.evs-reg-modifier) { visibility: hidden; }
+.evs-reg-edition .evs-reg-bandeau { border-color: var(--r-accent); }
+.evs-reg .evs-reg-inter { border-radius: 999px !important; border: 0 !important; }
+.evs-reg .evs-reg-inter::after { border-radius: 50% !important; }
+.evs-reg .evs-reg-sel::after { border-radius: 0 !important; }
+.evs-reg .evs-reg-i { border-radius: 50% !important; }
+/* Onglet DSP / Égaliseur : un groupe pour le DSP, un pour l'égaliseur, chacun avec ses entrées ou sorties et ses profils */
+
+/* Mode « toutes les modifications » (dangereux) : encart rouge visible seulement pendant la modification, entre le bandeau et les boutons */
+.evs-reg-alerte { display: none; flex: none; flex-direction: column; justify-content: center; padding: 8px 10px; border: 1px solid #dc2626; border-radius: 10px; background: rgba(220, 38, 38, .14); color: var(--evs-encre, inherit); white-space: nowrap; }
+.evs-reg-alerte small { display: flex; align-items: center; gap: 4px; font-size: 11px; }
+.evs-reg-alerte small .evs-reg-i { margin-left: 2px; }
+.evs-reg-alerte b { font-weight: 600; }
+.evs-reg-danger.evs-reg-edition .evs-reg-alerte { display: flex; }
+/* Le bandeau garde ses valeurs sur une ligne à côté de l'encart */
+.evs-reg-danger.evs-reg-edition .evs-reg-bandeau { column-gap: 14px; }
+/* Fenêtre réduite : la place manque à côté du bandeau, l'encart passe dessous sur une seule ligne */
+@container evsreg (min-width: 561px) and (max-width: 949px) {
+  .evs-reg-haut { flex-wrap: wrap; }
+  .evs-reg-haut .evs-reg-bandeau { flex: 1 1 0; }
+  .evs-reg-alerte { order: 3; flex: 1 1 100%; flex-direction: row-reverse; align-items: center; gap: 8px; padding: 4px 10px; }
+}
+.evs-reg-danger.evs-reg-edition .evs-reg-risque .evs-reg-t { border-bottom: 2px solid #dc2626; padding-bottom: 1px; }
+
+/* Réglage dont l'interrupteur est sur Non : grisé, sans réaction aux clics */
+.evs-reg-l.evs-reg-inactif .evs-reg-ctl, .evs-reg-l.evs-reg-inactif .evs-reg-v { opacity: .4; pointer-events: none; }
+/* Fenêtre « Écran de veille » : mêmes contrôles que les réglages avancés, toujours affichés (grisés en lecture seule) */
+.evs-veille .evs-reg-ctl { display: flex; }
+.evs-veille .evs-reg-sel, .evs-veille .evs-reg-inter { cursor: pointer; }
+.evs-veille [disabled] { opacity: .5; cursor: default; }
+.evs-veille [hidden] { display: none !important; }
+.evs-veille .evs-veille-prochain { min-height: 0; padding: 2px 2px 8px; font-size: 12px; color: var(--r-doux); }
+
+/* Édition des profils (nouveau, renommer, préréglage, supprimer), visible en mode modification seulement */
+.evs-reg-pnouveau, .evs-reg-pacts { display: none; }
+.evs-reg-edition .evs-reg-pnouveau { display: block; }
+/* « Nouveau profil » à droite du titre ; la ligne a la même hauteur avec ou sans le bouton, le titre reste en face de celui de gauche */
+.evs-reg-ptitre { display: flex; align-items: center; gap: 12px; min-height: 28px; margin: -6px 0 4px; }
+.evs-reg-ptitre h4 { margin: 0; }
+/* Les trois boutons d'un profil tiennent sur une ligne, même dans une carte de 230 px */
+.evs-reg-edition .evs-reg-pacts { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 8px; }
+.evs-reg-pnouveau button, .evs-reg-pacts button, .evs-reg-pacts select { min-height: 36px; padding: 4px 12px; border: 1px solid var(--r-accent); background: transparent; color: var(--evs-encre, inherit); font-weight: 600; font-size: 13px; }
+.evs-reg-pacts select { border-radius: 8px; max-width: 100%; }
+.evs-reg-pacts .evs-reg-psup { border-color: #b91c1c; color: #b91c1c; }
+.evs-reg-pacts button { flex: 1 1 auto; min-width: 0; }
+/* Fenêtre d'édition d'un profil (gain global, bandes, préréglage avec aperçu) */
+.evs-reg-modale { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 8px; background: rgba(0,0,0,.55); box-sizing: border-box; }
+.evs-reg-modale-corps { box-sizing: border-box; width: 100%; max-width: 640px; max-height: 100%; overflow: auto; padding: 0 12px 12px; border-radius: 12px; border: 1px solid var(--r-ligne); background: var(--evs-fond, #fff); color: var(--evs-encre, #222); }
+.evs-modale.evs-sombre .evs-reg-modale-corps, .evs-sombre .evs-reg-modale-corps { background: #1b1d22; color: #e8e8e8; }
+.evs-reg-ed-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.evs-reg-ed-tete b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-reg-ed-tete button, .evs-reg-ed-actions button, .evs-reg-ed-preset button { min-height: 36px; padding: 4px 14px; border: 1px solid var(--r-accent); background: transparent; color: inherit; font-weight: 600; }
+.evs-reg-ed h5 { margin: 12px 0 4px; font-size: 13px; }
+.evs-reg-ed-bande { display: flex; align-items: center; gap: 6px 12px; padding: 4px 0; border-bottom: 1px solid var(--r-ligne); }
+.evs-reg-ed-bande > .evs-reg-ed-v { flex: 1 1 auto; }
+.evs-reg-ed-bande > span { flex: 0 0 58px; font-weight: 600; font-size: 13px; }
+.evs-reg-ed-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.evs-reg-ed-preset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.evs-reg-ed-preset select { min-height: 36px; border-radius: 8px; border: 1px solid var(--r-accent); max-width: 100%; }
+.evs-reg-ed-stat { position: fixed; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 12px; font-weight: 600; color: #fff; pointer-events: none; }
+.evs-reg-ed-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.evs-reg-ed-chips button { display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 4px 8px; border: 1px solid var(--r-ligne); border-radius: 8px; background: transparent; color: inherit; line-height: 1.2; }
+.evs-reg-ed-chips button small { font-size: 10px; color: var(--r-doux); }
+.evs-reg-ed-chips button[aria-pressed=true] { border-color: var(--r-accent); background: var(--r-accent-doux); }
+.evs-reg-ed-pan { border-top: 1px solid var(--r-ligne); }
+.evs-reg-ed-preset select { background: transparent; color: inherit; }
+.evs-reg-ed-preset select option { color: #222; }
+.evs-reg-courbe polyline.evs-reg-avant { stroke: #9aa0a6; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.evs-reg-lg-avant { background: #9aa0a6; }
+
+/* Fenêtre d'édition d'un profil (refonte) : voyant, graphique à axes, barre d'essai, champs sur deux colonnes */
+/* Le nom du profil, la croix et le graphique restent en haut, les réglages défilent dessous ; écran peu haut : le graphique défile aussi */
+.evs-reg-ed-tete { position: sticky; top: 0; z-index: 6; box-sizing: border-box; height: 48px; margin: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; background: var(--evs-fond, #fff); }
+.evs-sombre .evs-reg-ed-tete { background: #1b1d22; }
+.evs-reg-ed-nom { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.evs-reg-ed-tete .evs-reg-ed-x { justify-self: end; display: inline-flex; }
+.evs-reg-ed-tete .evs-reg-ed-enr { background: var(--r-accent); color: var(--r-sur-accent); border-radius: 999px; }
+.evs-reg-ed-voyant { flex: none; width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.evs-reg-ed-oui { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.25); }
+.evs-reg-ed-non { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.25); }
+.evs-reg-ed-graph { border: 1px solid var(--r-ligne); border-radius: 8px; background: var(--r-barre); }
+.evs-reg-ed-svg { display: block; width: 100%; height: auto; }
+.evs-reg-ed-grille { stroke: var(--r-ligne); stroke-width: 1; }
+.evs-reg-ed-zero { stroke: var(--r-doux); stroke-width: 1.5; }
+.evs-reg-ed-txt { fill: var(--r-doux); font-size: 6.5px; }
+.evs-reg-ed-txt0 { fill: currentColor; }
+.evs-reg-ed-svg polyline { vector-effect: non-scaling-stroke; }
+.evs-reg-ed-ref { stroke: #9aa0a6; stroke-width: 2; stroke-dasharray: 5 4; }
+.evs-reg-ed-ap { stroke: var(--r-accent); stroke-width: 2.5; }
+.evs-reg-ed-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0; font-size: 11px; color: var(--r-doux); }
+.evs-reg-ed-legende i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; margin-right: 4px; vertical-align: middle; }
+.evs-reg-ed-legende .evs-reg-lg-avant { border-top-style: dashed; border-color: #9aa0a6; }
+.evs-reg-ed-legende .evs-reg-lg-peq { border-color: var(--r-accent); }
+.evs-reg-ed-actions button:disabled { opacity: .45; }
+.evs-reg-ed-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+/* Téléphone : un réglage par ligne, pour garder une barre assez longue */
+@media (max-width: 480px) { .evs-reg-ed .evs-reg-ed-2 { grid-template-columns: minmax(0, 1fr); } .evs-reg-ed-bande { gap: 6px 4px; } .evs-reg-ed-bande > span { flex-basis: 54px; } }
+.evs-reg-ed-c2 { min-width: 0; border: 1px solid var(--r-ligne); border-radius: 8px; padding: 6px 8px; }
+.evs-reg-ed-c2.evs-reg-ed-preset { align-content: flex-start; gap: 2px 8px; margin-top: 0; }
+.evs-reg-ed-c2 > small { display: block; margin-bottom: 2px; color: var(--r-doux); }
+.evs-reg-ed-c2 select { width: 100%; min-height: 36px; border-radius: 8px; border: 1px solid var(--r-accent); background: transparent; color: inherit; }
+.evs-reg-ed-c2 select option { color: #222; }
+
+/* Légende dans le graphique (en haut à droite), message d'état dans l'en-tête, bouton Enregistrer dans la barre d'essai */
+.evs-reg-ed-gw { position: relative; }
+.evs-reg-ed-gw .evs-reg-ed-legende { position: absolute; top: 3px; right: 6px; margin: 0; gap: 2px 8px; font-size: 8px; line-height: 1.2; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.evs-reg-ed-gw .evs-reg-ed-legende i { width: 10px; }
+.evs-reg-ed-tete .evs-reg-ed-stat { position: static; color: var(--r-accent); text-align: left; font-size: 11px; min-width: 0; pointer-events: auto; }
+.evs-reg-ed-actions .evs-reg-ed-enr { background: var(--r-accent); color: var(--r-sur-accent); border-radius: 999px; }
+.evs-reg-ed-actions { gap: 5px; }
+.evs-reg-ed-actions button { min-height: 32px; padding: 3px 9px; font-size: 12.5px; }
+/* Bandes : une seule ligne sur ordinateur, deux lignes de 5 sur téléphone */
+.evs-reg-ed-chips { flex-wrap: nowrap; gap: 4px; }
+.evs-reg-ed-chips button { flex: 1 1 0; min-width: 0; padding: 4px 2px; }
+.evs-reg-ed-chips button b { font-size: 13px; }
+@media (max-width: 560px) { .evs-reg-ed-chips { flex-wrap: wrap; } .evs-reg-ed-chips button { flex: 0 0 calc(20% - 4px); } }
+.evs-reg-ed-chips button { box-sizing: border-box; }
+.evs-reg-ed-pleine { grid-template-columns: 1fr; }
+.evs-reg-ed-delai { display: block; margin-top: 4px; font-size: 11px; color: var(--r-doux); }
+/* Interrupteurs du paramétrique et du graphique 15 bandes */
+.evs-reg-ed h5.evs-reg-ed-titre { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.evs-reg-ed-actif { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 12px; cursor: pointer; }
+.evs-reg-ed-actif input { accent-color: var(--r-accent); }
+.evs-reg-ed-eteint { opacity: .5; }
+
+/* Fenêtre d'édition d'un profil : son bloc est à côté des réglages, sans largeur mesurée, pour couvrir tout l'écran dans Safari */
+.evs-reg.evs-reg-hors { container-type: normal; position: static; }
+/* Téléphone : tout est resserré pour laisser la place aux réglages ; ce qui se touche garde 30 px de haut */
+@container evsreg (max-width: 560px) {
+  /* L'en-tête défile avec les réglages : fixe, il en cacherait le quart */
+  .evs-modale .evs-reg-tete { position: static; margin-top: 0; padding-top: 0; }
+  .evs-reg-haut { position: relative; gap: 6px; margin-bottom: 6px; }
+  /* État du lecteur : libellés et valeurs à la suite, sur deux lignes */
+  .evs-reg-haut .evs-reg-bandeau { display: flex; flex-wrap: wrap; gap: 0 10px; padding: 4px 8px; border-radius: 8px; line-height: 17px; }
+  .evs-reg-bandeau > span { flex-direction: row; align-items: center; gap: 4px; max-width: 100%; }
+  .evs-reg-bandeau small, .evs-reg-bandeau b { font-size: 11px; }
+  .evs-reg-bandeau .evs-reg-i { width: 13px; height: 13px; margin-left: 0; font-size: 9px; }
+  .evs-reg-boutons { gap: 8px; }
+  /* « Envoi… » : posé sur le bord du bandeau, sans place réservée */
+  .evs-reg-stat { position: absolute; top: -7px; right: 8px; min-height: 0; padding: 0 6px; border-radius: 7px; background: var(--evs-carte, var(--evs-fond, #fff)); }
+  .evs-reg-stat:empty { display: none; }
+  .evs-reg-onglets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
+  .evs-reg-alerte { flex-direction: row-reverse; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 8px; font-size: 11px; line-height: 17px; }
+  .evs-reg-sec { margin-bottom: 10px; }
+  .evs-reg-sec h4 { margin-bottom: 2px; font-size: 11px; }
+  .evs-reg-l { min-height: 32px; padding: 3px 2px; font-size: 13px; }
+  .evs-reg-inter { width: 42px; height: 24px; }
+  .evs-reg-inter::after { width: 18px; height: 18px; }
+  .evs-reg-inter.on::after { left: 21px; }
+  .evs-reg-profil { margin-bottom: 5px; }
+  .evs-reg-profil-tete { min-height: 32px; padding: 4px 8px; font-size: 13px; }
+  .evs-reg-profil-corps { padding: 6px 8px 8px; }
+  .evs-reg-courbe { height: 72px; }
+  /* Entrées et sorties : nom, interrupteur et profil sur une seule ligne */
+  .evs-reg-edition [data-evs-edit="dsp"] { flex-wrap: nowrap; }
+  .evs-reg-edition [data-evs-edit="dsp"] .evs-reg-n { flex: 1 1 44%; }
+  .evs-reg-edition [data-evs-edit="dsp"] .evs-reg-ctl { flex: 1 1 56%; }
+  .evs-st .evs-reg-ed-2 { gap: 5px; }
+  .evs-st .evs-reg-ed-c2 { padding: 3px 8px 4px; }
+  /* « Nouveau profil » sur la ligne du titre */
+  .evs-reg-ptitre { gap: 8px; min-height: 0; margin: 0 0 4px; }
+  .evs-reg-ptitre h4 { flex: 1 1 0; min-width: 0; }
+  .evs-reg-edition .evs-reg-pacts { gap: 6px; margin-top: 6px; }
+}
+/* Édition d'un profil sur téléphone : tout l'écran ; le titre, les messages et la courbe restent en vue pendant le réglage */
+@media (max-width: 480px) {
+  .evs-reg-modale { align-items: stretch; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .evs-reg-modale-corps { padding: 0 10px 12px; border: 0; border-radius: 0; overscroll-behavior: contain; }
+  .evs-reg-ed-tete { height: 38px; }
+  .evs-reg-ed-actions { margin: 6px 0; }
+  .evs-reg-ed .evs-reg-ed-2 { gap: 5px; margin-top: 5px; }
+  .evs-reg-ed-c2 { padding: 3px 8px 4px; }
+  .evs-reg-ed-chips button { min-height: 32px; }
+}
+/* Le graphique et ses boutons restent en place, seuls les réglages défilent dessous ; écran bas (téléphone couché) : les boutons seulement */
+.evs-reg-ed-fixe { position: sticky; top: 48px; z-index: 5; display: flow-root; background: var(--evs-fond, #fff); border-bottom: 1px solid var(--r-ligne); }
+.evs-sombre .evs-reg-ed-fixe { background: #1b1d22; }
+@media (max-width: 480px) { .evs-reg-ed-fixe { top: 38px; } }
+@media (max-height: 499px) {
+  .evs-reg-ed-fixe { display: contents; }
+  .evs-reg-ed-fixe .evs-reg-ed-actions { position: sticky; top: 48px; z-index: 5; margin: 0; padding: 6px 0; background: var(--evs-fond, #fff); border-bottom: 1px solid var(--r-ligne); }
+  .evs-sombre .evs-reg-ed-fixe .evs-reg-ed-actions { background: #1b1d22; }
+}
+@media (max-height: 499px) and (max-width: 480px) { .evs-reg-ed-fixe .evs-reg-ed-actions { top: 38px; } }

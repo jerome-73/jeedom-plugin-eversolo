@@ -1,0 +1,43 @@
+/* Fenêtre « Albums de l'artiste » : onglets des services, artiste, grille de pochettes ; le reste (lignes, puces, avis) vient de eversolo.radios.css */
+.evs-aa-onglets .evs-rb-ico i { width: 22px; text-align: center; }
+.evs-aa .evs-aa-tete { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.evs-aa .evs-aa-photo { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; overflow: hidden; border-radius: 50%; background: var(--evs-barre, rgba(128,128,128,.2)); color: var(--evs-doux, inherit); font-size: 20px; }
+.evs-aa .evs-aa-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.evs-aa .evs-aa-qui { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.evs-aa .evs-aa-nom { overflow: hidden; font-size: 17px; font-weight: 700; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.evs-aa .evs-aa-detail { white-space: normal; }
+.evs-aa .evs-aa-revenir, .evs-aa .evs-pc-retour { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-aa .evs-aa-revenir { flex: 0 1 auto; max-width: 45%; }
+.evs-aa .evs-aa-barre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.evs-aa .evs-aa-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; margin: 4px 0 10px; }
+.evs-aa .evs-aa-grille:empty { display: none; }
+.evs-aa .evs-aa-autres { margin-top: 14px; }
+.evs-aa .evs-aa-autres .evs-rb-dt { margin: 0 0 12px; white-space: normal; }
+.evs-aa .evs-aa-chercher.evs-attente { opacity: .55; cursor: progress; }
+.evs-aa .evs-aa-grille .evs-am-refus { grid-column: 1 / -1; margin: 0; }
+.evs-aa .evs-aa-al { min-width: 0; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+.evs-aa .evs-aa-im { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 4px; border-radius: 10px; background: var(--evs-barre, rgba(128,128,128,.2)); color: var(--evs-doux, inherit); font-size: 34px; }
+.evs-aa .evs-aa-im::before { content: ""; padding-top: 100%; }
+.evs-aa .evs-aa-im img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.evs-f-rect .evs-aa .evs-aa-al:not(.evs-aa-ar) .evs-aa-im { border-radius: 4px; }
+.evs-aa .evs-aa-al b { overflow: hidden; font-size: 13px; font-weight: 700; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.evs-aa .evs-aa-al small { min-height: 1.3em; font-size: 12px; line-height: 1.3; color: var(--evs-doux, inherit); }
+.evs-aa .evs-aa-ar { align-items: center; text-align: center; }
+.evs-aa .evs-aa-ar b { max-width: 100%; }
+.evs-aa .evs-aa-ar .evs-aa-im { width: 90%; border-radius: 50%; }
+.evs-aa .evs-aa-ec { display: none; font-weight: 700; color: var(--evs-accent, #C2410C); }
+.evs-aa .evs-aa-joue .evs-aa-ec { display: inline; }
+.evs-aa .evs-aa-joue .evs-aa-an { display: none; }
+.evs-aa .evs-aa-joue .evs-aa-im { box-shadow: 0 0 0 2px var(--evs-accent, #C2410C); }
+/* Bouton « ▶ » posé sur la pochette : fond de la fenêtre, pour rester lisible sur toutes les images */
+.evs-fen.evs-fen .evs-aa .evs-aa-im .evs-am-lire { position: absolute; right: 8px; bottom: 8px; padding-left: 2px; background: var(--evs-carte, #fff) !important; font-size: 14px; }
+.evs-aa .evs-aa-joue .evs-aa-im .evs-am-lire { display: none; }
+@media (hover: hover) { .evs-aa .evs-aa-al:hover .evs-aa-im { box-shadow: 0 0 0 2px var(--evs-accent, #C2410C); } }
+.evs-aa .evs-aa-al:focus-visible { outline: 2px solid var(--evs-accent, #C2410C); outline-offset: 3px; border-radius: 10px; }
+.evs-aa .evs-aa-al.evs-attente { opacity: .55; cursor: progress; }
+@media (max-width: 560px) {
+  /* Téléphone : seul le service affiché garde son nom */
+  .evs-aa-onglets .evs-rb-og:not(.evs-rb-on) .evs-aa-svc { display: none; }
+  .evs-fen.evs-fen .evs-aa-onglets .evs-rb-og:not(.evs-rb-on) { padding: 5px 9px; }
+  .evs-aa .evs-aa-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+}

@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "laiton",
+ "nom": "Laiton",
+ "famille": "Classique britannique",
+ "inspiration": "Inspiration : salons d’écoute anglais et Art déco, vert anglais profond, laiton et vumètres ivoire à aiguille rouge.",
+ "description": "Vert anglais ou ivoire, molette laiton, deux vumètres ronds ivoire à aiguille bordeaux, lettrage Art déco fin pour le nom.",
+ "polices": {
+  "titre": {
+   "famille": "Poiret One",
+   "graisse": 400,
+   "taille": "23px",
+   "interlettrage": ".06em",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "Josefin Sans"
+  },
+  "nombres": {
+   "famille": "Josefin Sans"
+  }
+ },
+ "formes": {
+  "rayon": "12px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "linear-gradient(180deg,#133429,#0b241c)",
+  "relief": "inset 0 1px 0 rgba(255,240,200,.08)",
+  "encre": "#F4ECD6",
+  "doux": "#C0B794",
+  "ligne": "#24483b",
+  "bouton": "#163a2e",
+  "boutonBord": "#2c5546",
+  "accent": "#D4AE57",
+  "surAccent": "#1b1405",
+  "pochette": "#1d3f33",
+  "piste": "#24483b",
+  "puceActive": "rgba(212,174,87,.15)",
+  "molette": {
+   "haut": "#f1d78f",
+   "bas": "#7a5a1c",
+   "bord": "#c9a24a",
+   "encre": "#1b1405"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu1",
+   "fond": "radial-gradient(ellipse at 50% 115%,#fffdf0,#f5e8bd 60%,#d6ba70)",
+   "echelle": "#2a2008",
+   "aiguille": "#7a1010",
+   "cadre": "#c9a24a",
+   "zoneRouge": "#9b1c1c"
+  }
+ },
+ "clair": {
+  "fond": "linear-gradient(180deg,#f6f0de,#ebe2c8)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#12271f",
+  "doux": "#46544a",
+  "ligne": "#d6caa6",
+  "bouton": "#fbf7ea",
+  "boutonBord": "#cfc095",
+  "accent": "#1F5A45",
+  "surAccent": "#F4ECD6",
+  "pochette": "#dfe9dc",
+  "piste": "#d6caa6",
+  "puceActive": "#e1ebdf",
+  "molette": {
+   "haut": "#f1d78f",
+   "bas": "#8a6a24",
+   "bord": "#a8842f",
+   "encre": "#1b1405"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu1",
+   "fond": "radial-gradient(ellipse at 50% 115%,#fffdf0,#f5e8bd 60%,#d6ba70)",
+   "echelle": "#2a2008",
+   "aiguille": "#7a1010",
+   "cadre": "#a8842f",
+   "zoneRouge": "#9b1c1c"
+  }
+ },
+ "icones": {
+  "trait": 1.1,
+  "cap": "butt",
+  "cadre": "deco",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": false
+ }
+}

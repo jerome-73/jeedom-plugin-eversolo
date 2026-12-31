@@ -1,0 +1,93 @@
+{
+ "format": 1,
+ "id": "aurore",
+ "nom": "Aurore",
+ "famille": "Moderne",
+ "inspiration": "Inspiration : enceintes et streamers connectés récents, verre dépoli et lueurs colorées diffuses.",
+ "description": "Fond à halos violet et turquoise, boutons en verre translucide, spectre en dégradé dans la ligne d’états, police ronde et douce.",
+ "polices": {
+  "titre": {
+   "famille": "Sora",
+   "graisse": 600,
+   "taille": "19px",
+   "interlettrage": "0",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "Sora"
+  },
+  "nombres": {
+   "famille": "Sora"
+  }
+ },
+ "formes": {
+  "rayon": "28px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "radial-gradient(circle at 12% 0%,rgba(139,92,246,.38),transparent 45%),radial-gradient(circle at 95% 100%,rgba(20,184,166,.3),transparent 45%),#0c0b14",
+  "relief": "inset 0 1px 0 rgba(255,255,255,.1)",
+  "encre": "#F4F2FF",
+  "doux": "#B2ADCE",
+  "ligne": "rgba(255,255,255,.09)",
+  "bouton": "rgba(255,255,255,.07)",
+  "boutonBord": "rgba(255,255,255,.13)",
+  "accent": "#B39BFF",
+  "surAccent": "#170c38",
+  "pochette": "linear-gradient(135deg,#3b2a7a,#0f4f57)",
+  "piste": "rgba(255,255,255,.1)",
+  "puceActive": "rgba(179,155,255,.16)",
+  "molette": {
+   "haut": "rgba(255,255,255,.32)",
+   "bas": "rgba(255,255,255,.04)",
+   "bord": "rgba(255,255,255,.25)",
+   "encre": "#F4F2FF"
+  },
+  "halo": "0 0 20px rgba(179,155,255,.55)",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "wave",
+   "couleurA": "#B39BFF",
+   "couleurB": "#2DD4BF"
+  }
+ },
+ "clair": {
+  "fond": "linear-gradient(155deg,#f4f0ff 0%,#ffffff 45%,#e6f6f3 100%)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#1a1733",
+  "doux": "#555170",
+  "ligne": "rgba(26,23,51,.09)",
+  "bouton": "rgba(255,255,255,.9)",
+  "boutonBord": "rgba(26,23,51,.12)",
+  "accent": "#4F46E5",
+  "surAccent": "#ffffff",
+  "pochette": "linear-gradient(135deg,#e3dcff,#cdf3ec)",
+  "piste": "rgba(26,23,51,.1)",
+  "puceActive": "rgba(79,70,229,.1)",
+  "molette": {
+   "haut": "#fff",
+   "bas": "#e4e0f3",
+   "bord": "rgba(28,24,52,.18)",
+   "encre": "#1c1834"
+  },
+  "halo": "0 6px 16px rgba(79,70,229,.28)",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "wave",
+   "couleurA": "#4F46E5",
+   "couleurB": "#14B8A6"
+  }
+ },
+ "icones": {
+  "trait": 1.8,
+  "cap": "round",
+  "cadre": "glass",
+  "remplissage": 0.2,
+  "halo": false,
+  "traitAccent": true
+ }
+}

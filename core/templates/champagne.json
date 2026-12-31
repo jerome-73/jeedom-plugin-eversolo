@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "champagne",
+ "nom": "Champagne",
+ "famille": "Classique japonais",
+ "inspiration": "Inspiration : façades champagne brossées et vumètres ambrés des amplis japonais haut de gamme (type Accuphase).",
+ "description": "Aluminium champagne brossé, vumètres crème à éclairage ambré, molette dorée, police à empattements légers pour le nom.",
+ "polices": {
+  "titre": {
+   "famille": "Marcellus",
+   "graisse": 400,
+   "taille": "21px",
+   "interlettrage": ".03em",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "Lato"
+  },
+  "nombres": {
+   "famille": "Lato"
+  }
+ },
+ "formes": {
+  "rayon": "12px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(180deg,#261e16,#15100b)",
+  "relief": "inset 0 1px 0 rgba(255,230,180,.08)",
+  "encre": "#F3E8D2",
+  "doux": "#C1B08F",
+  "ligne": "#3a3024",
+  "bouton": "#2b231a",
+  "boutonBord": "#4a3d2c",
+  "accent": "#D8B878",
+  "surAccent": "#1d150a",
+  "pochette": "#2e2416",
+  "piste": "#3a2f22",
+  "puceActive": "rgba(216,184,120,.14)",
+  "molette": {
+   "haut": "#f4e3bd",
+   "bas": "#8a7346",
+   "bord": "#c9b07e",
+   "encre": "#1d150a"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu",
+   "fond": "radial-gradient(ellipse at 50% 115%,#fff6dc,#f3d996 55%,#c8943d)",
+   "echelle": "#3a2a10",
+   "aiguille": "#1a1206",
+   "cadre": "#1a140c",
+   "zoneRouge": "#b3261e"
+  }
+ },
+ "clair": {
+  "fond": "repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px),linear-gradient(180deg,#efe3c8,#dccaa3)",
+  "relief": "inset 0 1px 0 #fff8e8",
+  "encre": "#2a1f10",
+  "doux": "#56462c",
+  "ligne": "#c2ad84",
+  "bouton": "#f5ecda",
+  "boutonBord": "#c4ae84",
+  "accent": "#7A5A1E",
+  "surAccent": "#fff",
+  "pochette": "#e7d6b0",
+  "piste": "#cdb88f",
+  "puceActive": "#efe0bf",
+  "molette": {
+   "haut": "#fbf1da",
+   "bas": "#b39a66",
+   "bord": "#8f7745",
+   "encre": "#2a1f10"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu",
+   "fond": "radial-gradient(ellipse at 50% 115%,#fff6dc,#f3d996 55%,#c8943d)",
+   "echelle": "#3a2a10",
+   "aiguille": "#1a1206",
+   "cadre": "#5d4c2c",
+   "zoneRouge": "#b3261e"
+  }
+ },
+ "icones": {
+  "trait": 1.2,
+  "cap": "butt",
+  "cadre": "sq2",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": false
+ }
+}

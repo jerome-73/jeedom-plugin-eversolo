@@ -1,0 +1,99 @@
+{
+ "format": 1,
+ "id": "saphir",
+ "nom": "Saphir",
+ "famille": "Classique américain",
+ "inspiration": "Inspiration : façades en verre noir et vumètres rétroéclairés bleus des amplis américains (type McIntosh).",
+ "description": "Verre noir poli, double vumètre bleu dans la ligne d’états, lettrage large et espacé, halo bleu sur la lecture.",
+ "polices": {
+  "titre": {
+   "famille": "Michroma",
+   "graisse": 400,
+   "taille": "17px",
+   "interlettrage": ".02em",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "Barlow"
+  },
+  "nombres": {
+   "famille": "Barlow Condensed"
+  }
+ },
+ "formes": {
+  "rayon": "14px",
+  "bouton": "999px",
+  "puce": "999px",
+  "transport": "999px",
+  "lecture": "999px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "linear-gradient(180deg,#171b21 0%,#07080a 55%,#000 100%)",
+  "relief": "inset 0 1px 0 rgba(255,255,255,.08)",
+  "encre": "#EAF2FF",
+  "doux": "#97AAC3",
+  "ligne": "#1c2533",
+  "bouton": "#10151d",
+  "boutonBord": "#24304a",
+  "accent": "#2E9BFF",
+  "surAccent": "#00172e",
+  "pochette": "#071a30",
+  "piste": "#1a2230",
+  "puceActive": "rgba(46,155,255,.14)",
+  "molette": {
+   "haut": "#5a6270",
+   "bas": "#0b0d10",
+   "bord": "#7a8494",
+   "encre": "#EAF2FF"
+  },
+  "halo": "0 0 18px rgba(46,155,255,.6)",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu",
+   "fond": "radial-gradient(ellipse at 50% 120%,#7fd0ff,#1a7be0 55%,#0a3486)",
+   "echelle": "#eaf7ff",
+   "aiguille": "#03060a",
+   "cadre": "#000",
+   "zoneRouge": "#ff6b6b"
+  }
+ },
+ "clair": {
+  "fond": "repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 3px),linear-gradient(180deg,#eef0f2,#c9ced4)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#0b1626",
+  "doux": "#3f4e62",
+  "ligne": "#aeb6c0",
+  "bouton": "#f6f7f8",
+  "boutonBord": "#b3bbc4",
+  "accent": "#0A5BD1",
+  "surAccent": "#fff",
+  "pochette": "#cfe0f5",
+  "piste": "#c3cad2",
+  "puceActive": "#dbe8fa",
+  "molette": {
+   "haut": "#ffffff",
+   "bas": "#9aa3ad",
+   "bord": "#7c8691",
+   "encre": "#0b1626"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "vu",
+   "fond": "radial-gradient(ellipse at 50% 120%,#7fd0ff,#1a7be0 55%,#0a3486)",
+   "echelle": "#eaf7ff",
+   "aiguille": "#03060a",
+   "cadre": "#000",
+   "zoneRouge": "#ff6b6b"
+  }
+ },
+ "icones": {
+  "trait": 1.6,
+  "cap": "round",
+  "cadre": "ring",
+  "remplissage": 0,
+  "halo": true,
+  "traitAccent": true
+ }
+}

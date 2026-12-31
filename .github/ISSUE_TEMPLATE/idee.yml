@@ -1,0 +1,24 @@
+name: Proposer une idée
+description: Une fonction ou une amélioration que vous aimeriez voir.
+labels: [idée]
+body:
+  - type: markdown
+    attributes:
+      value: Regardez d'abord la page « Feuille de route » de la documentation. Votre idée y est peut-être déjà.
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Ce que vous voulez faire
+      description: Un exemple concret aide plus qu'une longue liste.
+    validations:
+      required: true
+  - type: textarea
+    id: aujourdhui
+    attributes:
+      label: Comment faites-vous aujourd'hui ?
+      description: Dites aussi si l'application Eversolo sait le faire.
+  - type: input
+    id: modele
+    attributes:
+      label: Modèle du lecteur
+      placeholder: DMP-A10

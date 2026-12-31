@@ -1,0 +1,55 @@
+<?php
+/* This file is part of Jeedom.
+ *
+ * Jeedom is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Jeedom is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+// Fenêtre d'une liste de la tuile pour la version mobile et l'application.
+// Jeedom appelle initEversoloListes() avec l'identifiant du lecteur et le type de liste.
+// En version mobile, Jeedom (index.php?v=m&modal=…) n'ouvre pas la session avant la fenêtre d'un plugin ;
+// sans cette inclusion, isConnect() répond faux et la fenêtre affichait « 401 » (appli) ou restait vide (mobile web)
+include_file('core', 'authentification', 'php');
+if (!isConnect()) {
+	throw new Exception('{{401 - Accès non autorisé}}');
+}
+?>
+<div id="evs_mobile_liste" style="max-height: 70vh; overflow-y: auto"></div>
+<script>
+  // Fenêtre sans entrée d'historique (comme mobile/modal/warnme.html du core) ; sinon jQuery Mobile ajoute
+  // « #&ui-state=dialog » à l'adresse, l'appli Jeedom recharge la page : la fenêtre disparaît et la roue tourne sans fin
+  $('#popupDialog').popup({ history: false })
+  // Appelée par jeedomUtils.loadPage (_options : {id, type}) : charge la liste HTML de l'équipement dans la fenêtre
+  function initEversoloListes(_options) {
+    var zone = document.getElementById('evs_mobile_liste')
+    if (!zone || !_options) return
+    zone.innerHTML = '<p style="padding: 8px">{{Chargement…}}</p>'
+    jQuery.ajax({
+      type: 'POST',
+      url: 'plugins/eversolo/core/ajax/eversolo.ajax.php',
+      data: { action: 'listeHtml', id: _options.id, type: _options.type },
+      dataType: 'json',
+      success: function (reponse) {
+        if (!reponse || reponse.state != 'ok') {
+          zone.innerHTML = '<p style="padding: 8px">{{Lecture de la liste impossible.}}</p>'
+          return
+        }
+        // jQuery exécute le script du contenu (choix d'une entrée)
+        jQuery(zone).html(reponse.result)
+      },
+      error: function () {
+        zone.innerHTML = '<p style="padding: 8px">{{Lecture de la liste impossible.}}</p>'
+      }
+    })
+  }
+</script>

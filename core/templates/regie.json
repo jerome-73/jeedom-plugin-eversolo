@@ -1,0 +1,91 @@
+{
+ "format": 1,
+ "id": "regie",
+ "nom": "Régie",
+ "famille": "Professionnel",
+ "inspiration": "Inspiration : matériel de studio et de régie broadcast, châssis 19 pouces, crêtemètres à LED.",
+ "description": "Châssis de rack avec oreilles, crêtemètres à LED vert-jaune-rouge, chiffres en police à chasse fixe, angles francs.",
+ "polices": {
+  "titre": {
+   "famille": "IBM Plex Sans Condensed",
+   "graisse": 600,
+   "taille": "20px",
+   "interlettrage": "0",
+   "casse": "none"
+  },
+  "corps": {
+   "famille": "IBM Plex Sans"
+  },
+  "nombres": {
+   "famille": "IBM Plex Mono"
+  }
+ },
+ "formes": {
+  "rayon": "10px",
+  "bouton": "6px",
+  "puce": "4px",
+  "transport": "8px",
+  "lecture": "8px",
+  "joue": "0px"
+ },
+ "sombre": {
+  "fond": "linear-gradient(180deg,#1f2328,#16191d)",
+  "relief": "inset 0 1px 0 rgba(255,255,255,.06)",
+  "encre": "#E7ECF0",
+  "doux": "#9EAAB6",
+  "ligne": "#2d333a",
+  "bouton": "#252a30",
+  "boutonBord": "#39414a",
+  "accent": "#43D17A",
+  "surAccent": "#04210f",
+  "pochette": "#12271b",
+  "piste": "#2d333a",
+  "puceActive": "rgba(67,209,122,.13)",
+  "molette": {
+   "haut": "#4a5159",
+   "bas": "#1a1d21",
+   "bord": "#5b636c",
+   "encre": "#E7ECF0"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "led",
+   "fond": "#07090b"
+  }
+ },
+ "clair": {
+  "fond": "linear-gradient(180deg,#eceef0,#dde1e4)",
+  "relief": "inset 0 1px 0 #fff",
+  "encre": "#14181c",
+  "doux": "#444e58",
+  "ligne": "#c3c9cf",
+  "bouton": "#f7f8f9",
+  "boutonBord": "#bac1c8",
+  "accent": "#177A3E",
+  "surAccent": "#fff",
+  "pochette": "#d2eadb",
+  "piste": "#c3c9cf",
+  "puceActive": "#d7eedf",
+  "molette": {
+   "haut": "#fff",
+   "bas": "#a9b0b7",
+   "bord": "#7d858d",
+   "encre": "#14181c"
+  },
+  "halo": "none",
+  "joues": "transparent",
+  "afficheur": {
+   "type": "led",
+   "fond": "#101316"
+  }
+ },
+ "icones": {
+  "trait": 2,
+  "cap": "square",
+  "cadre": "rack",
+  "remplissage": 0,
+  "halo": false,
+  "traitAccent": false
+ }
+}

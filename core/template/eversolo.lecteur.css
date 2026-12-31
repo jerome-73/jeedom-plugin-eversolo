@@ -1,0 +1,132 @@
+/* Historique du lecteur (fenêtre Services), paroles et favoris ; communs aux affichages template et standard */
+.evs-lh { --evs-lh-ligne: var(--evs-ligne, rgba(128,128,128,.35)); --evs-lh-accent: var(--evs-accent, #f5a623); --evs-lh-doux: var(--evs-doux, #888); margin: 4px 0 10px; min-width: 0; }
+.evs-lh button { font: inherit; color: inherit; }
+.evs-lh-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.evs-lh-onglets button { flex: 0 1 auto; min-width: 0; padding: 5px 12px; border: 1px solid var(--evs-lh-ligne); border-radius: 14px; background: transparent; color: var(--evs-doux, inherit); font-size: 13px; cursor: pointer; white-space: normal; }
+.evs-lh-onglets button[aria-selected="true"] { background: var(--evs-accent, #C2410C); border-color: var(--evs-accent, #C2410C); color: var(--evs-sur-accent, #fff); }
+.evs-lh-onglets button[disabled] { opacity: .45; cursor: default; }
+.evs-lh-onglets em { font-style: normal; opacity: .7; font-weight: 400; }
+.evs-lh-puces { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.evs-lh-puces button { padding: 4px 10px; border: 1px solid var(--evs-lh-ligne); border-radius: 14px; background: transparent; color: var(--evs-doux, inherit); cursor: pointer; font-size: 12px; }
+.evs-lh-puces button[aria-pressed="true"] { background: var(--evs-accent, #C2410C); border-color: var(--evs-accent, #C2410C); color: var(--evs-sur-accent, #fff); }
+.evs-lh-liste { display: flex; flex-direction: column; min-width: 0; }
+.evs-lh .evs-lh-ligne { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 46px; padding: 4px 2px; margin: 0; border: none; border-bottom: 1px solid var(--evs-lh-ligne); border-radius: 0; background: transparent; box-shadow: none; text-align: left; }
+.evs-lh button.evs-lh-ligne { cursor: pointer; }
+.evs-lh button.evs-lh-ligne:hover, .evs-lh button.evs-lh-ligne[aria-pressed="true"] { background: rgba(128,128,128,.12); }
+.evs-lh .evs-lh-ligne[hidden] { display: none; }
+.evs-lh-image { flex: none; width: 36px; height: 36px; border-radius: 5px; object-fit: cover; }
+.evs-lh-icone { display: inline-flex; align-items: center; justify-content: center; background: rgba(128,128,128,.15); color: var(--evs-lh-doux); }
+.evs-lh-texte { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.evs-lh-texte b, .evs-lh-texte small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-lh-texte small { color: var(--evs-lh-doux); }
+.evs-lh-duree { flex: none; font-size: 12px; color: var(--evs-lh-doux); font-variant-numeric: tabular-nums; }
+.evs-lh-lancer { flex: none; color: var(--evs-lh-accent); font-size: 12px; }
+.evs-lh-bouton { display: block; margin: 8px auto 0; padding: 6px 16px; border: 1px solid var(--evs-lh-ligne); border-radius: 999px; background: transparent; cursor: pointer; font-weight: 600; max-width: 100%; }
+.evs-lh-plus { display: block; width: 100%; box-sizing: border-box; margin: 10px 0 0; padding: 7px; border: 1px dashed var(--evs-lh-ligne); border-radius: 6px; background: transparent; color: var(--evs-doux, inherit); font-size: 13px; cursor: pointer; max-width: 100%; }
+.evs-lh-bouton[disabled] { opacity: .5; cursor: default; }
+.evs-lh-vide, .evs-lh-note, .evs-lh-etat { margin: 6px 0; font-size: 12px; color: var(--evs-lh-doux); }
+.evs-lh-etat { min-height: 16px; }
+/* Nom de la playlist ou de l'album au-dessus de ses titres (service lu dans les files de lecture) */
+.evs-lh-origine { margin: 12px 0 2px; font-size: 12px; font-weight: 700; color: var(--evs-lh-doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-lh-origine:first-child { margin-top: 4px; }
+/* Petit cercle d'attente (non bloquant) pendant la recherche des paroles sur LRCLIB */
+.evs-par-lrclib.evs-attente::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -2px; border: 2px solid var(--evs-lh-doux); border-top-color: transparent; border-radius: 50%; -webkit-animation: evs-tourne .8s linear infinite; animation: evs-tourne .8s linear infinite; }
+@-webkit-keyframes evs-tourne { to { -webkit-transform: rotate(360deg); } }
+@keyframes evs-tourne { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .evs-par-lrclib.evs-attente::before { -webkit-animation-duration: 2.4s; animation-duration: 2.4s; } }
+.evs-par-entete { display: flex; flex-direction: row; align-items: baseline; gap: 8px; margin: 0 0 8px; min-width: 0; }
+.evs-par-entete b, .evs-par-entete small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.evs-par-entete b { flex: 0 1 auto; }
+.evs-par-entete small { flex: 0 1 auto; }
+/* Origine des paroles (Lecteur / LRCLIB) et petite roue de recherche, près de l'info-bulle */
+.evs-par-origine { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 1px 8px; border: 1px solid var(--evs-lh-ligne); border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--evs-lh-doux); vertical-align: middle; }
+.evs-par-origine[hidden] { display: none; }
+.evs-par-roue { display: none; width: 10px; height: 10px; border: 2px solid var(--evs-lh-doux); border-top-color: transparent; border-radius: 50%; }
+.evs-par-origine.evs-attente .evs-par-roue { display: inline-block; -webkit-animation: evs-tourne .8s linear infinite; animation: evs-tourne .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .evs-par-origine.evs-attente .evs-par-roue { -webkit-animation-duration: 2.4s; animation-duration: 2.4s; } }
+/* Mode karaoké, petite ligne de contrôle (renvoie à la ligne plutôt que déborder) */
+.evs-kar { display: flex; flex-direction: row; align-items: stretch; gap: 10px; margin: 0 0 10px; min-width: 0; font-size: 13px; color: var(--evs-doux, var(--evs-lh-doux)); }
+.evs-kar-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.evs-kar-col .evs-par-entete { margin: 0; }
+.evs-kar-l1 { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; min-width: 0; }
+.evs-kar-l2 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.evs-kar-img { flex: none; width: 84px; height: 84px; align-self: center; border-radius: 6px; object-fit: cover; background: var(--evs-ligne, var(--evs-lh-ligne)); }
+.evs-kar-sep { flex: 0 20 16px; min-width: 0; }
+.evs-kar .evs-kar-b { flex: 0 1 30px; min-width: 16px; width: 30px; height: auto; aspect-ratio: 1 / 1; box-sizing: border-box; padding: 0; border: 1px solid var(--evs-ligne, var(--evs-lh-ligne)); border-radius: 999px; background: var(--evs-barre, transparent); color: var(--evs-encre, inherit); cursor: pointer; font-size: 13px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.evs-kar .evs-kar-play { flex-basis: 36px; width: 36px; height: auto; border-color: transparent; background: var(--evs-accent, var(--evs-lh-accent)); color: var(--evs-sur-accent, #fff); font-size: 16px; }
+.evs-kar-t { flex: none; min-width: 34px; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.evs-kar-l2 .evs-kar-t[data-evs-kar-pos] { cursor: pointer; }
+.evs-kar-barre { position: relative; flex: 1 1 60px; min-width: 40px; height: 8px; border-radius: 4px; background: var(--evs-barre, var(--evs-lh-ligne)); box-shadow: inset 0 0 0 1px var(--evs-ligne, transparent); cursor: pointer; overflow: hidden; }
+.evs-kar-rempli { height: 100%; width: 0; border-radius: 5px; background: var(--evs-accent, var(--evs-lh-accent)); }
+.evs-kar-vol { flex: none; min-width: 0; white-space: nowrap; }
+.evs-par-entete small { color: var(--evs-lh-doux); }
+.evs-par-lignes { max-height: 380px; overflow-y: auto; overflow-x: hidden; padding: 4px 2px; scroll-behavior: smooth; }
+.evs-par-lignes p { margin: 0; padding: 5px 4px; line-height: 1.35; font-family: var(--evs-par-police, inherit); font-size: var(--evs-par-taille, 22px); opacity: .55; overflow-wrap: anywhere; transition: opacity .2s; }
+.evs-par-lignes p.evs-par-active { opacity: 1; font-weight: 700; color: var(--evs-lh-accent); }
+.evs-par-apercu { max-height: 220px; margin-top: 8px; border: 1px solid var(--evs-lh-ligne); border-radius: 8px; }
+.evs-par-apercu p { opacity: .9; font-size: 13px; font-family: inherit; }
+@media (prefers-reduced-motion: reduce) { .evs-par-lignes { scroll-behavior: auto; } .evs-par-lignes p { transition: none; } }
+.evs-lh [hidden] { display: none !important; }
+/* Bibliothèque (recherche, dossiers, ajoutés récemment) et favoris : ligne = bouton principal + petites actions */
+.evs-bi .evs-bi-ligne { gap: 4px; padding: 0; }
+.evs-bi .evs-bi-principal { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 4px 2px; border: none; background: transparent; text-align: left; cursor: pointer; }
+.evs-bi .evs-bi-principal:hover { background: rgba(128,128,128,.12); }
+.evs-bi .evs-bi-principal[disabled] { opacity: .5; }
+.evs-bi-act { flex: none; width: 34px; height: 34px; border: 1px solid var(--evs-lh-ligne); border-radius: 50%; background: transparent; cursor: pointer; color: var(--evs-lh-accent); }
+.evs-bi-act[aria-pressed="true"] { border-color: var(--evs-lh-accent); }
+.evs-bi-coeur i { color: #D64545; }
+/* Fenêtre « Favoris » : nombre après le nom d'un onglet ou d'une puce ; favori que le plugin ne sait pas lancer, plus pâle */
+.evs-bi .evs-bi-nombre { opacity: .65; font-weight: 500; }
+.evs-bi .evs-bi-puces .evs-bi-nombre { margin-left: 5px; }
+.evs-bi .evs-bi-principal[aria-disabled="true"] { opacity: .6; cursor: default; }
+/* Téléphone : seul l'onglet choisi montre son nom, seuls les choix en cours montrent leur nombre */
+@media (max-width: 480px) {
+  .evs-fen.evs-fen .evs-bi-services { gap: 5px; }
+  .evs-fen.evs-fen .evs-bi-services .evs-rb-og.evs-rb-og { gap: 4px; padding: 3px 5px; white-space: nowrap; }
+  .evs-fen.evs-fen .evs-bi-services .evs-rb-og.evs-rb-og.evs-rb-on { padding-right: 9px; }
+  .evs-bi .evs-bi-services .evs-rb-og:not(.evs-rb-on) :is(.evs-bi-nom, .evs-bi-nombre), .evs-bi .evs-bi-puces [aria-pressed="false"] .evs-bi-nombre { display: none; }
+}
+.evs-bi .evs-lh-image { position: relative; overflow: hidden; }
+.evs-bi .evs-lh-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.evs-bi-barre { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 4px; }
+.evs-bi-retour { flex: none; width: 32px; height: 32px; border: 1px solid var(--evs-lh-ligne); border-radius: 50%; background: transparent; cursor: pointer; }
+.evs-bi-chemin { flex: 1 1 auto; min-width: 0; font-size: 12px; color: var(--evs-lh-doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-bi-recherche { display: flex; gap: 6px; margin: 0 0 6px; min-width: 0; }
+.evs-bi-recherche[hidden] { display: none; }
+.evs-bi-recherche input { flex: 1 1 auto; min-width: 0; padding: 7px 10px; border: 1px solid var(--evs-lh-ligne); border-radius: 6px; background: var(--evs-barre, transparent); color: inherit; font: inherit; font-size: 13px; outline: none; box-shadow: none; }
+.evs-bi-recherche button { flex: none; width: 38px; border: 1px solid var(--evs-lh-ligne); border-radius: 6px; background: transparent; cursor: pointer; }
+.evs-bi-puces[hidden] { display: none; }
+/* Champ de recherche avec croix pour effacer (Ma musique) */
+.evs-bi-champ { position: relative; display: block; flex: 1 1 auto; min-width: 0; margin: 0 0 6px; }
+.evs-bi-recherche .evs-bi-champ { margin: 0; }
+.evs-bi-recherche .evs-bi-champ input { width: 100%; box-sizing: border-box; padding-right: 32px; }
+.evs-bi-effacer { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; opacity: .65; cursor: pointer; }
+.evs-bi-effacer:hover { opacity: 1; }
+.evs-bi-effacer[hidden] { display: none; }
+.evs-bi-champ input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+/* Messages d'état des paroles dans une info-bulle, à côté de l'origine */
+.evs-par-notes { display: inline-block; margin-left: 4px; vertical-align: middle; }
+.evs-par-notes[hidden] { display: none; }
+.evs-par-notes .fa-info-circle { cursor: help; color: var(--evs-lh-doux); }
+/* Liste « À suivre » ouverte depuis la ligne karaoké (la fenêtre Paroles reste ouverte) */
+.evs-kar-file { max-height: 220px; overflow-y: auto; margin: 0 0 10px; border: 1px solid var(--evs-ligne, var(--evs-lh-ligne)); border-radius: 8px; padding: 2px; font-size: 13px; }
+.evs-kar-file[hidden] { display: none; }
+/* Petite pochette en début de ligne ; l'icône reste visible si l'image manque */
+.evs-kar-vignette { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: 4px; border-radius: 5px; overflow: hidden; background: rgba(128,128,128,.15); color: var(--evs-accent, var(--evs-lh-accent)); }
+.evs-kar-vignette img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.evs-kar .evs-kar-actif { border-color: var(--evs-accent, var(--evs-lh-accent)); color: var(--evs-accent, var(--evs-lh-accent)); }
+/* Volume du karaoké, appui maintenu : ni défilement, ni sélection, ni menu du téléphone */
+.evs-kar .evs-kar-b[data-evs-kar^="volume"] { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+@media (max-width: 380px) { .evs-kar-l1 { gap: 2px; } .evs-kar-img { width: 60px; height: 60px; } .evs-kar { gap: 6px; } .evs-kar .evs-kar-b { font-size: 11px; } .evs-kar-t { min-width: 0; font-size: 11px; } }
+/* Nature des paroles en une lettre : T texte seul (ambre), S synchro ligne (vert), W synchro au mot (bleu), N aucune parole (rouge) */
+.evs-par-mode { display: inline-block; margin-left: 6px; vertical-align: middle; }
+.evs-par-mode[hidden] { display: none; }
+.evs-par-lettre { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 1; color: #fff; cursor: help; }
+.evs-par-mode-texte { background: #d97706; }
+.evs-par-mode-ligne { background: #16a34a; }
+.evs-par-mode-mot { background: #2563eb; }
+.evs-par-mode-aucun { background: #dc2626; }
+/* Icône de la source de la piste, en haut à droite de la ligne karaoké */
+.evs-kar-src { flex: none; margin-left: auto; align-self: center; width: 22px; height: 22px; color: var(--evs-encre, inherit); display: inline-flex; }
+.evs-kar-src[hidden] { display: none; }
+.evs-kar-src svg, .evs-kar-src img { width: 100%; height: 100%; object-fit: contain; }
