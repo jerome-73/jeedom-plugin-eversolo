@@ -36,6 +36,7 @@ class scenario {
 	public function getHumanName() { return $this->nom; }
 }
 require_once $racine . '/plugins/eversolo/core/class/eversolo.class.php';
+require __DIR__ . '/../commun.php';
 @mkdir($racine . '/tmp', 0777, true);
 
 /** Commande info factice : renvoie toujours la valeur donnée */

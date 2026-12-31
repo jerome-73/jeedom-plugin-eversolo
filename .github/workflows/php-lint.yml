@@ -30,6 +30,7 @@ jobs:
           php -S 127.0.0.1:9529 tests/routeur_simulateur.php > /tmp/simulateur.log 2>&1 &
           sleep 1
           php tests/test_api.php
+          php tests/test_commun.php
           php tests/test_fondu.php
           php tests/test_paroles.php
           php tests/test_bibliotheque.php

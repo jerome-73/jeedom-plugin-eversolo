@@ -329,11 +329,12 @@ $eqLogics = eqLogic::byType($plugin->getId());
 							<!-- Champs des deux fenêtres : ils restent dans la page, cachés, et sont enregistrés par « Sauvegarder » comme les autres -->
 							<div class="evsOptions" data-options="tous" data-titre="{{Options tous templates}}" style="display:none;">
 								<!-- Forme des boutons dans les fenêtres ouvertes depuis la tuile (sans effet en « Standard Jeedom ») -->
-								<div class="evsOption" data-nom="{{Format des boutons}}" data-aide="{{Forme des boutons, des filtres et des champs dans les fenêtres ouvertes depuis la tuile (Radios, Streaming, Réglages avancés…). Les gros boutons des entrées, des sorties, de l'écran et des services ne changent pas, ni les boutons de la tuile elle-même.}}">
+								<div class="evsOption" data-nom="{{Format des boutons}}" data-aide="{{Agit seulement dans les fenêtres ouvertes depuis la tuile (Radios, Streaming, Réglages avancés…) : boutons, filtres et champs. Les boutons de la tuile ne changent pas : leur forme est propre à chaque template. Dans les fenêtres, les gros boutons des entrées, des sorties, de l'écran et des services gardent aussi leur forme.}}">
 									<select class="eqLogicAttr" data-l1key="configuration" data-l2key="formatBoutons">
 										<option value="arrondi">{{Arrondi}}</option>
 										<option value="rectangulaire">{{Rectangulaire}}</option>
 									</select>
+									<span class="evsOptionNote">{{Fenêtres seulement. Les boutons de la tuile gardent la forme de leur template.}}</span>
 								</div>
 								<!-- Mini-tuile (lecture/pause, précédent, suivant, volume) -->
 								<div class="evsOption" data-nom="{{Format de la tuile}}" data-aide="{{Mini-tuile : nom du lecteur, morceau en cours, lecture/pause, précédent, suivant et volume seulement. Pratique pour un dashboard chargé. Choix : pour tous, seulement dans la version mobile de Jeedom, ou seulement sur une faible résolution (écran de 360 px ou moins, ou navigateur ancien). La tuile compacte, elle, est automatique selon la largeur disponible. Fonctionne avec Studio, Nuit et les templates avancés.}}">

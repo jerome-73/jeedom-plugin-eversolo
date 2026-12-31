@@ -14,6 +14,7 @@ class config { public static function byKey($k, $p = "core", $d = "") { return $
 ');
 exec('cp -r ' . escapeshellarg(realpath(__DIR__ . '/../../core')) . ' ' . escapeshellarg(realpath(__DIR__ . '/../../desktop')) . ' ' . escapeshellarg($racine . '/plugins/eversolo/'));
 require_once $racine . '/plugins/eversolo/core/class/eversolo.class.php';
+require __DIR__ . '/../commun.php';
 
 /** Commande factice : identifiant et valeur fixes */
 class cmdFactice { public $id; public $v; public function __construct($id, $v) { $this->id = $id; $this->v = $v; } public function getId() { return $this->id; } public function execCmd() { return $this->v; } }

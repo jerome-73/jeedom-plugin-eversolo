@@ -14,7 +14,7 @@ Au départ, la fenêtre est en lecture. Pour modifier :
 
 Chaque changement est envoyé au lecteur, puis relu. **Relire** recharge tout. Les réglages à risque demandent le mode « dangereux » : ils peuvent modifier fortement le son ou le niveau.
 
-La fenêtre demande un écran de 350 px de large au moins, iOS 16 ou Chrome 105.
+La fenêtre demande un écran de 350 px de large au moins et, sur téléphone, iOS 16 ou Chrome 105. Voir [Navigateurs](installation.md#navigateurs).
 
 ## Les onglets
 

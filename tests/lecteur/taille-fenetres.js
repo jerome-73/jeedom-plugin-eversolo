@@ -71,7 +71,8 @@ const mesurer = () => {
     verifier('info-bulles entières dans la fenêtre (' + l + '×' + h + ')', !coupees.length, coupees)
     if (l === 1440) {
       // Liste ouverte dans un onglet court : entière, par-dessus la fenêtre
-      await p.route(u => /ajax/.test(u.href), async r => {
+      await p.route(u => /ajax/.test(u.href), async r => { if (/action=commun/.test(r.request().url())) return r.continue(); // styles et scripts communs
+     
         const corps = r.request().postData() || ''; if (!corps.includes('reglagesChoix')) return r.continue()
         r.fulfill({ status: 200, contentType: 'application/json', body: await (await fetch('http://127.0.0.1:8083/?ajax=1&cas=std', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corps })).text() })
       })

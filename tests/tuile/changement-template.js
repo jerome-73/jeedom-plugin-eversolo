@@ -11,7 +11,8 @@ const B = 'http://127.0.0.1:8081/serveur.php?charge=1&listes=1&marge=12&cat=plus
     const c = await nav.newContext({ viewport: { width: l, height: 740 }, hasTouch: l < 700 }), p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => erreurs.push(e.message))
     p.demandes = []; p.charges = 0; p.on('load', () => p.charges++)
     // Réponse du serveur : le template voisin (laiton), ou la même tuile en clair
-    await p.route('**/plugins/eversolo/core/ajax/**', async r => {
+    await p.route('**/plugins/eversolo/core/ajax/**', async r => { if (/action=commun/.test(r.request().url())) return r.continue(); // styles et scripts communs
+     
       const d = new URLSearchParams(r.request().postData()); if (d.get('action') !== 'reveilEtat') p.demandes.push([d.get('action'), d.get('tuile')].join(' '))
       let html = ''; if (d.get('tuile')) { const t = await (await fetch(B + '&w=' + w + (d.get('action') === 'templateVoisin' ? '&t=laiton&v=sombre' : '&t=laiton&v=clair'))).text(); html = t.slice(t.indexOf('<div class="eqLogic'), t.lastIndexOf('</body>')).replace(/uid1/g, 'uid' + (p.demandes.length + 1)) }
       if (p.panne) html = ''

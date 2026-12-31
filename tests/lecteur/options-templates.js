@@ -61,6 +61,7 @@ const page = (p, k) => p.evaluate((c) => document.querySelector('.eqLogicAttr[da
     ok(q + ' résumé à jour', await resume(p, 'avances'), 'Champagne, toujours clair')
     // Fenêtre « tous » : les choix de pochette suivent le format
     await p.click('[data-evs-options="tous"]'); ok(q + ' fenêtre tous', await fenetre(p), ['Format des boutons : Arrondi', 'Format de la tuile : Tuile complète', 'Afficher la pochette : Oui', 'Pochette et durée en Bluetooth : Non'])
+    ok(q + ' format des boutons : note « fenêtres seulement »', await p.locator('.evs-op-note').allTextContents(), ['Fenêtres seulement. Les boutons de la tuile gardent la forme de leur template.'])
     ok(q + ' Bluetooth : « i » complet', await p.evaluate(() => /Deezer.*Entrée Bluetooth/.test(document.querySelector('.evs-op-ligne:has([data-op="pochetteBluetooth"]) .evs-ed-info').getAttribute('data-tip'))), true)
     await choisir(p, 'pochetteBluetooth', 'Oui'); ok(q + ' Bluetooth : choix rendu à la page', await page(p, 'pochetteBluetooth'), 'oui'); await p.keyboard.press('Tab')
     await choisir(p, 'formatTuile', 'Mini-tuile sur mobile'); ok(q + ' pochette selon le format', (await fenetre(p))[2], 'Afficher la pochette : Oui (normal) / Non (mobile)')

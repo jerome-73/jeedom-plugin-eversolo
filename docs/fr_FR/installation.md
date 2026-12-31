@@ -6,6 +6,17 @@
 - Un lecteur Eversolo allumé, sur le même réseau local que Jeedom.
 - Une adresse IP fixe pour le lecteur. Elle se règle sur votre box ou votre routeur (réservation DHCP).
 
+### Navigateurs
+
+| Navigateur | Conseillé | Au moins | En dessous de « conseillé » |
+| --- | --- | --- | --- |
+| Safari, sur Mac | 16 | 15 | Même tuile, tailles calculées par le plugin |
+| Chrome et Edge | 105 | 88 | Même tuile, tailles calculées par le plugin |
+| Firefox, sur ordinateur | 110 | 89 | Même tuile, tailles calculées par le plugin |
+| iPhone et iPad | iOS 16 | iOS 15 | Tuile compacte sur iPhone, sans les réglages avancés |
+
+Un navigateur plus ancien n'est pas pris en charge. La [recopie de l'écran](ecran.md#recopie-en-direct) a ses propres conditions.
+
 ## Installer le plugin
 
 1. Installez le plugin, puis activez-le.

@@ -52,7 +52,7 @@
     var zone = $('#evs-ed .evs-op-lignes').empty()
     groupe(F).children('.evsOption').each(function () {
       if (this.style.display === 'none') return
-      var page = this.querySelector('select'), cle = page.getAttribute('data-l2key'), note = this.querySelector('.eversoloNoteSynchro'), aide = this.getAttribute('data-aide')
+      var page = this.querySelector('select'), cle = page.getAttribute('data-l2key'), note = this.querySelector('.eversoloNoteSynchro, .evsOptionNote'), aide = this.getAttribute('data-aide')
       var champ = $('<select>').attr({ id: 'evs-op-' + cle, 'data-op': cle, 'aria-label': this.getAttribute('data-nom') })
       Array.prototype.forEach.call(page.options, function (o) { champ[0].add(new Option(o.textContent, o.value)) })
       champ[0].value = page.value

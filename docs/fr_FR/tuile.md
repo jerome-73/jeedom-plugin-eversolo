@@ -30,7 +30,7 @@ Selon la largeur, « Écran », « Entrée » et « Sortie » montrent l'icône 
 | --- | --- | --- |
 | 10 | Pochette | L'image du titre, ou celle de l'entrée choisie |
 | 11 | Titre, artiste, album | Le morceau en cours |
-| 12 | Paroles | Ouvre les paroles. Le micro est coloré quand le titre en a |
+| 12 | Paroles | Ouvre les paroles. Les lèvres sont rouges quand le titre en a |
 | 13 | Caractéristiques | Format du fichier. Le « i » ouvre la fiche technique, le **cœur** met le titre en favori, le bouton **liste** l'ajoute à une playlist de l'appareil |
 | 14 | Barre de temps | Se clique pour changer de position. Gardez l'appui pour glisser. Un clic sur le temps, à gauche, passe du temps écoulé au temps restant |
 
@@ -86,7 +86,7 @@ Elle informe : elle dit ce qui agit sur le son en ce moment.
 | --- | --- |
 | Tuile complète | Le choix de départ |
 | Mini-tuile | Si vous la choisissez dans [Format de la tuile](equipement.md#options-tous-templates) |
-| Tuile compacte | Toute seule, sous 340 px de large ou sur un navigateur trop ancien |
+| Tuile compacte | Toute seule, sous 340 px de large ou sur un téléphone au [navigateur trop ancien](installation.md#navigateurs) |
 
 ![Mini-tuile](images/tuile-mini.jpg) ![Tuile compacte](images/tuile-compacte.jpg)
 

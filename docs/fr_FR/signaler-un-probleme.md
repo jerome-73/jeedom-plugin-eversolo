@@ -6,7 +6,7 @@ Un bon signalement donne les bonnes informations du premier coup. Cinq minutes s
 
 1. Cherchez dans le [Dépannage](depannage.md) et les [Questions fréquentes](faq.md).
 2. Vérifiez que vous avez la dernière version du plugin.
-3. Rechargez la page sans le cache : Cmd+R sur Mac, Ctrl+F5 sur Windows.
+3. Rechargez la page sans le cache : Option+Cmd+R dans Safari, Cmd+Maj+R dans Chrome ou Firefox sur Mac, Ctrl+F5 sur Windows.
 4. Regardez si la même action marche dans l'application Eversolo. Si elle échoue aussi, le problème vient du lecteur ou du service.
 
 ## Ce qu'il faut donner

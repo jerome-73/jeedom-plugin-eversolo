@@ -1,7 +1,7 @@
 /* Fenêtre « Réglages avancés » (lecture seule). Variables de la tuile (--evs-*) avec repli pour l'affichage standard.
    Repli mobile par container query : aucun bouton ne dépasse l'écran (contrôlé à 390 et 320 px). */
 .evs-reg { --r-encre: var(--evs-encre, inherit); --r-doux: var(--evs-doux, #6b7280); --r-ligne: var(--evs-ligne, rgba(128,128,128,.3)); --r-barre: var(--evs-barre, rgba(128,128,128,.12)); --r-accent: var(--evs-accent, #337ab7); --r-accent-doux: var(--evs-accent-doux, rgba(51,122,183,.15)); --r-sur-accent: var(--evs-sur-accent, #fff);
-  container-type: inline-size; container-name: evsreg; max-width: 100%; font-size: 14px; line-height: 1.35; }
+  display: flow-root; container-type: inline-size; container-name: evsreg; max-width: 100%; font-size: 14px; line-height: 1.35; }
 .evs-reg, .evs-reg * { box-sizing: border-box; }
 .evs-reg button { font-family: inherit; cursor: pointer; }
 .evs-reg-bandeau { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 20px; padding: 8px 10px; margin-bottom: 10px; border: 1px solid var(--r-ligne); border-radius: 10px; background: var(--r-barre); }

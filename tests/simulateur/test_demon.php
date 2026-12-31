@@ -4,7 +4,7 @@
  *
  * Monte une arborescence Jeedom factice (jeedom_factice.php) avec le plugin, lance des faux lecteurs
  * (routeur.php) sur 127.0.0.11 et suivants, puis joue les scénarios T1 à T21 (T1 à T11 : analyse
- * « Démon Eversolo : plusieurs lecteurs et appels concurrents » ; T12 à T16 : verrou, extinction, volume, écran, clics rapides, relevé de l'écran ; T18 : re-clic plein écran ; T19 : réveil progressif ; T21 : volume pendant les lectures du démarrage).
+ * « Démon Eversolo : plusieurs lecteurs et appels concurrents » ; T12 à T16 : verrou, extinction, volume, écran, clics rapides, relevé de l'écran ; T18 : re-clic plein écran ; T19 : réveil progressif ; T21 : volume pendant les lectures du démarrage ; T23 : « suivant » sans lecture en plus).
  * --comparer : rejoue aussi T1 à T5 avec le démon 0.1.7 (commit cc2889d) ; --ancien : seulement le 0.1.7.
  * Sortie : tableau des résultats, et rapport Markdown dans tests/simulateur/etat/rapport-demon.md.
  */
@@ -514,6 +514,21 @@ foreach ($versions as $version => $commit) {
 		$reprise = $releves() - $avant;
 		$vivant = arreterDemon($d);
 		resultat('T22', 'Relevés espacés au repos, rythme normal après une commande', $vivant && $remplace === 1 && $repos >= 2 && $repos <= 4 && $reprise >= 5, sprintf('%d relevés en 9 s au repos, %d en 6 s après « Lecture »', $repos, $reprise));
+	}
+
+	if (joue('T23')) {
+		// « Suivant » : la commande ne lit ni paroles, ni entrées et sorties ; le démon vérifie ensuite les paroles, une seule fois pour ce titre
+		$a = arbre('t23');
+		lancerLecteurs($a, 1);
+		equipements($a, lecteurs(1));
+		file_put_contents($a . '/etat/lecteur11.reglages.json', json_encode(array('mode' => 'normal', 'latenceMs' => 50, 'gigueMs' => 20, 'mediaPlayIgnore' => true, 'paroles' => true)));
+		$compte = function ($nom) use ($a) { return substr_count((string) @file_get_contents($a . '/etat/lecteur11.log'), $nom); };
+		attendre(array(commande($a, 11, 'suivant')));
+		$pendant = $compte('getLyric') + $compte('getInputAndOutputList');
+		$d = demarrerDemon($a);
+		sleep(8);
+		$vivant = arreterDemon($d);
+		resultat('T23', '« Suivant » sans lecture en plus, paroles vérifiées ensuite', $vivant && $pendant === 0 && $compte('getState') > 2 && $compte('getLyric') === 1, sprintf('%d lecture en plus pendant la commande, %d vérification des paroles par le démon', $pendant, $compte('getLyric')));
 	}
 
 	if (joue('T16')) {

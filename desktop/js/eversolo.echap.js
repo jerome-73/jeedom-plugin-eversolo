@@ -52,11 +52,9 @@
     if (!zone) return null
     return { zone: zone, fermer: function () {
       var plein = dernier(zone, '.evs-rc-plein'), profil = dernier(zone, '.evs-reg-modale')
-      if (plein) {
-        plein.classList.remove('evs-rc-plein')
-        // Seulement le plein écran de la recopie : celui de la tuile, s'il est dessous, reste
-        if (document.fullscreenElement === plein) document.exitFullscreen()
-      } else if (profil) {
+      // Seulement le plein écran de la recopie : celui de la tuile, s'il est dessous, reste
+      if (plein) plein.querySelector('[data-evs-rc="sortir-plein"]').click()
+      else if (profil) {
         var croix = profil.querySelector('[data-evs-ed="fermer"]')
         if (croix) croix.click()
       } else if (zone === boite) boite._jeeDialog.close()

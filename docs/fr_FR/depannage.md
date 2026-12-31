@@ -50,7 +50,7 @@ Une station de radio HLS peut bloquer le lecteur. La tuile le signale.
 
 ## La tuile a gardé son ancienne apparence
 
-Rechargez la page sans le cache : Cmd+R sur Mac, Ctrl+F5 sur Windows. Sur téléphone, fermez puis rouvrez la page.
+Après une mise à jour, les tuiles ouvertes prennent toutes seules le nouvel affichage. Si ce n'est pas le cas, rechargez la page sans le cache : Option+Cmd+R dans Safari, Cmd+Maj+R dans Chrome ou Firefox sur Mac, Ctrl+F5 sur Windows. Sur téléphone, fermez puis rouvrez la page.
 
 ## La tuile est lente
 

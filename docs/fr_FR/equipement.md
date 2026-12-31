@@ -64,7 +64,7 @@ Voir [Les templates](templates.md). Avec « Standard Jeedom », les options des 
 
 | Option | Choix | Départ |
 | --- | --- | --- |
-| Format des boutons | Arrondi, Rectangulaire. Vaut pour les boutons, onglets et champs des fenêtres | Arrondi |
+| Format des boutons | Arrondi, Rectangulaire. Fenêtres seulement : boutons, onglets et champs. Les boutons de la tuile gardent la forme de leur template | Arrondi |
 | Format de la tuile | Complète ; mini-tuile pour tous, sur mobile, ou sur écran de 360 px ou moins | Complète |
 | Afficher la pochette | Les choix dépendent du format, voir ci-dessous | Oui |
 | Pochette et durée en Bluetooth | Non, Oui. Le titre et l'artiste sont envoyés à Deezer pour trouver l'image et la durée | Non |

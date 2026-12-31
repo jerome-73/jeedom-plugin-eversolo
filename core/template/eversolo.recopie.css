@@ -22,8 +22,9 @@
 .evs-rc-texte[hidden] { display: none; }
 .evs-rc-texte input { flex: 1 1 auto; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--rc-ligne); background: transparent; color: inherit; font: inherit; }
 .evs-rc-aide { margin: 10px 0 0; font-size: 12px; color: var(--rc-doux); }
-/* Plein écran : l'image seule, sur tout l'écran (repli de requestFullscreen, absent sur iPhone) */
-.evs-rc-ecran.evs-rc-plein { position: fixed; inset: 0; z-index: 99999; width: 100vw; height: 100vh; aspect-ratio: auto; border: 0; border-radius: 0; }
+/* Plein écran : l'image seule, sur tout l'écran (tuile déjà en plein écran, ou iPhone). Les cadres autour (evs-rc-cadre) ne la retiennent plus */
+.evs-rc-cadre { transform: none !important; translate: none !important; scale: none !important; perspective: none !important; filter: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; will-change: auto !important; contain: none !important; container-type: normal !important; clip-path: none !important; overflow: visible !important; transition: none !important; }
+.evs-rc-ecran.evs-rc-plein { position: fixed; inset: 0; z-index: 99999; width: auto; height: auto; aspect-ratio: auto; border: 0; border-radius: 0; }
 .evs-rc-ecran.evs-rc-plein .evs-rc-video { object-fit: contain; }
 .evs-rc .evs-rc-sortie { display: none; position: absolute; top: 10px; right: 10px; z-index: 3; }
 .evs-rc-ecran.evs-rc-plein .evs-rc-sortie { display: inline-flex; }

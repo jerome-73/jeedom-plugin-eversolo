@@ -17,6 +17,7 @@ class config { public static function byKey($k, $p = "core", $d = "") { return $
 }
 exec('rm -rf ' . escapeshellarg($racine . '/plugins/eversolo/core') . ' ' . escapeshellarg($racine . '/plugins/eversolo/desktop') . ' && cp -r ' . escapeshellarg(realpath(__DIR__ . '/../../core')) . ' ' . escapeshellarg(realpath(__DIR__ . '/../../desktop')) . ' ' . escapeshellarg($racine . '/plugins/eversolo/'));
 require_once $racine . '/plugins/eversolo/core/class/eversolo.class.php';
+require __DIR__ . '/../commun.php';
 
 /** Commande info factice : renvoie toujours la valeur donnée */
 class cmdBanc { public $v; public $id; public function __construct($v, $id = 1) { $this->v = $v; $this->id = $id; } public function execCmd() { return $this->v; } public function getId() { return $this->id; } }

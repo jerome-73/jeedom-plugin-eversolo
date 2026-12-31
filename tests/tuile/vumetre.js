@@ -9,7 +9,8 @@ const verifier = (nom, voulu, obtenu) => { if (JSON.stringify(voulu) === JSON.st
     const p = await (await nav.newContext({ viewport: { width: l, height: h }, hasTouch: mobile, isMobile: mobile })).newPage()
     p.setDefaultTimeout(5000); p.on('pageerror', e => erreurs.push(e.message))
     let demandes = 0
-    await p.route('**/eversolo.ajax.php*', r => { if (String(r.request().postData()).indexOf('action=niveaux') >= 0) demandes++; return r.fulfill({ contentType: 'application/json', body: '{"state":"ok","result":{"g":0.5,"d":0.5,"spectre":[]}}' }) })
+    await p.route('**/eversolo.ajax.php*', r => { if (/action=commun/.test(r.request().url())) return r.continue(); // styles et scripts communs
+      if (String(r.request().postData()).indexOf('action=niveaux') >= 0) demandes++; return r.fulfill({ contentType: 'application/json', body: '{"state":"ok","result":{"g":0.5,"d":0.5,"spectre":[]}}' }) })
     await p.goto(`http://127.0.0.1:8081/serveur.php?t=laiton&afficheur=synchro&marge=8&w=${mobile ? l - 16 : 900}${mobile ? '&mobile=1' : ''}`)
     // Demandes de niveaux reçues en 1,8 s : plusieurs, ou aucune
     const compter = async () => { await p.waitForTimeout(450); demandes = 0; await p.waitForTimeout(1800); return demandes >= 3 ? 'anime' : demandes === 0 ? 'fige' : demandes }

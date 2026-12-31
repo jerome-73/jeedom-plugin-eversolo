@@ -40,6 +40,19 @@ function eversolo_update() {
     // L'historique d'écoute du plugin est remplacé par celui du lecteur : ses fichiers sont effacés
     eversolo_supprimerHistoriquePlugin();
     eversolo_relancerDemon();
+    eversolo_rafraichirTuiles();
+}
+
+/**
+ * Vide les tuiles gardées par Jeedom et prévient les pages déjà ouvertes, qui redemandent la leur : elles reçoivent le style, les scripts
+ * et les icônes de la nouvelle version. Appelé en dernier, une fois la nouvelle version en place et le démon relancé.
+ */
+function eversolo_rafraichirTuiles() {
+    try {
+        eversolo::rafraichirTuiles();
+    } catch (Throwable $e) {
+        log::add('eversolo', 'warning', __('Mise à jour : tuiles non rafraîchies, rechargez la page du dashboard', __FILE__) . ' : ' . $e->getMessage());
+    }
 }
 
 /**

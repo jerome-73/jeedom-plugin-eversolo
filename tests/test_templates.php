@@ -8,7 +8,7 @@ $tmp = sys_get_temp_dir() . '/evs-tpl-' . getmypid();
 // 1. templates livrés
 foreach (eversoloTemplates::idsLivres() as $id) {
 	$t = eversoloTemplates::lire($id);
-	verifier($t !== null && strpos(eversoloTemplates::css($t, '0.2.1'), '.evs-t-' . $id) !== false, 'template livré « ' . $id . ' » lisible, CSS généré');
+	verifier($t !== null && strpos(eversoloTemplates::css($t), '.evs-t-' . $id) !== false, 'template livré « ' . $id . ' » lisible, CSS généré');
 }
 verifier(count(eversoloTemplates::idsLivres()) === 10, '10 templates livrés');
 // 2. ZIP valide / invalides (dossier d'import dans /tmp via lien : on teste la validation seulement)
@@ -30,6 +30,8 @@ eversoloTemplates::$racineTest = $tmp . '/data';
 $r = eversoloTemplates::importerZip($base);
 verifier($r['ok'] === true && $r['id'] === 'exemple', 'import du template d\'exemple valide' . ($r['ok'] ? '' : ' : ' . implode(' ; ', $r['erreurs'])));
 verifier(eversoloTemplates::lire('exemple') !== null && is_file($tmp . '/data/exemple/icons/radio.svg'), 'template importé relu, icônes écrites');
+$v = array(eversoloTemplates::versionIcones('exemple')); touch($tmp . '/data/exemple/icons/radio.svg', time() + 5); clearstatcache(); $v[] = eversoloTemplates::versionIcones('exemple');
+verifier($v[0] !== '' && $v[0] !== $v[1] && eversoloTemplates::versionIcones('saphir') === '', 'icônes du template : leur version change quand une icône est remplacée');
 $r = eversoloTemplates::importerZip($base);
 verifier($r['ok'] === false, 'second import du même id refusé');
 verifier(eversoloTemplates::supprimer('exemple') && !is_dir($tmp . '/data/exemple'), 'suppression du template importé');
@@ -103,12 +105,12 @@ verifier(eversoloTemplates::fondEnCouches('linear-gradient(#fff,#000)') === 'lin
 $fixe = 0; $perso = null;
 foreach (glob(__DIR__ . '/../core/templates/*.json') as $f) {
 	$t = json_decode(file_get_contents($f), true);
-	$fixe += substr_count(eversoloTemplates::css($t, '1'), '--evs-sur-accent:' . $t['clair']['surAccent'] . ';') > 0 && strpos(eversoloTemplates::css($t, '1'), '--evs-sur-accent:' . $t['sombre']['surAccent'] . ';') !== false ? 1 : 0;
+	$fixe += substr_count(eversoloTemplates::css($t), '--evs-sur-accent:' . $t['clair']['surAccent'] . ';') > 0 && strpos(eversoloTemplates::css($t), '--evs-sur-accent:' . $t['sombre']['surAccent'] . ';') !== false ? 1 : 0;
 	$perso = $t;
 }
 verifier($fixe === 10, 'texte sur l\'accent : inchangé pour les 10 templates livrés');
 $perso['sombre']['accent'] = '#4ADE80'; $perso['sombre']['surAccent'] = '#fff'; $perso['clair']['accent'] = '#15803D'; $perso['clair']['surAccent'] = '#111';
-$cssPerso = eversoloTemplates::css($perso, '1');
+$cssPerso = eversoloTemplates::css($perso);
 verifier(strpos($cssPerso, '--evs-sur-accent:#111111;') !== false && strpos($cssPerso, '--evs-sur-accent:#ffffff;') !== false, 'texte sur l\'accent : foncé sur un vert clair, blanc sur un vert foncé');
 // Activation des templates (coche verte / croix rouge de l'éditeur)
 verifier(eversoloTemplates::estActif('saphir'), 'un template est actif par défaut');

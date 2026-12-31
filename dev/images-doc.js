@@ -77,11 +77,11 @@ const CHOIX_SAUV = async (p, ip) => {
 const NETTOYER = async (p) => { await p.evaluate(() => { document.body.innerHTML = '<button id="bt_eversoloNettoyage"></button>' }); await p.click('#bt_eversoloNettoyage'); await p.waitForSelector('.evs-sg-part') }
 const FENETRE = { url: B + '8082/equipement', l: 900, h: 900, cible: '#evs-ed .evs-ed-fen', route: JEEDOM }
 const IMAGES = {
-  'tuile-complete': { url: tuile('w=940&marge=16&listes=1&favori=2&playlist=1&streaming=Qobuz&reveil=07:00'), l: 972, h: 700, cible: '.eqLogic', o: TUILE },
-  'tuile-reperes': { url: tuile('w=940&marge=16&listes=1&favori=2&playlist=1&streaming=Qobuz&reveil=07:00'), l: 972, h: 700, cible: '.eqLogic', o: TUILE, avant: async (p) => { await montrer(p, ['file', 'paroles']); await reperer(p, REPERES) } },
+  'tuile-complete': { url: tuile('w=940&marge=16&listes=1&favori=2&playlist=1&streaming=Qobuz&par=2&reveil=07:00'), l: 972, h: 700, cible: '.eqLogic', o: TUILE },
+  'tuile-reperes': { url: tuile('w=940&marge=16&listes=1&favori=2&playlist=1&streaming=Qobuz&par=2&reveil=07:00'), l: 972, h: 700, cible: '.eqLogic', o: TUILE, avant: async (p) => { await montrer(p, ['file', 'paroles']); await reperer(p, REPERES) } },
   'tuile-mini': { url: tuile('w=420&mini=1&marge=16'), l: 452, h: 400, cible: '.eqLogic', o: TUILE },
   'tuile-compacte': { url: tuile('w=300&marge=16&mobile=1'), l: 332, h: 700, cible: '.eqLogic', o: TUILE },
-  'tuile-telephone': { url: tuile('w=375&marge=8&mobile=1&listes=1&streaming=Qobuz&favori=1&playlist=1'), l: 391, h: 1000, cible: '.eqLogic', o: TUILE },
+  'tuile-telephone': { url: tuile('w=375&marge=8&mobile=1&listes=1&streaming=Qobuz&par=2&favori=1&playlist=1'), l: 391, h: 1000, cible: '.eqLogic', o: TUILE },
   'fenetre-ecran': { url: B + '8082/?type=ecran&themes=1' + STYLE, l: 900, h: 900, cible: '.evs-modale' },
   streaming: { url: B + '8082/?type=services' + STYLE, l: 860, h: 620, o: { lignes: '.evs-lh-ligne' } },
   favoris: { url: B + '8082/?type=favoris' + STYLE, l: 860, h: 400, cookies: { essai: 'imagesdoc', modif: '1' }, o: { lignes: '.evs-bi-ligne' }, avant: async (p) => { await p.waitForSelector('.evs-bi-ligne'); await p.waitForTimeout(600) } },

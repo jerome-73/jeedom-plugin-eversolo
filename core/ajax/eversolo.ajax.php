@@ -30,7 +30,21 @@ try {
     En V3 : indiquer l'argument 'true' pour contrôler le token d'accès Jeedom
     En V4 : autoriser l'exécution d'une méthode 'action' en GET en indiquant le(s) nom(s) de(s) action(s) dans un tableau en argument
   */
-    ajax::init(array('pochette', 'iconeService', 'iconeReglage', 'iconeAppli', 'imageExterne', 'exporterTemplate', 'diagnostic', 'sauvegardeTelecharger', 'nettoyageZip', 'imagePodcast', 'imageBiblio'));
+    ajax::init(array('pochette', 'iconeService', 'iconeReglage', 'iconeAppli', 'imageExterne', 'exporterTemplate', 'diagnostic', 'sauvegardeTelecharger', 'nettoyageZip', 'imagePodcast', 'imageBiblio', 'commun'));
+
+    // Styles et scripts communs des tuiles et des fenêtres : gardés un an par le navigateur, l'adresse change avec la version du plugin et la langue
+    if (init('action') == 'commun') {
+        $partie = (string) init('partie');
+        if (!in_array($partie, eversoloCommun::PARTIES, true)) {
+            throw new Exception(__('Demande inconnue', __FILE__));
+        }
+        header('Content-Type: application/javascript; charset=utf-8');
+        // Tuile encore en mémoire après une mise à jour : elle demande une ancienne version, la copie n'est alors pas gardée
+        header('Cache-Control: ' . (init('v') === eversolo::versionCommun() ? 'private, max-age=31536000, immutable' : 'no-store'));
+        header('X-Content-Type-Options: nosniff');
+        echo eversolo::contenuCommun($partie);
+        die();
+    }
 
     // Envoie une image au navigateur (en-têtes de cache et de sécurité communs)
     $envoyerImage = function (array $image, $cache = 86400) {
@@ -945,7 +959,7 @@ try {
             // @font-face de toutes les polices proposées : l'aperçu de l'éditeur les affiche pour de vrai
             $css = '';
             foreach (eversoloTemplates::famillesDisponibles() as $fam) {
-                $css .= eversoloTemplates::cssPolices(array('id' => 'x', 'livre' => true, 'polices' => array('titre' => array('famille' => $fam))), eversolo::versionPlugin());
+                $css .= eversoloTemplates::cssPolices(array('id' => 'x', 'livre' => true, 'polices' => array('titre' => array('famille' => $fam))));
             }
             return $css;
         })()));

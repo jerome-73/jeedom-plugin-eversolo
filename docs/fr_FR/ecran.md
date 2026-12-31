@@ -46,6 +46,7 @@ La recopie montre l'écran du lecteur en vidéo dans Jeedom. Vous pouvez le touc
 - Le navigateur et le lecteur sont sur le même réseau, ou reliés par VPN.
 - Jeedom est ouvert en **http**. En https, le navigateur refuse la connexion au lecteur.
 - Sur iPhone, iOS 17.1 ou plus.
+- Dans Firefox, une version à jour. Après une mise à jour, quittez Firefox puis rouvrez-le.
 
 La vidéo va directement du lecteur au navigateur. Elle ne ralentit pas Jeedom.
 

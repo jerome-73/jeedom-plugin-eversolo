@@ -6,7 +6,7 @@ $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (preg_match('#^/tests/tuile/fa/#', $chemin)) { return false; }
 if (preg_match('#^/plugins/eversolo/(core/template/[a-z-]+\.svg)$#', $chemin, $f)) { header('Content-Type: image/svg+xml'); readfile(__DIR__ . '/../../' . $f[1]); return true; }
 // Images relayées (pochettes, photos) : un dégradé par adresse
-if (isset($_GET['action'])) {
+if (isset($_GET['action']) && $_GET['action'] !== 'commun') {
 	$t = crc32(($_GET['chemin'] ?? '') . ($_GET['n'] ?? '')) % 360;
 	header('Content-Type: image/svg+xml');
 	echo '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="hsl(' . $t . ',45%,30%)"/><circle cx="' . (3 + $t % 5) . '" cy="5" r="3" fill="hsl(' . (($t + 120) % 360) . ',70%,60%)"/></svg>';
@@ -29,6 +29,7 @@ class config { public static $v = array(); public static function byKey($k, $p =
 }
 exec('rm -rf ' . escapeshellarg($racine . '/plugins/eversolo/core') . ' ' . escapeshellarg($racine . '/plugins/eversolo/desktop') . ' && cp -r ' . escapeshellarg(realpath(__DIR__ . '/../../core')) . ' ' . escapeshellarg(realpath(__DIR__ . '/../../desktop')) . ' ' . escapeshellarg($racine . '/plugins/eversolo/'));
 require_once $racine . '/plugins/eversolo/core/class/eversolo.class.php';
+require __DIR__ . '/../commun.php';
 $ajax = substr($chemin, -17) === 'eversolo.ajax.php';
 if ($ajax) { parse_str((string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_QUERY), $_GET); }
 if (!isset($_GET['sanscle'])) { eversoloRecherche::garderCle('tvly-dev-essaiEssai0123456789'); }

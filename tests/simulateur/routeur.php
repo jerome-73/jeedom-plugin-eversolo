@@ -157,6 +157,10 @@ switch ($chemin) {
 		$n = $niveau[$vue];
 		$d['vuDisplayMode'] = ($n <= 0) ? $n : ($famille == 'vu' ? $n : 0);
 		$d['spDisplayMode'] = ($n <= 0) ? $n : ($famille == 'spectre' ? $n : 0);
+		// Paroles annoncées pour le titre en cours
+		if (!empty($reglages['paroles'])) {
+			$d['hasLyric'] = true;
+		}
 		if (!empty($reglages['sansPosition'])) {
 			unset($d['vuDisplayMode'], $d['spDisplayMode']);
 		}
@@ -177,6 +181,8 @@ switch ($chemin) {
 	case '/ControlCenter/getModel':
 		$d = json_decode(file_get_contents($fixtures . 'getModel.json'), true);
 		repondre($d, $dossier, $nom, $debut, $chemin);
+	case '/ZidooMusicControl/v2/getLyric':
+		repondre(array(), $dossier, $nom, $debut, $chemin, "[00:01.00]Première ligne d'essai\n");
 	case '/ZidooMusicControl/v2/getInputAndOutputList':
 		// L'entrée en cours est celle de l'état du faux lecteur
 		$es = json_decode(file_get_contents($fixtures . 'getInputAndOutputList.json'), true);

@@ -1,0 +1,199 @@
+/* Suite du style de la tuile, posée après celui du template : ces règles gardent la priorité */
+/* ---------- Mini-tuile (nom, morceau, lecture/pause, précédent, suivant, volume) ---------- */
+.evs-carte.evs-mini .evs-entete { padding: 8px 12px; }
+.evs-carte.evs-mini .evs-ident > .evs-rond, .evs-carte.evs-mini .evs-reglages, .evs-carte.evs-mini .evs-droite, .evs-carte.evs-mini .evs-ligne-modele, .evs-carte.evs-mini .evs-info-piece { display: none !important; }
+.evs-carte.evs-mini .evs-corps { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: none !important; grid-template-rows: auto !important; align-items: center; gap: 4px 10px; padding: 8px 12px 10px; }
+.evs-carte.evs-mini .evs-pochette, .evs-carte.evs-mini .evs-puces, .evs-carte.evs-mini .evs-progression, .evs-carte.evs-mini .evs-carac, .evs-carte.evs-mini .evs-puce-mode, .evs-carte.evs-mini .evs-etats, .evs-carte.evs-mini .evs-aff-zone, .evs-carte.evs-mini [data-evs-action="muet"], .evs-carte.evs-mini .evs-bouton-volume small { display: none !important; }
+.evs-carte.evs-mini .evs-infos { display: flex !important; flex-direction: column; padding: 0 !important; min-width: 0; grid-area: auto !important; grid-column: 1 !important; grid-row: 1 !important; text-align: left !important; align-items: stretch !important; }
+.evs-carte.evs-mini .evs-texte { text-align: left !important; grid-area: auto !important; min-width: 0; padding: 0 !important; margin: 0 !important; align-items: flex-start !important; align-self: stretch !important; width: 100%; }
+.evs-carte.evs-mini .evs-tp { width: 100%; }
+.evs-carte.evs-mini .evs-titre { font-size: 14px !important; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-carte.evs-mini .evs-artiste { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-carte.evs-mini .evs-commandes { padding: 0 !important; flex-direction: row !important; flex-wrap: nowrap; gap: 8px; align-items: center; grid-area: auto !important; grid-column: 2 !important; grid-row: 1 !important; width: auto !important; }
+.evs-carte.evs-mini .evs-groupe-lecture { display: flex; width: auto; }
+.evs-carte.evs-mini .evs-transport { width: auto; padding: 3px; gap: 2px; }
+.evs-carte.evs-mini .evs-transport button { width: 32px !important; height: 32px !important; font-size: 13px; }
+.evs-carte.evs-mini .evs-transport .evs-lecture { width: 38px !important; height: 38px !important; }
+.evs-carte.evs-mini .evs-volume { width: auto; gap: 4px; justify-content: flex-start; }
+.evs-carte.evs-mini .evs-bouton-volume { width: 52px !important; height: 52px !important; }
+.evs-carte.evs-mini .evs-bouton-volume span { font-size: 13px; }
+.evs-carte.evs-mini .evs-plusmoins { display: flex; flex-direction: column; gap: 3px; }
+.evs-carte.evs-mini .evs-plusmoins button { width: 24px !important; height: 24px !important; font-size: 13px; }
+/* Petite pochette de la mini-tuile (option « Mini »), à gauche du titre */
+.evs-carte.evs-mini.evs-mini-poch .evs-corps { grid-template-columns: 48px minmax(0, 1fr) auto !important; }
+.evs-carte.evs-mini.evs-mini-poch .evs-pochette { display: flex !important; grid-area: auto !important; grid-column: 1 !important; grid-row: 1 !important; width: 48px !important; height: 48px !important; min-width: 0 !important; min-height: 0 !important; margin: 0 !important; border-radius: 8px !important; align-self: center; }
+.evs-carte.evs-mini.evs-mini-poch .evs-pochette img { object-fit: cover; }
+.evs-carte.evs-mini.evs-mini-poch .evs-pochette .evs-pochette-fond, .evs-carte.evs-mini.evs-mini-poch .evs-pochette .evs-poch-badge, .evs-carte.evs-mini.evs-mini-poch .evs-pochette .evs-poch-appareil, .evs-carte.evs-mini.evs-mini-poch .evs-pochette .evs-poch-recepteur text { display: none !important; }
+.evs-carte.evs-mini.evs-mini-poch .evs-pochette .evs-sans-pochette { font-size: 22px; }
+.evs-carte.evs-mini.evs-mini-poch .evs-infos { grid-column: 2 !important; }
+.evs-carte.evs-mini.evs-mini-poch .evs-commandes { grid-column: 3 !important; }
+/* Mini-tuile étroite (< 460 px, téléphone compris) : titre sur la 1re ligne, commandes dessous. largeur mesurée par le script
+   (evs-mini-etroite, evs-mini-serre), pour que les téléphones anciens, sans container queries, aient la même mini-tuile */
+.evs-carte.evs-mini.evs-mini-etroite .evs-corps { grid-template-columns: minmax(0, 1fr) !important; }
+.evs-carte.evs-mini.evs-mini-etroite .evs-commandes { grid-column: 1 / -1 !important; grid-row: 2 !important; justify-content: space-between; width: 100% !important; }
+.evs-carte.evs-mini.evs-mini-poch.evs-mini-etroite .evs-corps { grid-template-columns: 48px minmax(0, 1fr) !important; }
+@container evs (max-width: 459px) {
+  .evs-carte.evs-mini .evs-titre { font-size: clamp(13px, 4.2cqw, 16px) !important; }
+  .evs-carte.evs-mini .evs-artiste { font-size: clamp(11px, 3.3cqw, 13px) !important; }
+}
+.evs-carte.evs-mini.evs-mini-serre .evs-transport button { width: 28px !important; height: 28px !important; }
+.evs-carte.evs-mini.evs-mini-serre .evs-transport .evs-lecture { width: 34px !important; height: 34px !important; }
+.evs-carte.evs-mini.evs-mini-serre .evs-bouton-volume { width: 46px !important; height: 46px !important; }
+.evs-carte.evs-mini.evs-mini-serre .evs-commandes { gap: 4px; }
+.evs-carte.evs-mini .evs-infos, .evs-carte.evs-mini .evs-texte { overflow: hidden; max-width: 100%; }
+.evs-carte.evs-mini .evs-titre, .evs-carte.evs-mini .evs-artiste { display: block; max-width: 100%; }
+div.eqLogic.eqLogic-widget.evs-tuile.evs-mini { min-width: 200px; height: auto !important; }
+/* ---------- Tuile compacte (anciens et petits téléphones), sans container query ni :has ---------- */
+.evs-cp[hidden] { display: none !important; }
+div.eqLogic.eqLogic-widget.evs-tuile.evs-compact { min-width: 0; }
+/* Hauteur choisie sur le dashboard suivie ; sans elle (téléphone), la tuile prend celle de son contenu */
+div.eqLogic.eqLogic-widget.evs-tuile.evs-compact:not(.evs-cp-haut) { height: auto !important; }
+.evs-tuile:not(.evs-cp-haut) > .evs-carte.evs-compact { height: auto; }
+.evs-carte.evs-compact > .evs-entete, .evs-carte.evs-compact > .evs-corps, .evs-carte.evs-compact > .evs-etats, .evs-carte.evs-compact > .evs-fiche-modele { display: none !important; }
+.evs-carte.evs-compact .evs-cp { display: block; color: var(--evs-encre); }
+.evs-carte.evs-compact .evs-cp-tete { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--evs-ligne); }
+.evs-carte.evs-compact .evs-cp-tete > span:first-child { flex: none; display: flex; margin-right: 10px; }
+.evs-carte.evs-compact .evs-cp .evs-alim { width: 34px !important; height: 34px !important; margin: 0 !important; }
+.evs-carte.evs-compact .evs-cp-nom { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.evs-carte.evs-compact .evs-cp-nom .evs-nom { display: block; font-size: 15px; font-weight: 600; color: var(--evs-encre) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-carte.evs-compact .evs-cp-etat { flex: none; max-width: 42%; margin-left: 8px; font-size: 12px; color: var(--evs-doux); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evs-carte.evs-compact .evs-cp-allume { padding: 10px 12px 12px; }
+.evs-carte.evs-compact .evs-cp-morceau { display: flex; align-items: center; min-width: 0; }
+.evs-carte.evs-compact .evs-cp-morceau > span:first-child { flex: none; display: block; margin-right: 10px; }
+.evs-carte.evs-compact .evs-cp .evs-pochette { position: relative; width: 48px !important; height: 48px !important; min-width: 0 !important; min-height: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 8px; overflow: hidden; display: flex !important; align-items: center; justify-content: center; background: var(--evs-barre); grid-area: auto !important; }
+.evs-carte.evs-compact .evs-cp .evs-pochette img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; box-shadow: none !important; }
+.evs-carte.evs-compact .evs-cp .evs-pochette .evs-pochette-fond, .evs-carte.evs-compact .evs-cp .evs-pochette .evs-poch-badge, .evs-carte.evs-compact .evs-cp .evs-pochette .evs-poch-appareil { display: none !important; }
+.evs-carte.evs-compact .evs-cp .evs-pochette .evs-poch-recepteur text { display: none; }
+.evs-carte.evs-compact .evs-cp .evs-pochette .evs-sans-pochette { font-size: 22px !important; color: var(--evs-doux); }
+/* Option « Afficher la pochette » sur Non : la tuile compacte n'en a pas non plus */
+.evs-carte.evs-compact.evs-sans-pochette-tuile .evs-cp-morceau > span:first-child { display: none; }
+.evs-carte.evs-compact .evs-cp-texte { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.evs-carte.evs-compact .evs-cp-texte [data-evs="titre"] { display: block; font-size: 15px !important; font-weight: 600; line-height: 1.3; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; text-align: left !important; margin: 0 !important; -webkit-line-clamp: unset !important; }
+.evs-carte.evs-compact .evs-cp-texte [data-evs="artiste_album"] { display: block; font-size: 12.5px !important; line-height: 1.3; color: var(--evs-doux); white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; text-align: left !important; margin: 2px 0 0 !important; -webkit-line-clamp: unset !important; }
+/* Temps sur toute la largeur, puis les commandes : lecture à gauche, sourdine et volume à droite. ajusterCompact() resserre (evs-cp-serre : volume écrit
+   au-dessus de ses boutons), puis étage (evs-cp-etage : le volume sous la lecture) quand la largeur manque */
+.evs-carte.evs-compact .evs-cp-temps { margin-top: 10px; min-width: 0; }
+.evs-carte.evs-compact .evs-cp .evs-progression { display: flex !important; align-items: center; width: auto !important; margin: 0 !important; padding: 0 !important; font-size: 11px !important; grid-area: auto !important; }
+.evs-carte.evs-compact .evs-cp .evs-progression .evs-barre { flex: 1 1 auto; height: 5px !important; margin: 0 8px !important; }
+.evs-carte.evs-compact .evs-cp .evs-progression > span { flex: none; font-size: 11px !important; color: var(--evs-doux); }
+.evs-carte.evs-compact .evs-cp-cmd { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; min-width: 0; }
+.evs-carte.evs-compact .evs-cp-cmd > span:first-child { flex: none; display: block; margin-right: 8px; }
+.evs-carte.evs-compact .evs-cp .evs-transport { display: flex !important; align-items: center; justify-content: space-between; width: auto !important; padding: 3px !important; margin: 0 !important; }
+.evs-carte.evs-compact .evs-cp .evs-transport button { width: 32px !important; height: 32px !important; font-size: 12px !important; margin: 0 1px !important; }
+.evs-carte.evs-compact .evs-cp .evs-transport .evs-lecture { width: 40px !important; height: 40px !important; font-size: 15px !important; }
+.evs-carte.evs-compact .evs-cp-vol { flex: none; display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; }
+.evs-carte.evs-compact .evs-cp-vol > b { order: 2; min-width: 50px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--evs-encre); font-variant-numeric: tabular-nums; }
+.evs-carte.evs-compact .evs-cp-vol > span, .evs-carte.evs-compact .evs-cp-vol .evs-plusmoins { display: contents !important; }
+.evs-carte.evs-compact .evs-cp-vol button { flex: none; width: 32px !important; height: 32px !important; font-size: 15px !important; margin: 0 2px !important; }
+.evs-carte.evs-compact .evs-cp-vol [data-evs-action="muet"] { order: 0; display: inline-flex !important; align-items: center; justify-content: center; font-size: 14px !important; color: var(--evs-doux) !important; background: transparent !important; border: 0 !important; }
+.evs-carte.evs-compact .evs-cp-vol [data-evs-action="muet"].evs-muet-actif { color: var(--evs-accent) !important; }
+.evs-carte.evs-compact .evs-cp-vol [data-evs-action="muet"] .evs-svg { width: 30px; height: 30px; padding: 0 !important; align-items: center; justify-content: center; }
+.evs-carte.evs-compact .evs-cp-vol [data-evs-action="muet"] .evs-svg svg { width: 30px !important; height: 30px !important; }
+.evs-carte.evs-compact .evs-cp-vol [data-evs-action="moins"] { order: 1; }
+.evs-carte.evs-compact .evs-cp-vol [data-evs-action="plus"] { order: 3; margin-right: 0 !important; }
+.evs-carte.evs-compact.evs-cp-serre .evs-cp-vol { position: relative; padding-top: 16px; }
+.evs-carte.evs-compact.evs-cp-serre .evs-cp-vol > b { position: absolute; top: 0; right: 2px; width: 68px; min-width: 0; line-height: 14px; font-size: 12px; }
+.evs-carte.evs-compact.evs-cp-serre .evs-cp-cmd { align-items: flex-end; margin-top: 6px; }
+.evs-carte.evs-compact.evs-cp-etage .evs-cp-cmd { display: block; }
+.evs-carte.evs-compact.evs-cp-etage .evs-cp-cmd > span:first-child { margin-right: 0; }
+.evs-carte.evs-compact.evs-cp-etage .evs-cp-vol { margin-top: 8px; justify-content: space-between; }
+.evs-carte.evs-compact.evs-cp-etage .evs-cp-vol button { margin: 0 !important; }
+/* Tuile compacte plus basse que son contenu : marges resserrées, puis entrée et sortie s'effacent, puis l'en-tête, puis le temps ; plus haute : grande pochette */
+.evs-cp-haut > .evs-carte.evs-compact { overflow: hidden; }
+.evs-cp-haut > .evs-carte.evs-compact .evs-cp { height: 100%; display: flex; flex-direction: column; }
+.evs-cp-haut > .evs-carte.evs-compact .evs-cp-tete { flex: none; }
+.evs-cp-haut > .evs-carte.evs-compact:not(.evs-cp-eteint) .evs-cp-allume { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.evs-cp-haut > .evs-carte.evs-compact .evs-cp-allume > div { flex: none; }
+.evs-carte.evs-compact.evs-cp-tasse .evs-cp-tete { padding-top: 5px; padding-bottom: 5px; }
+.evs-carte.evs-compact.evs-cp-tasse .evs-cp-allume { padding-top: 6px; padding-bottom: 7px; }
+.evs-carte.evs-compact.evs-cp-tasse .evs-cp-temps, .evs-carte.evs-compact.evs-cp-tasse .evs-cp-es { margin-top: 6px; }
+.evs-carte.evs-compact.evs-cp-tasse .evs-cp-cmd { margin-top: 4px; }
+.evs-carte.evs-compact.evs-cp-tasse .evs-cp .evs-reglage { padding: 3px 10px !important; }
+.evs-carte.evs-compact.evs-cp-sans-es .evs-cp-es, .evs-carte.evs-compact.evs-cp-sans-tete .evs-cp-tete, .evs-carte.evs-compact.evs-cp-sans-temps .evs-cp-temps, .evs-carte.evs-compact.evs-cp-sans-image .evs-cp-morceau > span:first-child, .evs-carte.evs-compact.evs-cp-sans-artiste .evs-cp-texte > span:last-child { display: none; }
+.evs-carte.evs-compact.evs-cp-sans-artiste .evs-cp-allume { padding-top: 6px; padding-bottom: 6px; }
+.evs-carte.evs-compact.evs-cp-sans-artiste .evs-cp-cmd { margin-top: 5px; }
+.evs-carte.evs-compact.evs-cp-sans-artiste.evs-cp-etage .evs-cp-vol { margin-top: 4px; }
+.evs-carte.evs-compact.evs-cp-grande .evs-cp-morceau { display: block; }
+.evs-carte.evs-compact.evs-cp-grande .evs-cp-morceau > span:first-child { margin: 0 0 8px; }
+.evs-carte.evs-compact.evs-cp-grande .evs-cp .evs-pochette { width: var(--evs-cp-poch, 48px) !important; height: var(--evs-cp-poch, 48px) !important; margin: 0 auto !important; border-radius: 12px; }
+.evs-carte.evs-compact.evs-cp-grande .evs-cp .evs-pochette img { object-fit: contain; }
+.evs-carte.evs-compact.evs-cp-grande .evs-cp .evs-pochette .evs-sans-pochette { font-size: 44px !important; }
+.evs-carte.evs-compact .evs-cp-es { display: flex; margin-top: 10px; }
+.evs-carte.evs-compact .evs-cp-es > span { flex: 1 1 0; min-width: 0; display: block; }
+.evs-carte.evs-compact .evs-cp-es > span:first-child { margin-right: 8px; }
+.evs-carte.evs-compact .evs-cp .evs-reglage { display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 6px 10px !important; text-align: left !important; border-radius: 10px !important; background: var(--evs-barre) !important; border: 1px solid var(--evs-ligne) !important; color: var(--evs-encre) !important; overflow: hidden; }
+.evs-carte.evs-compact .evs-cp .evs-reglage .evs-svg { display: none !important; }
+.evs-carte.evs-compact .evs-cp .evs-reglage .evs-lib { display: block !important; font-size: 11px !important; color: var(--evs-doux); line-height: 1.2; }
+.evs-carte.evs-compact .evs-cp .evs-reglage small { display: block !important; font-size: 14px !important; font-weight: 600; color: var(--evs-encre) !important; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: none !important; opacity: 1 !important; }
+.evs-carte.evs-compact .evs-cp .evs-reglage small::after { content: " \25BE"; font-weight: 400; color: var(--evs-doux); }
+.evs-carte.evs-compact .evs-cp-off { display: none; padding: 10px 12px 12px; font-size: 13px; color: var(--evs-doux); }
+.evs-carte.evs-cp-eteint .evs-cp-allume { display: none; }
+.evs-carte.evs-cp-eteint .evs-cp-off { display: block; }
+/* ---------- Tuile plus basse que son contenu (classes posées par ajusterHauteur, dans l'ordre où les éléments s'effacent) ---------- */
+.evs-carte.evs-mesure .evs-corps { overflow: hidden; }
+.evs-carte.evs-r-haut .evs-entete { padding: 6px 16px; }
+.evs-carte.evs-r-haut .evs-entete .evs-rond, .evs-carte.evs-r-haut .evs-entete .evs-ident > .evs-rond { width: 36px !important; min-width: 36px; height: 36px !important; }
+.evs-carte.evs-tpl.evs-r-haut { --evs-haut: 36px; --evs-haut-ico: 34px; }
+.evs-carte.evs-tpl.evs-r-haut .evs-entete .evs-svg.evs-cadre { padding: 0; }
+.evs-carte.evs-tpl.evs-r-haut .evs-entete .evs-svg.evs-cadre svg { width: 34px !important; height: 34px !important; }
+.evs-carte.evs-r-bas .evs-etats, .evs-carte.evs-r-puces .evs-puces, .evs-carte.evs-r-carac .evs-carac-ligne, .evs-carte.evs-r-temps .evs-progression { display: none !important; }
+/* En-tête en colonne à gauche : il ne garde que marche / arrêt et plein écran */
+.evs-tuile > .evs-carte.evs-r-cote { flex-direction: row; }
+.evs-tuile > .evs-carte.evs-r-cote > .evs-corps { flex: 1 1 0; min-width: 0; height: 100%; }
+.evs-carte.evs-r-cote .evs-entete { flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 6px; padding: 6px 8px; border-bottom: 0; border-right: 1px solid var(--evs-ligne); }
+.evs-carte.evs-r-cote .evs-ident { flex: none; }
+.evs-carte.evs-r-cote .evs-ident > :not(.evs-alim), .evs-carte.evs-r-cote .evs-reglages, .evs-carte.evs-r-cote .evs-etats, .evs-carte.evs-r-seul .evs-droite { display: none !important; }
+.evs-carte.evs-r-ligne .evs-puce-mode, .evs-carte.evs-r-ligne .evs-fondu { display: none !important; }
+@container evs (max-width: 599px) {
+  .evs-carte.evs-r-haut .evs-entete { padding: 6px 12px; }
+  .evs-carte.evs-r-haut .evs-reglages { display: none; }
+  .evs-carte.evs-r-carac .evs-corps { padding-top: 8px; }
+  .evs-carte.evs-r-carac .evs-pochette { width: 52px !important; height: 52px !important; border-radius: 9px; }
+  .evs-carte.evs-r-carac .evs-corps { grid-template-columns: auto minmax(0, 1fr); }
+  .evs-carte.evs-r-carac .evs-progression { margin: 6px 0 0; }
+  .evs-carte.evs-r-carac .evs-commandes { padding: 4px 0 6px; }
+  /* Tout sur une ligne : pochette, titre et temps, commandes */
+  .evs-carte.evs-r-ligne .evs-corps { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-areas: "p t c" "p g c" !important; align-content: center; column-gap: 10px; padding: 6px 10px; }
+  .evs-carte.evs-r-ligne.evs-r-temps .evs-corps { grid-template-areas: "p t c" !important; }
+  .evs-carte.evs-r-ligne.evs-sans-pochette-tuile .evs-corps { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "t c" "g c" !important; }
+  .evs-carte.evs-r-ligne .evs-pochette { width: 44px !important; height: 44px !important; }
+  .evs-carte.evs-r-ligne .evs-progression { margin: 2px 0 0; gap: 6px; }
+  .evs-carte.evs-r-ligne .evs-commandes { padding: 0; }
+  .evs-carte.evs-r-ligne .evs-bouton-volume { width: 50px !important; height: 50px !important; }
+  .evs-carte.evs-r-ligne .evs-paroles { display: none !important; }
+}
+@container evs (max-width: 499px) {
+  .evs-carte.evs-r-ligne .evs-corps { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "t c" "g c" !important; }
+  .evs-carte.evs-r-ligne .evs-pochette { display: none !important; }
+}
+@container evs (max-width: 419px) { .evs-carte.evs-r-ligne .evs-plusmoins { display: none !important; } }
+/* Tuile large et basse : les commandes passent sur une seule ligne, la pochette reste carrée */
+@container evs (min-width: 600px) {
+  .evs-carte.evs-r-rang .evs-corps { grid-template-columns: auto minmax(0, 1fr) auto !important; }
+  .evs-carte.evs-r-rang.evs-sans-pochette-tuile .evs-corps { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .evs-carte.evs-r-rang .evs-pochette { width: var(--evs-cote, 120px) !important; height: var(--evs-cote, 120px) !important; min-height: 0 !important; aspect-ratio: auto; margin: 6px 0 6px 16px !important; align-self: center; border-radius: 10px; }
+  .evs-carte.evs-mesure.evs-r-rang .evs-pochette.evs-pochette { height: 40px !important; }
+  .evs-carte.evs-r-rang .evs-infos { padding: 8px 14px; }
+  .evs-carte.evs-r-rang .evs-progression { padding: 4px 0; }
+  .evs-carte.evs-r-rang .evs-carac-ligne, .evs-carte.evs-r-rang .evs-carac { flex-wrap: nowrap; }
+  .evs-carte.evs-r-rang .evs-carac > * { flex: none; }
+  .evs-carte.evs-r-rang .evs-carac > .evs-qualite { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .evs-carte.evs-r-rang .evs-commandes { flex-direction: row; gap: 8px; padding: 4px 16px 4px 0; }
+  .evs-carte.evs-r-rang .evs-groupe-lecture, .evs-carte.evs-r-rang .evs-rang-mode { display: contents; }
+  .evs-carte.evs-r-rang .evs-rang-mode > .evs-puce-mode { order: 1; flex: none; }
+  .evs-carte.evs-r-rang .evs-transport { order: 2; flex: none; width: auto; padding: 4px; gap: 3px; }
+  .evs-carte.evs-r-rang .evs-rang-mode > .evs-fondu { order: 3; flex: none; margin: 0 !important; }
+  .evs-carte.evs-r-rang .evs-rang-mode > [data-evs-action="muet"] { order: 4; flex: none; margin: 0 !important; }
+  .evs-carte.evs-r-rang .evs-volume { order: 5; flex: none; width: auto; gap: 6px; }
+  .evs-carte.evs-r-rang .evs-transport button { width: 38px !important; height: 38px !important; font-size: 15px; }
+  .evs-carte.evs-r-rang .evs-transport .evs-lecture { width: 48px !important; height: 48px !important; font-size: 18px; }
+  .evs-carte.evs-r-rang .evs-bouton-volume { width: 64px !important; height: 64px !important; }
+  .evs-carte.evs-r-rang .evs-bouton-volume span { font-size: 14px; }
+  .evs-carte.evs-r-rang .evs-bouton-volume small { bottom: 12px; font-size: 8px; }
+  .evs-carte.evs-r-rang .evs-plusmoins { gap: 4px; }
+  .evs-carte.evs-r-rang .evs-plusmoins button { width: 34px !important; height: 28px !important; border-radius: 8px !important; font-size: 16px; }
+  .evs-carte.evs-r-rang.evs-r-cote .evs-pochette { margin-left: 10px !important; }
+}
+@container evs (min-width: 600px) and (max-width: 759px) {
+  .evs-carte.evs-r-rang .evs-rang-mode > .evs-puce-mode, .evs-carte.evs-r-rang .evs-rang-mode > .evs-fondu { display: none !important; }
+}

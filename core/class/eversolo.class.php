@@ -27,6 +27,7 @@ require_once __DIR__ . '/eversoloBiblio.class.php';
 require_once __DIR__ . '/eversoloFavoris.class.php';
 require_once __DIR__ . '/eversoloAmazon.class.php';
 require_once __DIR__ . '/eversoloAppli.class.php';
+require_once __DIR__ . '/eversoloCommun.class.php';
 require_once __DIR__ . '/eversoloParoles.class.php';
 require_once __DIR__ . '/eversoloSauvegarde.class.php';
 
@@ -546,15 +547,16 @@ class eversolo extends eqLogic {
 	 */
 	public static function descriptionVersion() {
 		return array(
-			'titre' => __('Moins de demandes au lecteur et volume plus réactif', __FILE__),
+			'titre' => __('Tuile et fenêtres plus légères', __FILE__),
 			'puces' => array(
-				__('Volume : la commande passe avant les lectures de fond, et le lecteur n\'est plus relu après chaque appui.', __FILE__),
-				__('Démarrage plus rapide avec plusieurs lecteurs.', __FILE__),
-				__('Entrées, sorties, écran et favoris : relus moins souvent quand rien ne change.', __FILE__),
-				__('Lecture arrêtée depuis 5 minutes : un relevé toutes les 3 secondes, rythme normal dès une commande.', __FILE__),
-				__('Vumètre synchronisé : deux fois moins de demandes au lecteur.', __FILE__),
+				__('Tuile : style et scripts chargés une seule fois, puis gardés par le navigateur.', __FILE__),
+				__('Fenêtres : style gardé de la même façon, ouverture avec moins de données.', __FILE__),
+				__('Suivant, Précédent, Lecture, Pause et choix d\'une entrée : réponse plus rapide, le reste est lu juste après par le démon.', __FILE__),
+				__('Bouton Paroles : des lèvres, rouges quand le titre a des paroles.', __FILE__),
+				__('Mise à jour du plugin : les pages ouvertes et les icônes suivent toutes seules.', __FILE__),
 			),
 			'versions' => array(
+				'0.3.0' => __('moins de demandes au lecteur, volume plus réactif.', __FILE__),
 				'0.2.13' => __('sauvegarde du plugin, recherche de playlists et musique en Bluetooth.', __FILE__),
 				'0.2.12' => __('favoris de streaming, applications et entrées externes, tuile adaptable.', __FILE__),
 				'0.2.11' => __('réveil progressif et albums de l\'artiste.', __FILE__),
@@ -1326,7 +1328,7 @@ class eversolo extends eqLogic {
 	/** Relevé resserré (s) demandé par le fondu de volume au démon, null sinon */
 	public $intervalleFondu = null;
 	/** Lectures secondaires, de la plus utile à la moins urgente */
-	const LECTURES = array('entrees', 'ecran', 'reglages', 'detection', 'listes', 'favoris', 'recents', 'liaison');
+	const LECTURES = array('entrees', 'paroles', 'ecran', 'reglages', 'detection', 'listes', 'favoris', 'recents', 'liaison');
 	/** Lectures secondaires demandées, par lecteur : objet eversolo qui les fait, et file (nom => Generator commencé ou null) */
 	private static $lectures = array();
 
@@ -1436,6 +1438,9 @@ class eversolo extends eqLogic {
 		switch ($nom) {
 			case 'entrees':
 				$this->majEntreesSorties(eversoloApi::normaliserEntreesSorties($api->getEntreesSorties()));
+				break;
+			case 'paroles':
+				$this->lireEtatParoles();
 				break;
 			case 'ecran':
 				$this->lireEtatEcran($api);
@@ -1594,7 +1599,7 @@ class eversolo extends eqLogic {
 		$this->majPlaylistAjout($aLui ? $brut : null, $favoriBiblio !== null ? intval($etat['idMorceau'] ?? 0) : 0);
 		// Cœur de la tuile ; aussi pour un titre de streaming (liste gardée par le plugin)
 		$this->majFavoriTitre($favoriBiblio, intval($etat['idMorceau'] ?? 0), $aLui && $favoriBiblio === null ? $this->favoriEnCours($brut) : null);
-		$this->checkAndUpdateCmd('paroles_dispo', $this->etatParoles(!empty($etat['paroles']), intval($etat['idMorceau'] ?? 0), intval($etat['typeMorceau'] ?? 3), intval($etat['duree']) * 1000));
+		$this->checkAndUpdateCmd('paroles_dispo', $this->etatParoles(!empty($etat['paroles']), intval($etat['idMorceau'] ?? 0), intval($etat['duree']) * 1000));
 		$this->checkAndUpdateCmd('avance_possible', $etat['avancePossible'] ? 1 : 0);
 		if ($etat['modeLecture'] !== null) {
 			$this->checkAndUpdateCmd('mode_lecture', __(eversoloApi::MODES_LECTURE[$etat['modeLecture']], __FILE__));
@@ -1611,7 +1616,8 @@ class eversolo extends eqLogic {
 			$this->maintenirEcranEveille($api);
 		}
 		// Lectures secondaires (entrées, écran, listes, favoris) : le démon les fait ensuite, peu à peu ; une commande fait tout de suite celles qui la concernent
-		$change = $this->entreeSortieARelire($etat);
+		// Une simple commande (suivant, pause…) ne relit pas les entrées et sorties : le démon remarque le changement au relevé suivant et s'en charge
+		$change = ($depuisDemon || $avecEntreesSorties) && $this->entreeSortieARelire($etat);
 		if ($depuisDemon) {
 			// Entrée externe, Bluetooth ou application : jamais au repos, le lecteur n'y annonce pas toujours la lecture
 			$this->noterLecture(!in_array($etat['statut'], array('Pause', 'Arrêt'), true) || !$this->titreDuLecteur($etat));
@@ -1624,8 +1630,9 @@ class eversolo extends eqLogic {
 		$recents = $depuisDemon && $this->recentsARelire(intval($etat['idMorceau'] ?? 0));
 		$this->demanderLectures(array(
 			'entrees' => $entrees,
+			'paroles' => $depuisDemon && $this->parolesAVerifier(!empty($etat['paroles']), intval($etat['idMorceau'] ?? 0), intval($etat['duree']) * 1000),
 			'ecran' => $ecran,
-			'reglages' => $avecEntreesSorties || $this->choixRecent(),
+			'reglages' => $avecEntreesSorties || ($depuisDemon && $this->choixRecent()),
 			'detection' => $avecEntreesSorties && $this->detectionNecessaire(),
 			'listes' => $avecEntreesSorties && $this->listesARelire(),
 			'favoris' => ($depuisDemon || $avecEntreesSorties) && $this->favorisARelire(),
@@ -2327,25 +2334,33 @@ class eversolo extends eqLogic {
 
 	/**
 	 * État des paroles pour la puce de la tuile : 0 source sans paroles (puce cachée, sauf option LRCLIB), 1 source avec paroles mais
-	 * pas ce titre (la fenêtre propose de les chercher), 2 paroles présentes (micro coloré). Le lecteur n'est interrogé (getLyric)
-	 * qu'une fois par titre ; le résultat est gardé avec l'identifiant du titre.
+	 * pas ce titre (la fenêtre propose de les chercher), 2 paroles présentes (micro coloré). Le lecteur n'est pas interrogé ici :
+	 * le démon vérifie les paroles une fois par titre, après le relevé (lireEtatParoles).
 	 */
-	private function etatParoles($annoncees, $id, $type, $dureeMs) {
+	private function etatParoles($annoncees, $id, $dureeMs) {
 		if (!$annoncees || $id === 0) {
 			// Avec les paroles de secours LRCLIB, la puce reste disponible même si la source n'en annonce pas
 			return $this->lrclibActif() ? 1 : 0;
 		}
 		$connu = $this->getCache('parolesVerifiees', null);
-		if (is_array($connu) && isset($connu['id']) && intval($connu['id']) === $id && $dureeMs > 0 === !empty($connu['duree'])) {
-			return intval($connu['etat']);
+		return is_array($connu) && isset($connu['id']) && intval($connu['id']) === $id && $dureeMs > 0 === !empty($connu['duree']) ? intval($connu['etat']) : 1;
+	}
+
+	/** Vrai si les paroles annoncées pour ce titre restent à vérifier sur le lecteur (lireEtatParoles) ; @param bool $annoncees ; int $id, $dureeMs titre en cours */
+	private function parolesAVerifier($annoncees, $id, $dureeMs) {
+		$connu = $this->getCache('parolesVerifiees', null);
+		return $annoncees && $id !== 0 && !(is_array($connu) && isset($connu['id']) && intval($connu['id']) === $id && $dureeMs > 0 === !empty($connu['duree']));
+	}
+
+	/** Lecture de fond : demande au lecteur les paroles du titre en cours (cache parolesTitre) et note s'il y en a vraiment (2) ou non (1) */
+	private function lireEtatParoles() {
+		$t = $this->getCache('parolesTitre', array());
+		if (!is_array($t) || empty($t['id'])) {
+			return;
 		}
-		try {
-			$etat = trim($this->getApi()->lireParoles($id, $type, $dureeMs)) !== '' ? 2 : 1;
-		} catch (Exception $e) {
-			return 1;
-		}
-		$this->setCache('parolesVerifiees', array('id' => $id, 'etat' => $etat, 'duree' => $dureeMs > 0));
-		return $etat;
+		$etat = trim($this->getApi()->lireParoles($t['id'], $t['type'], $t['dureeMs'])) !== '' ? 2 : 1;
+		$this->setCache('parolesVerifiees', array('id' => intval($t['id']), 'etat' => $etat, 'duree' => $t['dureeMs'] > 0));
+		$this->checkAndUpdateCmd('paroles_dispo', $etat);
 	}
 
 	/**
@@ -3887,8 +3902,8 @@ class eversolo extends eqLogic {
 	}
 
 	/** Miniature Radio des stations sans logo (liste) et pochette Radio d'une radio sans image (tuile) */
-	const MINIATURE_RADIO = 'plugins/eversolo/core/template/radio-miniature.svg';
-	const POCHETTE_RADIO = 'plugins/eversolo/core/template/radio-pochette.svg';
+	const MINIATURE_RADIO = 'radio-miniature.svg';
+	const POCHETTE_RADIO = 'radio-pochette.svg';
 
 	/**
 	 * Lignes HTML de stations de la fenêtre Radios (logo du site de la station chargé par le navigateur, miniature
@@ -3906,7 +3921,7 @@ class eversolo extends eqLogic {
 			$detail = trim($s['pays'] . (count($s['styles']) > 0 ? ' · ' . implode(', ', array_slice($s['styles'], 0, 4)) : ''), ' ·');
 			$badge = trim($s['codec'] !== 'UNKNOWN' ? $s['codec'] . ($s['debit'] > 0 ? ' ' . $s['debit'] : '') : '');
 			// Logo qui ne se charge pas (lien mort, site bloqué) : miniature Radio à la place
-			$miniature = self::MINIATURE_RADIO;
+			$miniature = self::urlImage(self::MINIATURE_RADIO);
 			$logo = '<span class="evs-rb-lg" aria-hidden="true"><img src="' . $h($s['logo'] !== '' ? $s['logo'] : $miniature) . '" alt="" loading="lazy" referrerpolicy="no-referrer"'
 				. ($s['logo'] !== '' ? ' onerror="this.onerror=null;this.src=\'' . $h($miniature) . '\'"' : '') . '></span>';
 			$html .= '<div class="evs-rb-st' . (!empty($s['enCours']) ? ' evs-rb-actif' : '') . ($risque ? ' evs-rb-risque' : '') . '" role="button" tabindex="0" data-evs-rb-id="' . $h($s['id']) . '" data-evs-rb-index="' . intval($s['index']) . '"'
@@ -3942,7 +3957,7 @@ class eversolo extends eqLogic {
 	/** Podcasts par lot de la liste (un premier lot rapide, la suite à la demande) */
 	const PODCASTS_PAGE = 20;
 	/** Miniature d'un podcast sans pochette */
-	const MINIATURE_PODCAST = 'plugins/eversolo/core/template/podcast-miniature.svg';
+	const MINIATURE_PODCAST = 'podcast-miniature.svg';
 
 	/**
 	 * Mémoire des podcasts, dans des clés de cache Jeedom propres à l'équipement et non dans son cache d'attributs
@@ -5174,8 +5189,8 @@ class eversolo extends eqLogic {
 		$html = '';
 		foreach ($podcasts as $p) {
 			$langue = isset($p['langue']) && $p['langue'] !== null ? (string) $p['langue'] : null;
-			$image = $p['pochette'] !== '' ? 'plugins/eversolo/core/ajax/eversolo.ajax.php?action=imagePodcast&id=' . intval($idEq) . '&cle=' . rawurlencode($p['cle']) : self::MINIATURE_PODCAST;
-			$logo = '<span class="evs-rb-lg" aria-hidden="true"><img src="' . $h($image) . '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'' . $h(self::MINIATURE_PODCAST) . '\'"></span>';
+			$image = $p['pochette'] !== '' ? 'plugins/eversolo/core/ajax/eversolo.ajax.php?action=imagePodcast&id=' . intval($idEq) . '&cle=' . rawurlencode($p['cle']) : self::urlImage(self::MINIATURE_PODCAST);
+			$logo = '<span class="evs-rb-lg" aria-hidden="true"><img src="' . $h($image) . '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'' . $h(self::urlImage(self::MINIATURE_PODCAST)) . '\'"></span>';
 			$detail = trim($p['auteur'] . (($p['genre'] ?? '') !== '' ? ' · ' . $p['genre'] : ''), ' ·');
 			$html .= '<div class="evs-rb-st" role="button" tabindex="0" data-evs-pc-cle="' . $h($p['cle']) . '" data-evs-pc-langue="' . $h($langue === null ? '' : $langue) . '" data-evs-pc-fait="' . ($langue === null ? '0' : '1') . '" data-evs-pc-genre="' . $h($p['genre'] ?? '') . '" title="' . $h($p['titre']) . '">'
 				. $logo . '<span class="evs-rb-tx"><span class="evs-rb-nm">' . $h($p['titre']) . '</span><span class="evs-rb-dt">' . $h($detail) . '</span></span>'
@@ -5603,7 +5618,7 @@ class eversolo extends eqLogic {
 			// Un template ne s'applique qu'à la tuile : les fenêtres gardent le look Studio/Nuit
 			'style' => $affichage === 'template' ? 'studio' : $affichage,
 			'styleFenetre' => $affichage === 'template' ? 'nuit' : $affichage,
-			'template' => $tpl === null ? null : array('id' => $tpl['id'], 'nom' => $tpl['nom'], 'type' => $tpl['sombre']['afficheur']['type'], 'afficheur' => in_array($this->modeAfficheur(), array('anime', 'synchro'), true), 'mode' => $this->modeAfficheur(), 'animation' => $this->animationAfficheur(), 'peutModifier' => $this->hasRight('w'), 'libelles' => $this->getConfiguration('libellesHaut', 'auto'), 'iconesPerso' => eversoloTemplates::aIconesPerso($tpl['id']) ? 'data/eversolo/templates/' . $tpl['id'] . '/icons/' : null, 'icones' => $tpl['icones'] ?? null),
+			'template' => $tpl === null ? null : array('id' => $tpl['id'], 'nom' => $tpl['nom'], 'type' => $tpl['sombre']['afficheur']['type'], 'afficheur' => in_array($this->modeAfficheur(), array('anime', 'synchro'), true), 'mode' => $this->modeAfficheur(), 'animation' => $this->animationAfficheur(), 'peutModifier' => $this->hasRight('w'), 'libelles' => $this->getConfiguration('libellesHaut', 'auto'), 'iconesPerso' => eversoloTemplates::aIconesPerso($tpl['id']) ? 'data/eversolo/templates/' . $tpl['id'] . '/icons/' : null, 'iconesVersion' => eversoloTemplates::versionIcones($tpl['id']), 'icones' => $tpl['icones'] ?? null),
 			'couleur' => $this->getConfiguration('couleur', 'ambre'),
 			// Option « Afficher la pochette » : 0 jamais, 1 tuile normale seulement, 2 mini-tuile aussi
 			'pochette' => self::choixPochette($formatTuile, $this->getConfiguration('afficherPochette', '')),
@@ -5630,7 +5645,7 @@ class eversolo extends eqLogic {
 			'pochetteLecteur' => 'http://' . $this->getConfiguration('ip', '') . ':' . intval($this->getConfiguration('port', eversoloApi::PORT_DEFAUT)) . '/',
 			'pochetteRelais' => $this->urlPochetteRelais(),
 			// Pochette Radio d'une radio sans image
-			'pochetteRadio' => self::POCHETTE_RADIO,
+			'pochetteRadio' => self::urlImage(self::POCHETTE_RADIO),
 			'iconeServiceRelais' => 'plugins/eversolo/core/ajax/eversolo.ajax.php?action=iconeService&id=' . intval($this->getId()),
 			'appuiMuet' => intval($this->getConfiguration('appuiMuet', 1)) == 1,
 			// Échelle des dB du lecteur, pour afficher des dB pendant qu'on tourne le bouton
@@ -5662,7 +5677,7 @@ class eversolo extends eqLogic {
 		$replace['#evs_donnees#'] = str_replace('#', '\\u0023', $json);
 		if ($affichage === 'template') {
 			$replace['#evs_classes#'] = ($mobile ? 'evs-mobile' : 'allowResize') . ' evs-studio evs-c-ambre evs-tpl evs-t-' . $tpl['id'] . ' evs-v-' . $this->getConfiguration('variante', 'auto') . ($mini ? ' evs-mini' : '');
-			$replace['#evs_css_template#'] = eversoloTemplates::css($tpl, self::versionPlugin());
+			$replace['#evs_css_template#'] = eversoloTemplates::css($tpl);
 		} else {
 			$replace['#evs_classes#'] = ($mobile ? 'evs-mobile' : 'allowResize') . ' evs-' . $affichage . ' evs-c-' . $this->getConfiguration('couleur', 'ambre') . ($mini ? ' evs-mini' : '');
 			$replace['#evs_css_template#'] = '';
@@ -5675,9 +5690,10 @@ class eversolo extends eqLogic {
 		$nomTpl = $affichage === 'template' ? $tpl['nom'] : ($noms[$affichage] ?? $affichage);
 		$lignes = array(__('Pièce', __FILE__) . ' : ' . $donnees['piece'], __('Plugin', __FILE__) . ' : v' . self::versionPlugin(), __('Template', __FILE__) . ' : ' . $nomTpl);
 		$replace['#evs_info_bulle#'] = implode('&#10;', array_map(function ($l) { return htmlspecialchars($l, ENT_QUOTES, 'UTF-8'); }, $lignes));
-		$replace['#evs_script_listes#'] = self::scriptOuvrirListe();
+		$replace['#evs_chargeur#'] = self::chargeurCommun('tuile');
 		$gabarit = translate::exec(getTemplate('core', 'dashboard', 'eversolo', __CLASS__), 'plugins/eversolo/core/template/dashboard/eversolo.html');
-		$html = template_replace($replace, $gabarit);
+		// Commentaires du gabarit : inutiles au navigateur
+		$html = template_replace($replace, preg_replace('/\s*<!--.*?-->/s', '', $gabarit));
 		return $this->postToHtml($_version, $html);
 	}
 
@@ -6310,7 +6326,7 @@ class eversolo extends eqLogic {
 	/**
 	 * Script commun aux deux affichages : ouvre une liste dans la fenêtre modale native de Jeedom.
 	 * Ordinateur : jeeDialog (Jeedom 4.4 et plus). Version mobile et application : fenêtre de la version mobile.
-	 * Le script ne contient pas de « # », réservé aux tags remplacés dans les templates.
+	 * Envoyé avec les scripts communs (eversoloCommun::contenu).
 	 */
 	public static function scriptOuvrirListe() {
 		return "window.eversoloOuvrirListe = function (id, type, titre, nombre) {\n"
@@ -6398,21 +6414,28 @@ class eversolo extends eqLogic {
 			. "  } else if (window.jQuery && jQuery('[id=md_modal]').length) {\n"
 			. "    jQuery('[id=md_modal]').dialog({ title: titre, width: largeur, height: hauteur }).load(url).dialog('open')\n"
 			. "  }\n"
-			. "};\n"
-			// Échap ferme la fenêtre ouverte sans atteindre le navigateur
-			. file_get_contents(__DIR__ . '/../../desktop/js/eversolo.echap.js')
-			// Fenêtres de l'ordinateur à la taille de leur contenu
-			. "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.taille.js')
-			// Sur mobile, plein écran de la tuile et barre de titre des fenêtres
-			. "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.mobile.js')
-			// Croix qui ferme les fenêtres et les fiches, la même partout
-			. "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.croix.js')
-			// Appui maintenu sur + ou − du volume
-			. "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.maintien.js')
-			// Date du prochain réveil dans l'info-bulle de la tuile
-			. "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.reveil.js')
-			// Info-bulles au doigt sur téléphone et tablette
-			. "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.bulle.js');
+			. "};\n";
+	}
+
+	/** Version des styles et scripts communs, selon les fichiers du plugin et la langue de Jeedom ; lue une fois par requête */
+	public static function versionCommun() {
+		static $version = null;
+		if ($version === null) {
+			$version = eversoloCommun::version((string) config::byKey('language', 'core', 'fr_FR'));
+		}
+		return $version;
+	}
+
+	/** Script qui charge une partie commune (voir eversoloCommun::PARTIES) dans la tuile ou la fenêtre */
+	public static function chargeurCommun($partie) {
+		return eversoloCommun::chargeur($partie, self::versionCommun());
+	}
+
+	/** Partie commune demandée par le navigateur, textes traduits ; @return string script */
+	public static function contenuCommun($partie) {
+		return eversoloCommun::contenu($partie, $partie === 'fenetres' ? '' : self::scriptOuvrirListe(), function ($texte, $chemin) {
+			return translate::exec($texte, $chemin);
+		});
 	}
 
 	/** La recopie de l'écran du lecteur est-elle activée (option d'équipement expérimentale) ? */
@@ -6778,7 +6801,7 @@ class eversolo extends eqLogic {
 		$boutons .= '<span title="' . htmlspecialchars(__('Réveil progressif', __FILE__), ENT_QUOTES, 'UTF-8') . '" data-evs-reveil="1" style="' . ($heure === '' ? 'display:none;' : '') . 'margin:0 6px 4px;font-size:12px;white-space:nowrap"><i class="fas fa-bell"></i> <span>' . htmlspecialchars($heure, ENT_QUOTES, 'UTF-8') . '</span></span>';
 		$bloc = '<div class="evs-listes-std" data-evs-eqlogic="' . $id . '" style="padding:4px 4px 6px;text-align:center">' . $boutons . '</div>'
 			. '<script>(function () {' . "\n"
-			. self::scriptOuvrirListe()
+			. self::chargeurCommun('listes')
 			. "var bloc = document.currentScript ? document.currentScript.previousElementSibling : null\n"
 			. "if (!bloc || !bloc.classList.contains('evs-listes-std')) bloc = document.querySelector('.evs-listes-std[data-evs-eqlogic=\"" . $id . "\"]')\n"
 			. "if (!bloc) return\n"
@@ -9835,48 +9858,38 @@ JS;
 			. ($this->playlistsModifiables() ? '' : ' evs-listes-figees');
 		$html = '';
 		if ($template) {
-			$css = @file_get_contents(__DIR__ . '/../template/eversolo.listes.css');
-			$html .= '<style>' . ($css === false ? '' : $css) . '</style>';
+			$html .= eversoloCommun::baliseStyle('listes');
 		}
 		// Styles des réglages avancés (affichage template comme standard)
 		if ($scriptReglages || $scriptVeille) {
-			$cssReglages = @file_get_contents(__DIR__ . '/../template/eversolo.reglages.css');
-			$html .= '<style>' . ($cssReglages === false ? '' : $cssReglages) . '</style>';
+			$html .= eversoloCommun::baliseStyle('reglages');
 		}
 		// Styles de la fenêtre « Playlists »
 		if ($scriptPlaylists) {
-			$cssPlaylists = @file_get_contents(__DIR__ . '/../template/eversolo.playlists.css');
-			$html .= '<style>' . ($cssPlaylists === false ? '' : $cssPlaylists) . '</style>';
+			$html .= eversoloCommun::baliseStyle('playlists');
 		}
 		// Styles de la recopie de l'écran
 		if ($scriptRecopie) {
-			$cssRecopie = @file_get_contents(__DIR__ . '/../template/eversolo.recopie.css');
-			$html .= '<style>' . ($cssRecopie === false ? '' : $cssRecopie) . '</style>';
+			$html .= eversoloCommun::baliseStyle('recopie');
 		}
 		// Styles de l'historique du lecteur, des paroles et des favoris (affichage template comme standard)
 		if ($scriptHistorique || $scriptParoles || $scriptBiblio) {
-			$cssLecteur = @file_get_contents(__DIR__ . '/../template/eversolo.lecteur.css');
-			$html .= '<style>' . ($cssLecteur === false ? '' : $cssLecteur) . '</style>';
+			$html .= eversoloCommun::baliseStyle('lecteur');
 		}
 		// Styles des onglets Style sonore et Qualité des réglages avancés
 		if ($scriptReglages) {
-			$cssStyle = @file_get_contents(__DIR__ . '/../template/eversolo.style.css');
-			$html .= '<style>' . ($cssStyle === false ? '' : $cssStyle) . '</style>';
-			$cssReveil = @file_get_contents(__DIR__ . '/../template/eversolo.reveil.css');
-			$html .= '<style>' . ($cssReveil === false ? '' : $cssReveil) . '</style>';
+			$html .= eversoloCommun::baliseStyle('style');
+			$html .= eversoloCommun::baliseStyle('reveil');
 		}
 		// Styles de la navigation Internet Radio, pour l'affichage template comme standard
 		if (!empty($scriptRadios) || $type == 'favoris' || $scriptFile) {
-			$cssRadios = @file_get_contents(__DIR__ . '/../template/eversolo.radios.css');
-			$html .= '<style>' . ($cssRadios === false ? '' : $cssRadios) . '</style>';
+			$html .= eversoloCommun::baliseStyle('radios');
 		}
 		if ($scriptAlbums) {
-			$cssAlbums = @file_get_contents(__DIR__ . '/../template/eversolo.albums.css');
-			$html .= '<style>' . ($cssAlbums === false ? '' : $cssAlbums) . '</style>';
+			$html .= eversoloCommun::baliseStyle('albums');
 		}
 		// Style commun des boutons et des curseurs, toujours en dernier
-		$cssBoutons = @file_get_contents(__DIR__ . '/../template/eversolo.boutons.css');
-		$html .= '<style>' . ($cssBoutons === false ? '' : $cssBoutons) . '</style>';
+		$html .= eversoloCommun::baliseStyle('boutons');
 		// Place du message bref, en bas des fenêtres qui ajoutent ou retirent un titre d'une playlist ou des favoris (voir scriptFurtif)
 		$messageBref = $type == 'playlistAjout' || $type == 'favoris' || $scriptPlaylists || $scriptApple || $scriptSoundcloud || $scriptAlbums || $scriptFile;
 		$html .= '<div id="' . $uid . '" class="' . $classes . ($messageBref ? ' evs-avec-furtif' : '') . '">' . $corps . ($messageBref ? '<div class="evs-furtif" role="status" aria-live="polite"><div></div></div>' : '') . '</div>';
@@ -10155,7 +10168,8 @@ JS;
 				. "})\n";
 		}
 		if ($script !== '') {
-			$html .= '<script>(function () {' . "\n" . "var m = document.getElementById('" . $uid . "')\n" . "if (!m) return\n" . $script . '})()</script>';
+			// Le chargeur remplit d'abord les styles de la fenêtre
+			$html .= '<script>' . self::chargeurCommun('fenetres') . '(function () {' . "\n" . "var m = document.getElementById('" . $uid . "')\n" . "if (!m) return\n" . $script . '})()</script>';
 		}
 		return $html;
 	}
@@ -10664,7 +10678,7 @@ JS;
 			'rechercher' => __('Tapez au moins 2 lettres pour chercher un podcast.', __FILE__), 'reessayer' => __('Réessayer', __FILE__),
 			'analyse' => __('langue lue en arrière-plan', __FILE__), 'sur' => __('sur', __FILE__), 'masques' => __('masqués par le filtre', __FILE__),
 			'abonne' => __('Abonné', __FILE__), 'sabonner' => __('S\'abonner', __FILE__), 'episodes' => __('épisodes', __FILE__),
-			'lancement' => __('Lancement impossible.', __FILE__), 'abonnementErreur' => __('Abonnement non modifié.', __FILE__), 'fige' => self::texteLectureSeule(),
+			'lancement' => __('Lancement impossible.', __FILE__), 'abonnementErreur' => __('Abonnement non modifié.', __FILE__), 'miniature' => self::urlImage(self::MINIATURE_PODCAST), 'fige' => self::texteLectureSeule(),
 			'emissions' => __('émissions', __FILE__), 'choisirCategorie' => __('Choisissez une catégorie de Spreaker.', __FILE__), 'chercherEmission' => __('Rechercher une émission', __FILE__),
 			'noteSpreaker' => __('Toucher une émission ouvre ses épisodes. L\'étoile l\'ajoute ou la retire de vos abonnements sur le lecteur.', __FILE__),
 			'vide' => __('Rien à afficher pour le moment.', __FILE__), 'langueIncon' => __('en attente de la langue', __FILE__),
@@ -10866,7 +10880,7 @@ if (pc) (function () {
       if (!suiteLot) {
         entete.textContent = ''
         var img = document.createElement('img'); img.className = 'evs-pc-couv'; img.alt = ''; img.src = cover(cle)
-        img.onerror = function () { img.onerror = null; img.src = 'plugins/eversolo/core/template/podcast-miniature.svg' }
+        img.onerror = function () { img.onerror = null; img.src = T.miniature }
         var tx = document.createElement('div'); tx.className = 'evs-pc-fiche-tx'
         var t = document.createElement('div'); t.className = 'evs-pc-fiche-titre'; t.textContent = r.titre
         var meta = document.createElement('div'); meta.className = 'evs-rb-dt'
@@ -10981,12 +10995,20 @@ JS;
 	}
 
 	/**
-	 * Adresse du sprite qui contient une icône, avec la version du plugin pour le cache du navigateur :
+	 * Adresse d'une image du plugin. Elle change avec le fichier (date et taille), pour que le navigateur ne garde jamais une ancienne copie.
+	 * @param string $chemin depuis core/template/
+	 */
+	public static function urlImage($chemin) {
+		return 'plugins/eversolo/core/template/' . $chemin . '?v=' . eversoloTemplates::versionFichier(__DIR__ . '/../template/' . $chemin);
+	}
+
+	/**
+	 * Adresse du sprite qui contient une icône, avec sa version pour le cache du navigateur :
 	 * eversolo-services.svg pour les services de streaming (evs-svc-…), eversolo-icones.svg pour le reste.
 	 */
 	public static function urlIcones($icone = '') {
 		$fichier = (strpos((string) $icone, 'evs-svc-') === 0) ? 'eversolo-services.svg' : 'eversolo-icones.svg';
-		return 'plugins/eversolo/core/template/' . $fichier . '?v=' . rawurlencode(self::versionPlugin());
+		return self::urlImage($fichier);
 	}
 
 	/**
@@ -11000,7 +11022,7 @@ JS;
 		if (!file_exists(__DIR__ . '/../template/ecrans/' . $fichier)) {
 			return '';
 		}
-		return 'plugins/eversolo/core/template/ecrans/' . $fichier . '?v=' . rawurlencode(self::versionPlugin());
+		return self::urlImage('ecrans/' . $fichier);
 	}
 
 	/** Balise SVG d'une icône du sprite (evs-…) ; la couleur suit celle du texte */
@@ -11410,16 +11432,16 @@ class eversoloCmd extends cmd {
 			default:
 				throw new Exception(__('Commande inconnue', __FILE__) . ' : ' . $this->getLogicalId());
 		}
-		// Relecture immédiate pour que la tuile reflète l'action sans attendre le démon
-		$eqLogic->rafraichir($this->getLogicalId() == 'rafraichir' || in_array($this->getLogicalId(), array('source_choisir', 'sortie_choisir')));
+		// Relecture immédiate pour que la tuile reflète l'action sans attendre le démon. Entrée ou sortie choisie : déjà affichée (noterChoix), le démon relit le reste de près
+		$eqLogic->rafraichir($this->getLogicalId() == 'rafraichir');
 	}
 
 	/**
 	 * Lance ou met en pause la lecture de façon fiable.
 	 *
 	 * Certains modèles (constaté sur DMP-A10) ignorent la touche officielle Key.MediaPlay.
-	 * On envoie d'abord la touche officielle, on vérifie l'état, puis on bascule avec
-	 * playOrPause si le lecteur n'est pas dans l'état voulu.
+	 * On envoie d'abord la touche officielle, on relit l'état jusqu'à ce qu'il change, puis on bascule avec
+	 * playOrPause si le lecteur n'est pas dans l'état voulu. Une touche sans effet est notée : la bascule part alors tout de suite, pendant TOUCHE_IGNOREE secondes.
 	 * Application ouverte par « Apps » ($eqLogic donné) : son vrai état vient des relevés ; playOrPause, une fois, pour la pause ; reprise par sa file (eversoloAppli).
 	 */
 	private function lectureOuPause(eversoloApi $api, $lancer, $eqLogic = null) {
@@ -11441,21 +11463,52 @@ class eversoloCmd extends cmd {
 		if ($etatActuel === $etatVoulu) {
 			return;
 		}
-		try {
-			if ($lancer) {
-				$api->lecture();
-			} else {
-				$api->pause();
+		$touche = $lancer ? 'Key.MediaPlay' : 'Key.MediaPause';
+		$ignorees = $eqLogic !== null ? $eqLogic->getCache('touchesIgnorees', array()) : array();
+		$ignorees = is_array($ignorees) ? $ignorees : array();
+		if (time() - intval($ignorees[$touche] ?? 0) >= self::TOUCHE_IGNOREE) {
+			try {
+				if ($lancer) {
+					$api->lecture();
+				} else {
+					$api->pause();
+				}
+			} catch (Exception $e) {
+				log::add('eversolo', 'debug', 'Touche ' . $touche . ' refusée : ' . $e->getMessage());
 			}
-		} catch (Exception $e) {
-			log::add('eversolo', 'debug', 'Touche ' . ($lancer ? 'Key.MediaPlay' : 'Key.MediaPause') . ' refusée : ' . $e->getMessage());
+			if ($this->attendreEtat($api, $etatVoulu)) {
+				return;
+			}
+			log::add('eversolo', 'debug', 'Touche ' . $touche . ' sans effet, bascule par playOrPause');
+			$ignorees[$touche] = time();
 		}
-		usleep(700000);
-		$etatActuel = $this->codeEtat($api);
-		if ($etatActuel !== $etatVoulu) {
-			log::add('eversolo', 'debug', 'Touche ' . ($lancer ? 'Key.MediaPlay' : 'Key.MediaPause') . ' sans effet (état ' . $etatActuel . '), bascule par playOrPause');
-			$api->lecturePause();
+		$api->lecturePause();
+		// Notée seulement si la bascule réussit là où la touche n'a rien fait
+		if ($this->attendreEtat($api, $etatVoulu) && $eqLogic !== null && $eqLogic->getCache('touchesIgnorees', array()) !== $ignorees) {
+			$eqLogic->setCache('touchesIgnorees', $ignorees);
 		}
+	}
+
+	/** Une touche Lecture ou Pause sans effet n'est plus essayée pendant ce temps (s) : une semaine, un nouveau firmware peut la rendre utile */
+	const TOUCHE_IGNOREE = 604800;
+	/** Lecture ou pause demandée : attente la plus longue, et temps entre deux relectures de l'état (ms) */
+	const ATTENTE_ETAT = 700;
+	const RELECTURE_ETAT = 80;
+
+	/** Relit l'état jusqu'à ce qu'il soit celui voulu, ATTENTE_ETAT au plus ; @param int $etatVoulu code du lecteur ; @return bool true s'il est atteint */
+	private function attendreEtat(eversoloApi $api, $etatVoulu) {
+		$fin = microtime(true) + self::ATTENTE_ETAT / 1000;
+		do {
+			usleep(self::RELECTURE_ETAT * 1000);
+			try {
+				if ($this->codeEtat($api) === $etatVoulu) {
+					return true;
+				}
+			} catch (Exception $e) {
+				// Relecture manquée : l'ordre est parti, on essaie encore
+			}
+		} while (microtime(true) < $fin);
+		return false;
 	}
 
 	/**

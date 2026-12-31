@@ -23,7 +23,7 @@ if (strpos($uri, 'eversolo.ajax.php') !== false) {
 	if ($a == 'editeurDonnees') {
 		$liste = array();
 		foreach (eversoloTemplates::ids() as $id) { $t = eversoloTemplates::lire($id); if ($t) { $liste[] = array('id' => $id, 'nom' => $t['nom'], 'livre' => $t['livre'], 'famille' => $t['famille'], 'fond' => $t['sombre']['fond'], 'accent' => $t['sombre']['accent'], 'actif' => eversoloTemplates::estActif($id)); } }
-		$css = ''; foreach (eversoloTemplates::famillesDisponibles() as $fam) { $css .= str_replace('plugins/eversolo/', '/plugins/eversolo/', eversoloTemplates::cssPolices(array('id' => 'x', 'livre' => true, 'polices' => array('titre' => array('famille' => $fam))), '0.2.2')); }
+		$css = ''; foreach (eversoloTemplates::famillesDisponibles() as $fam) { $css .= str_replace('plugins/eversolo/', '/plugins/eversolo/', eversoloTemplates::cssPolices(array('id' => 'x', 'livre' => true, 'polices' => array('titre' => array('famille' => $fam))))); }
 		$ok(array('templates' => $liste, 'maxPerso' => eversoloTemplates::MAX_PERSO, 'polices' => eversoloTemplates::famillesDisponibles(), 'cadres' => eversoloTemplates::CADRES, 'afficheurs' => eversoloTemplates::AFFICHEURS, 'afficheursDefauts' => eversoloTemplates::afficheursDefauts(), 'cssPolices' => $css));
 	}
 	if ($a == 'activerTemplate') { eversoloTemplates::definirActif($_REQUEST['id'], $_REQUEST['actif'] == '1'); file_put_contents('/tmp/evs-banc-desactives.json', json_encode(eversoloTemplates::$desactivesTest)); $ok(array('id' => $_REQUEST['id'], 'actif' => $_REQUEST['actif'] == '1')); }

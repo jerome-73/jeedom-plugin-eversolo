@@ -23,8 +23,8 @@ Le détail des versions passées est dans le [changelog](changelog.md).
 ## Étape en cours : 0.3.x
 
 - 0.3.0 : moins de demandes au lecteur, volume plus réactif, démarrage plus rapide avec plusieurs lecteurs. Terminée.
-- 0.3.1 : tuile et fenêtres plus légères.
-- 0.3.2 : rangement du code.
+- 0.3.1 : tuile et fenêtres plus légères, « Suivant » plus rapide. Terminée.
+- 0.3.2 : fenêtre Paroles améliorée, template propre à chaque navigateur, rangement du code. En cours.
 
 Ensuite, dans une version suivante :
 

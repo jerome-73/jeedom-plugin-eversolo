@@ -15,6 +15,8 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 
+require_once __DIR__ . '/eversoloCommun.class.php';
+
 /**
  * Lecture seule des réglages avancés du lecteur (sorties, caisson, entrées, lecture, DSP / égaliseur).
  * Cette classe ne dépend pas de Jeedom (testable avec le simulateur) : elle lit, normalise et met en forme.
@@ -1836,12 +1838,12 @@ JS;
 
 	/** JavaScript de la question du plugin (window.eversoloDemander, voir desktop/js/eversolo.question.js) ; renvoie le script (chaîne) */
 	public static function scriptQuestion() {
-		return "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.question.js') . "\n";
+		return "\n" . eversoloCommun::script('question') . "\n";
 	}
 
 	/** JavaScript des listes à choix du plugin (voir desktop/js/eversolo.menus.js), appliqué à la fenêtre « m » ; renvoie le script (chaîne) */
 	public static function scriptMenus() {
-		return "\n" . file_get_contents(__DIR__ . '/../../desktop/js/eversolo.menus.js') . "\n;window.eversoloMenus(m)\n";
+		return "\n" . eversoloCommun::script('menus') . "\n;window.eversoloMenus(m)\n";
 	}
 
 	/**
@@ -1868,7 +1870,7 @@ JS;
 })()
 
 JS
-			. file_get_contents(__DIR__ . '/../../desktop/js/eversolo.maintien.js') . "\nwindow.eversoloMaintienBarres(m)\n";
+			. eversoloCommun::script('maintien') . "\nwindow.eversoloMaintienBarres(m)\n";
 	}
 
 	/**

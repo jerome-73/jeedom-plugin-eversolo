@@ -9,7 +9,7 @@ const verifier = (nom, voulu, obtenu) => { if (JSON.stringify(voulu) === JSON.st
   // Première visite seule : le banc recopie alors les fichiers du plugin
   await (await nav.newPage()).goto(B + 'script=1')
   // Largeur, hauteur, navigateur sans container queries, fenêtre attendue ; un autre type n'est jamais remplacé
-  const cas = [[320, 568, false, 'appareil'], [568, 320, false, 'appareil'], [360, 640, false, 'reglages'], [375, 667, false, 'reglages'], [667, 375, false, 'reglages'], [390, 844, true, 'appareil'], [1280, 800, false, 'reglages'], [1280, 800, true, 'appareil']]
+  const cas = [[320, 568, false, 'appareil'], [568, 320, false, 'appareil'], [360, 640, false, 'reglages'], [375, 667, false, 'reglages'], [667, 375, false, 'reglages'], [390, 844, true, 'appareil'], [1280, 800, false, 'reglages'], [1280, 800, true, 'reglages']]
   await Promise.all(cas.map(async ([l, h, ancien, voulu]) => {
     const p = await (await nav.newContext({ viewport: { width: l, height: h } })).newPage(); p.setDefaultTimeout(5000); await p.goto(B + 'script=1')
     if (ancien) await p.evaluate(() => { const vrai = CSS.supports.bind(CSS); CSS.supports = (a, b) => a === 'container-type' ? false : vrai(a, b) })

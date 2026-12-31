@@ -23,6 +23,7 @@ class config { public static $v = array(); public static function byKey($k, $p =
 ');
 rename($racine . '/core/php/core.' . getmypid() . '.tmp', $racine . '/core/php/core.inc.php');
 require_once $racine . '/plugins/eversolo/core/class/eversolo.class.php';
+require __DIR__ . '/../commun.php';
 
 // Laut.fm factice : 40 genres (noms longs compris) et une page de stations
 $genres = array();
@@ -423,7 +424,7 @@ if (isset($_GET['dernier'])) {
 $type = isset($_GET['type']) && in_array($_GET['type'], array('bibliotheque', 'favoris', 'services', 'radios', 'podcasts', 'applis', 'connect', 'cloud', 'playlists', 'applemusic', 'qobuz', 'deezer', 'tidal', 'highresaudio', 'soundcloud', 'ecran', 'veille', 'fondu', 'entrees', 'sorties', 'modes', 'file', 'paroles', 'recopie', 'playlistAjout', 'redemarrer', 'appareil'), true) ? $_GET['type'] : 'bibliotheque';
 if (isset($_GET['doigt'])) { $eq->cfg['infobullesDoigt'] = $_GET['doigt']; }
 // ?script=1 : script d'ouverture des fenêtres, celui de la tuile
-if (isset($_GET['script'])) { echo '<!DOCTYPE html><html><body><script>' . eversolo::scriptOuvrirListe() . '</script></body></html>'; return; }
+if (isset($_GET['script'])) { echo '<!DOCTYPE html><html><body><script>' . eversolo::chargeurCommun('listes') . '</script></body></html>'; return; }
 if (isset($_GET['karaoke'])) {
 	$eq->cfg = array('modeKaraoke' => 'oui', 'uniteVolume' => $_GET['karaoke'], 'pasVolumeDb' => '1', 'pasVolumePourcent' => '2') + $eq->cfg;
 	$eq->cache = array('volumeMax' => 200, 'pasDb' => 0.5, 'parolesTitre' => array('id' => 1, 'type' => 3, 'recherche' => true, 'dureeMs' => 0)) + $eq->cache;
@@ -431,6 +432,6 @@ if (isset($_GET['karaoke'])) {
 if (isset($_GET['bt'])) { $eq->cfg = array('parolesLrclib' => $_GET['lrclib'] ?? 'oui', 'pochetteBluetooth' => 'oui') + $eq->cfg; $eq->cache['parolesTitre'] = array('id' => 0, 'type' => 3, 'recherche' => false, 'dureeMs' => 0); }
 echo '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:0;font:14px sans-serif;background:#1d1f22;color:#eee}</style></head><body' . (isset($_GET['sombre']) ? ' data-theme="core2019_Dark"' : '') . '>'
 	// ?doigt=1 : info-bulles au doigt (0 : option désactivée)
-	. (isset($_GET['doigt']) ? '<script>' . eversolo::scriptOuvrirListe() . '</script>' : '')
-	. (isset($_GET['karaoke']) || isset($_GET['bt']) ? '<script>window.eversoloTuiles = { parCmd: {} };' . eversolo::scriptOuvrirListe() . '</script>' : '')
+	. (isset($_GET['doigt']) ? '<script>' . eversolo::chargeurCommun('listes') . '</script>' : '')
+	. (isset($_GET['karaoke']) || isset($_GET['bt']) ? '<script>window.eversoloTuiles = { parCmd: {} };' . eversolo::chargeurCommun('listes') . '</script>' : '')
 	. $eq->htmlListe($type) . '</body></html>';

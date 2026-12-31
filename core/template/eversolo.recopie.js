@@ -247,6 +247,25 @@ if (cfg.commandes) {
     }, 20)
   }, { passive: false })
 }
+// Plein écran. La page y est déjà (tuile en plein écran) : l'image couvre seulement la page, car Safari refuse un second plein écran.
+// Sinon le navigateur y passe avec l'image ; l'iPhone, qui ne le permet pas, garde l'image sur toute la page.
+var enPlein = function () { return document.fullscreenElement || document.webkitFullscreenElement || null }
+// Les cadres autour de l'image ne doivent pas la retenir : une fenêtre transformée ou isolée garderait l'image dans ses bords. Entrée : vrai pour les libérer
+var libererCadres = function (oui) {
+  document.querySelectorAll('.evs-rc-cadre').forEach(function (x) { x.classList.remove('evs-rc-cadre') })
+  for (var x = ecran.parentElement; oui && x && x !== document.body; x = x.parentElement) x.classList.add('evs-rc-cadre')
+}
+// Entrée : vrai pour passer en plein écran, faux pour en sortir ; le plein écran de la tuile, dessous, reste
+var mettrePlein = function (oui) {
+  ecran.classList.toggle('evs-rc-plein', oui)
+  libererCadres(oui)
+  try {
+    var p = null
+    if (oui && !enPlein()) p = (ecran.requestFullscreen || ecran.webkitRequestFullscreen || function () {}).call(ecran)
+    else if (!oui && enPlein() === ecran) p = (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+    if (p && p.catch) p.catch(function () {})
+  } catch (e) {}
+}
 // Boutons
 zone.addEventListener('click', function (e) {
   var b = e.target.closest('[data-evs-rc]')
@@ -264,12 +283,9 @@ zone.addEventListener('click', function (e) {
   } else if (a === 'effacer-texte') { if (cfg.commandes && cle) envoyer('text_input', { action: 'delete', text: '' }) }
   else if (a === 'ouvrir') { window.open('http://' + cfg.hote + ':' + cfg.port + '/', '_blank', 'noopener') }
   else if (a === 'relancer' || a === 'reessayer') { voulu = true; essais = 0; bloque = false; connecter() }
-  else if (a === 'sortir-plein') { ecran.classList.remove('evs-rc-plein'); if (document.fullscreenElement === ecran) { try { document.exitFullscreen() } catch (x) {} } }
-  else if (a === 'plein') {
-    var plein = ecran.classList.toggle('evs-rc-plein')
-    if (plein) { try { (ecran.requestFullscreen || ecran.webkitRequestFullscreen || function () {}).call(ecran) } catch (x) {} }
-    else if (document.fullscreenElement === ecran) { try { document.exitFullscreen() } catch (x) {} }
-  } else if (a === 'allumer') {
+  else if (a === 'sortir-plein') { mettrePlein(false) }
+  else if (a === 'plein') mettrePlein(!ecran.classList.contains('evs-rc-plein'))
+  else if (a === 'allumer') {
     var corps = new URLSearchParams()
     corps.append('action', 'recopieAllumer'); corps.append('id', cfg.id)
     b.disabled = true
@@ -279,7 +295,13 @@ zone.addEventListener('click', function (e) {
       .catch(function () { b.disabled = false })
   }
 })
-document.addEventListener('fullscreenchange', function () { if (document.fullscreenElement !== ecran) ecran.classList.remove('evs-rc-plein') })
+// Le navigateur a quitté le plein écran de l'image (Échap, geste) : elle reprend sa place
+var natif = false
+var suivrePlein = function () {
+  if (enPlein() === ecran) natif = true
+  else if (natif) { natif = false; mettrePlein(false) }
+}
+document.addEventListener('fullscreenchange', suivrePlein); document.addEventListener('webkitfullscreenchange', suivrePlein)
 
 // jmuxer est inclus dans le script de la fenêtre
 if (document.body.contains(m)) connecter()

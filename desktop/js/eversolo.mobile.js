@@ -139,12 +139,12 @@ window.eversoloLargeurFenetre = function (contenu, popup) {
 }
 
 /**
- * Les réglages avancés tiennent-ils sur cet appareil ? Non sous 350 px de large, ou avec un navigateur sans « container queries » (avant iOS 16 et Chrome 105).
+ * Les réglages avancés tiennent-ils sur cet appareil ? Non sous 350 px de large, ou sur un petit écran avec un navigateur sans « container queries » (avant iOS 16 et Chrome 105).
  * Sortie : booléen.
  */
 window.eversoloReglagesLisibles = function () {
   var ecran = window.screen || {}, large = Math.min(window.innerWidth || 9999, ecran.width || 9999, ecran.height || 9999)
-  try { return large >= 350 && !!(window.CSS && CSS.supports && CSS.supports('container-type', 'inline-size')) } catch (e) { return false }
+  try { return large >= (window.CSS && CSS.supports && CSS.supports('container-type', 'inline-size') ? 350 : 700) } catch (e) { return false }
 }
 
 /**

@@ -660,24 +660,38 @@ class eversoloTemplates {
 		return $r;
 	}
 
-	/** Entrée : template, version du plugin. Sortie : règles @font-face des polices de ce template. */
-	public static function cssPolices($t, $version) {
+	/** Entrée : chemin d'un fichier. Sortie : sa version (date et taille, en hexadécimal), à ajouter à son adresse pour le cache du navigateur. */
+	public static function versionFichier($chemin) {
+		return dechex(intval(@filemtime($chemin))) . '-' . dechex(intval(@filesize($chemin)));
+	}
+
+	/** Entrée : identifiant d'un template personnel. Sortie : version de ses icônes SVG, qui change dès qu'une icône est remplacée ; '' sans icône. */
+	public static function versionIcones($id) {
+		$v = '';
+		foreach (self::aIconesPerso($id) ? (array) glob(self::dossierUtilisateur() . '/' . $id . '/icons/*.svg') : array() as $f) {
+			$v .= basename($f) . self::versionFichier($f);
+		}
+		return $v === '' ? '' : substr(sha1($v), 0, 12);
+	}
+
+	/** Entrée : template. Sortie : règles @font-face des polices de ce template. */
+	public static function cssPolices($t) {
 		$css = '';
 		foreach (self::famillesUtilisees($t) as $fam) {
 			$slug = self::slug($fam);
 			$liste = array();
 			foreach (self::fichiersPoliceLivree($fam) as $g => $nom) {
-				$liste[$g] = 'plugins/eversolo/core/template/polices/' . $nom;
+				$liste[$g] = 'plugins/eversolo/core/template/polices/' . $nom . '?v=' . self::versionFichier(self::dossierPolices() . '/' . $nom);
 			}
 			if (count($liste) === 0 && empty($t['livre'])) {
 				foreach ((array) glob(self::dossierUtilisateur() . '/' . $t['id'] . '/fonts/' . $slug . '-*.woff2') as $f) {
 					if (preg_match('/-([1-9]00)\.woff2$/', $f, $m)) {
-						$liste[$m[1]] = 'data/eversolo/templates/' . $t['id'] . '/fonts/' . basename($f);
+						$liste[$m[1]] = 'data/eversolo/templates/' . $t['id'] . '/fonts/' . basename($f) . '?v=' . self::versionFichier($f);
 					}
 				}
 			}
 			foreach ($liste as $g => $url) {
-				$css .= "@font-face{font-family:'" . $fam . "';font-weight:" . $g . ';font-style:normal;font-display:swap;src:url(' . $url . '?v=' . rawurlencode($version) . ") format('woff2')}\n";
+				$css .= "@font-face{font-family:'" . $fam . "';font-weight:" . $g . ';font-style:normal;font-display:swap;src:url(' . $url . ") format('woff2')}\n";
 			}
 		}
 		return $css;
@@ -761,14 +775,14 @@ class eversoloTemplates {
 	}
 
 	/**
-	 * Entrée : template valide, version du plugin. Sortie : CSS complet du template (polices, formes, variantes).
+	 * Entrée : template valide. Sortie : CSS complet du template (polices, formes, variantes).
 	 * Variante claire par défaut, sombre avec .evs-v-sombre, ou automatique selon le thème Jeedom (.evs-v-auto).
 	 */
-	public static function css($t, $version) {
+	public static function css($t) {
 		$c = '.evs-t-' . $t['id'];
 		$p = $t['polices'];
 		$f = $t['formes'];
-		$css = self::cssPolices($t, $version);
+		$css = self::cssPolices($t);
 		$css .= $c . '{' . self::variablesVariante($t['clair'])
 			. "--evs-police-titre:'" . $p['titre']['famille'] . "',sans-serif;--evs-police:'" . $p['corps']['famille'] . "',sans-serif;--evs-police-nombres:'" . $p['nombres']['famille'] . "',sans-serif;"
 			. '--evs-titre-graisse:' . intval($p['titre']['graisse']) . ';--evs-titre-taille:' . $p['titre']['taille'] . ';--evs-titre-lettrage:' . $p['titre']['interlettrage'] . ';--evs-titre-casse:' . $p['titre']['casse'] . ';'

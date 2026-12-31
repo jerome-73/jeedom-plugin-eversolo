@@ -6,6 +6,14 @@ require_once $racine . '/core/class/eversoloTemplates.class.php';
 if (!function_exists('__')) { function __($t, $f = '') { return $t; } }
 require_once $racine . '/core/class/eversoloServices.class.php';
 require_once $racine . '/core/class/eversoloApi.class.php';
+require_once $racine . '/core/class/eversoloCommun.class.php';
+// Styles et scripts communs, comme l'action « commun » du plugin (l'ouverture des fenêtres est factice ici)
+if (($_GET['action'] ?? '') === 'commun') {
+	header('Content-Type: application/javascript; charset=utf-8');
+	$commun = eversoloCommun::contenu((string) $_GET['partie'], '', function ($texte) { return preg_replace('/\{\{(.*?)\}\}/', '$1', $texte); });
+	echo $_GET['v'] === 'essai-ancien' ? str_replace('container-type:', 'inconnu-type:', $commun) : $commun;
+	return;
+}
 if (preg_match('#^/fa/#', parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH))) { return false; } // Font Awesome local (lien symbolique non versionné)
 // Niveaux audio factices pour l'afficheur synchronisé (vumètre et 20 bandes de spectre qui varient)
 if (strpos(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), 'eversolo.ajax.php') !== false) {
@@ -42,7 +50,7 @@ $charge = isset($_GET['charge']);
 $statut = (isset($_GET['etat']) && $_GET['etat'] === 'pause') ? 'Pause' : 'Lecture';
 $tpl = eversoloTemplates::lire($t);
 $classes = ($tpl ? 'evs-studio evs-c-ambre evs-tpl evs-t-' . $t . ' evs-v-' . $v : 'evs-' . $t . ' evs-c-ambre') . (isset($_GET['mini']) ? ' evs-mini' : '') . (isset($_GET['mobile']) ? ' evs-mobile' : '');
-$css = $tpl ? eversoloTemplates::css($tpl, 'test') : '';
+$css = $tpl ? eversoloTemplates::css($tpl) : '';
 $css = str_replace('url(plugins/eversolo/core/template/', 'url(serveur.php?fichier=core/template/', $css);
 $vals = array(
 	'titre' => $charge ? 'Un titre vraiment très long pour vérifier que rien ne déborde de la tuile en mode téléphone' : 'Blue in Green',
@@ -126,14 +134,11 @@ $json = str_replace('#', '\\u0023', json_encode($d, JSON_HEX_TAG | JSON_HEX_AMP 
 $g = file_get_contents($racine . '/core/template/dashboard/eversolo.html');
 $g = preg_replace('/\{\{(.*?)\}\}/', '$1', $g);
 $rempl = array('#evs_donnees#' => $json, '#evs_classes#' => ($w < 560 || isset($_GET['mobile']) ? 'evs-mobile' : 'allowResize') . ' ' . $classes, '#evs_css_template#' => $css, '#evs_piece#' => 'Salon', '#evs_info_bulle#' => 'Pièce : Salon&#10;Plugin : v0.2.2&#10;Template : ' . $t, '#evs_nom#' => 'DMP-A10', '#evs_modele#' => 'DMP-A10',
-	'#evs_script_listes#' => file_get_contents($racine . '/desktop/js/eversolo.mobile.js') . "\n" . file_get_contents($racine . '/desktop/js/eversolo.croix.js') . "\n" . file_get_contents($racine . '/desktop/js/eversolo.maintien.js') . "\n" . file_get_contents($racine . '/desktop/js/eversolo.reveil.js') . "\n" . file_get_contents($racine . '/desktop/js/eversolo.bulle.js'), '#uid#' => 'uid1', '#id#' => '1', '#width#' => $w . 'px', '#height#' => 'auto', '#style#' => '', '#class#' => '', '#category#' => 'multimedia', '#eqType#' => 'eversolo', '#version#' => 'dashboard',
+	'#evs_chargeur#' => eversoloCommun::chargeur('tuile', isset($_GET['ancien']) ? 'essai-ancien' : 'essai'), '#uid#' => 'uid1', '#id#' => '1', '#width#' => $w . 'px', '#height#' => 'auto', '#style#' => '', '#class#' => '', '#category#' => 'multimedia', '#eqType#' => 'eversolo', '#version#' => 'dashboard',
 	'#translate_category#' => '', '#tags#' => '');
 $g = strtr($g, $rempl);
-// ?ancien=1 : téléphone ancien (iOS 15) : container queries et unités cqw inconnues du navigateur  ; ?marge=8 : marge autour de la tuile (px)
+// ?ancien=1 : téléphone ancien (iOS 15) : container queries inconnues du navigateur, calculées par eversolo.commun.js ; ?marge=8 : marge autour de la tuile (px)
 $ancien = isset($_GET['ancien']);
-if ($ancien) {
-	$g = str_replace(array('@container evs', 'container-type:', 'cqw'), array('@inconnu evs', 'inconnu-type:', 'inconnu'), $g);
-}
 ?><!DOCTYPE html><html data-theme="<?= $theme === 'dark' ? 'Dark' : 'Light' ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fa/css/all.min.css">
 <style>body{margin:0;padding:<?= isset($_GET['marge']) ? intval($_GET['marge']) : 16 ?>px;background:<?= $theme === 'dark' ? '#202225' : '#e9ecef' ?>;font-family:sans-serif}</style>

@@ -8,7 +8,7 @@ Cette page dit sur quoi le plugin a été développé et essayé, et ce qui ne l
 | --- | --- | --- |
 | Lecteur | DMP-A10, firmwares 1.6.15 et 1.6.40 | Tous les autres [modèles](index.md#modèles-pris-en-charge) |
 | Jeedom | 4.6.2, sur Debian 12 | Autres anciennes versions, ni garanties ni prises en charge |
-| Ordinateur | Mac, avec Safari et Chrome | Windows, Linux, Firefox |
+| Ordinateur | Mac, avec Safari, Chrome et Firefox | Windows, Linux |
 | Téléphone | iPhone | Android |
 
 ## Services de streaming

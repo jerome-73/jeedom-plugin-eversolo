@@ -448,9 +448,8 @@ foreach (array(array(), array('flechesTemplate' => '0'), array('flechesTemplate'
 	$fleches[] = $ef->optionOui('flechesTemplate', 1);
 }
 verifier('flèches de template : affichées sauf si « Masqué »', array(true, false, false, true, true), $fleches);
-// La touche Échap est prise en charge dans la page de la tuile ; un dièse serait pris par les tags de Jeedom
-$scriptListes = eversolo::scriptOuvrirListe();
-verifier('Échap : script joint à la tuile, sans dièse', array(true, false), array(strpos($scriptListes, 'eversoloEchap') !== false, strpos($scriptListes, '#') !== false));
+// La touche Échap est prise en charge dans la page de la tuile
+verifier('Échap : script joint aux scripts communs', true, strpos(eversoloCommun::contenu('listes', eversolo::scriptOuvrirListe(), 'strval'), 'eversoloEchap') !== false);
 
 // Noms de services lus dans la liste du lecteur (fromType)
 $tous = json_decode(file_get_contents(__DIR__ . '/fixtures/getSearchMusicPlatformList_tous_dmpa10_reel.json'), true);
@@ -756,12 +755,13 @@ $ouvrir(); $rec->choisirRecepteur('aucun');
 verifier('application : « Revenir au lecteur » ; paquet inconnu sans effet', array('', false, ''), array($rec->recepteur, $rec->applicationAffichee(), (function () use ($rec) { $rec->choisirApplication('com.inconnu'); return $rec->recepteur; })()));
 /** Lecteur factice : garde l'ordre des ordres reçus ; $lit : musique du lecteur en cours */
 class eversoloApiAppli extends eversoloApi {
-	public $ordres = array(); public $lit = true; public $type = 5;
+	public $ordres = array(); public $lit = true; public $type = 5; public $bascule = false;
 	public function __construct() {}
 	public function requete($chemin, $parametres = array()) {
 		if (strpos($chemin, 'getState') !== false) { return array('state' => $this->lit ? 3 : 4, 'playType' => $this->type, 'vuDisplayMode' => -1, 'spDisplayMode' => -1); }
 		$this->ordres[] = basename($chemin) . ':' . implode(',', $parametres);
 		if (in_array('Key.MediaPause', $parametres, true)) { $this->lit = false; }
+		if ($this->bascule && strpos($chemin, 'playOrPause') !== false) { $this->lit = !$this->lit; }
 		return array('status' => 200);
 	}
 }
@@ -788,6 +788,23 @@ $ordres = function ($commande, $lit, $type) use ($jouer) { return $jouer($comman
 verifier('application : pause, suivant et précédent', array(array('playOrPause:'), array('playNext:'), array('playLast:')), array($ordres('pause', true, 8), $ordres('suivant', true, 8), $ordres('precedent', true, 8)));
 verifier('application déjà en pause ou en lecture : rien n\'est envoyé', array(array(), array()), array($ordres('pause', false, 8), $ordres('lecture', true, 8)));
 verifier('musique du lecteur : touche Pause, sans bascule si elle suffit ; touche Lecture ignorée, bascule', array(array('sendkey:Key.MediaPause'), array('sendkey:Key.MediaPlay', 'playOrPause:')), array($ordres('pause', true, 5), $ordres('lecture', false, 5)));
+// Touche Lecture sans effet (DMP-A10) : attendue une fois, puis la bascule part tout de suite ; la touche Pause, qui agit, rend la main dès que l'état change
+$appuis = function (array $commandes, $memoire = array()) use ($rec) {
+	$eq = new eversoloAppliTest(); $eq->memoire = $memoire + $rec->memoire; $eq->choix = $rec->choix; $eq->api = new eversoloApiAppli(); $eq->api->lit = false; $eq->api->bascule = true; $eq->memoire['recepteurMode'] = null;
+	$r = array();
+	foreach ($commandes as $commande) {
+		$c = new eversoloCmdAppli(); $c->l = $commande; $c->eq = $eq; $eq->api->ordres = array(); $debut = microtime(true); $c->execute();
+		$r[] = array($eq->api->ordres, $eq->api->lit, microtime(true) - $debut < 0.4);
+	}
+	return $r;
+};
+$lente = array(array('sendkey:Key.MediaPlay', 'playOrPause:'), true, false); $directe = array(array('playOrPause:'), true, true); $pause = array(array('sendkey:Key.MediaPause'), false, true);
+verifier('Lecture, Pause, Lecture : la touche sans effet n\'est essayée qu\'une fois', array($lente, $pause, $directe), $appuis(array('lecture', 'pause', 'lecture')));
+verifier('touche sans effet notée depuis plus d\'une semaine : essayée de nouveau', array($lente), $appuis(array('lecture'), array('touchesIgnorees' => array('Key.MediaPlay' => time() - 604801))));
+// Entrée choisie, puis « Suivant » : un seul ordre chacun, sans relire les entrées, l'écran ni les réglages (le démon le fait ensuite)
+$eq = new eversoloAppliTest(); $eq->memoire = $rec->memoire; $eq->choix = $rec->choix; $eq->api = new eversoloApiAppli(); $eq->memoire['entrees'] = array(array('index' => 2, 'tag' => 'SPDIF', 'nom' => 'Optique 1'));
+foreach (array('source_choisir', 'suivant') as $l) { $c = new eversoloCmdAppli(); $c->l = $l; $c->eq = $eq; $c->execute(array('select' => 'SPDIF')); }
+verifier('entrée choisie puis « Suivant » : aucune lecture en plus', array(2, 'playNext:'), array(count($eq->api->ordres), end($eq->api->ordres)));
 // Pas de volume cumulés par la tuile : une seule commande pour plusieurs pas, bornée ; une commande lente est notée au journal
 class eversoloVolumeTest extends eversoloAppliTest { public $pas = array(); public function changerVolume($api, $sens) { $this->pas[] = $sens; } }
 $pasDe = function ($commande, $options) {
