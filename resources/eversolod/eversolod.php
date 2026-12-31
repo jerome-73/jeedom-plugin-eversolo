@@ -32,8 +32,11 @@ require_once __DIR__ . '/../../core/class/eversolo.class.php';
 
 /** Relecture de sécurité de la liste des équipements, en secondes (une sauvegarde la déclenche aussitôt) */
 const RELECTURE_EQUIPEMENTS = 60;
-/** Relecture des listes d'entrées et de sorties : au plus une fois toutes les N secondes (les relevés, eux, vont à l'intervalle de l'équipement) */
+/** Lectures secondaires régulières (écran, réglages, listes) : demandées au plus une fois toutes les N secondes ; chacune a ensuite son propre délai */
 const DELAI_ENTREES_SORTIES = 10;
+/** Temps donné aux lectures secondaires (s), par lecteur et pour un tour du démon : les états passent toujours à l'heure */
+const BUDGET_LECTEUR = 0.3;
+const BUDGET_TOUR = 0.6;
 /** Lecteur occupé par une commande : nouvel essai après ce délai, en secondes */
 const DELAI_SI_OCCUPE = 0.2;
 /** Relevés reportés de suite avant de le signaler dans le journal (un report isolé est normal) */
@@ -114,7 +117,7 @@ while ($continuer) {
 			$rang++;
 			if (!isset($planning[$id])) {
 				// Premiers relevés étalés de 0,3 s, et listes d'entrées/sorties décalées d'un lecteur à l'autre
-				$planning[$id] = array('prochain' => $maintenant + 0.3 * ($rang - 1), 'compteur' => $rang - 1, 'echecs' => 0, 'avertiLent' => 0, 'reports' => 0, 'listes' => 0, 'reveil' => 0);
+				$planning[$id] = array('prochain' => $maintenant + 0.3 * ($rang - 1), 'compteur' => $rang - 1, 'echecs' => 0, 'avertiLent' => 0, 'reports' => 0, 'listes' => 0, 'reveil' => 0, 'lectures' => 0);
 			}
 			// Réveil progressif : heure, allumage et scénario, chaque seconde, sans interroger le lecteur ; relevés resserrés quand il sonne
 			if ($maintenant >= $planning[$id]['reveil']) {
@@ -123,6 +126,11 @@ while ($continuer) {
 				if ($attente !== null) {
 					$planning[$id]['prochain'] = min($planning[$id]['prochain'], $maintenant + $attente);
 				}
+			}
+			// Au repos, les relevés sont espacés : une commande de Jeedom ramène aussitôt le rythme normal
+			if ($eqLogic->auRepos() && strpos(eversoloApi::quiTientLeVerrou($eqLogic->fichierVerrou()), 'commande') === 0) {
+				$eqLogic->noterLecture(true);
+				$planning[$id]['prochain'] = $maintenant;
 			}
 			if ($maintenant < $planning[$id]['prochain']) {
 				continue;
@@ -165,7 +173,7 @@ while ($continuer) {
 
 		// 3. Mise à jour de chaque lecteur avec sa réponse, puis planification du relevé suivant
 		foreach ($dus as $id => $eqLogic) {
-			// Les listes d'entrées et de sorties alourdissent le relevé : relues toutes les DELAI_ENTREES_SORTIES s, pas à chaque relevé
+			// Les lectures secondaires alourdissent le relevé : demandées toutes les DELAI_ENTREES_SORTIES s, pas à chaque relevé
 			$avecEntreesSorties = (microtime(true) - $planning[$id]['listes']) >= DELAI_ENTREES_SORTIES;
 			if ($avecEntreesSorties) {
 				$planning[$id]['listes'] = microtime(true);
@@ -182,10 +190,6 @@ while ($continuer) {
 			} finally {
 				eversoloApi::deverrouiller($verrous[$id]);
 			}
-			// Listes reportées (une commande attendait) : relues au prochain relevé
-			if (!empty($eqLogic->listesReportees)) {
-				$planning[$id]['listes'] = 0;
-			}
 			// Durée vue par ce lecteur : sa part du relevé groupé + sa mise à jour (entrées/sorties comprises)
 			$duree = $dureeGroupe + microtime(true) - $debut;
 			log::add('eversolo', 'debug', 'Démon : ' . $eqLogic->getHumanName() . ' relevé en ' . round($duree * 1000) . ' ms');
@@ -197,7 +201,7 @@ while ($continuer) {
 			$planning[$id]['compteur']++;
 			if ($joignable) {
 				$planning[$id]['echecs'] = 0;
-				$intervalle = intval($eqLogic->getConfiguration('intervalle', eversolo::INTERVALLE_DEFAUT));
+				$intervalle = $eqLogic->intervalleReleve();
 			} else {
 				// Hors ligne après ECHECS_HORS_LIGNE relevés manqués de suite, puis essais espacés 15/30/60 s
 				$planning[$id]['echecs']++;
@@ -206,7 +210,7 @@ while ($continuer) {
 					$eqLogic->declarerHorsLigne($raison);
 					$intervalle = eversoloApi::intervalleHorsLigne($horsLigne);
 				} else {
-					$intervalle = intval($eqLogic->getConfiguration('intervalle', eversolo::INTERVALLE_DEFAUT));
+					$intervalle = $eqLogic->intervalleReleve();
 				}
 			}
 			// Cadence régulière : le prochain relevé part de l'heure prévue du précédent, pas de sa fin
@@ -219,6 +223,32 @@ while ($continuer) {
 				continue;
 			}
 			$planning[$id]['prochain'] = $joignable ? max($planning[$id]['prochain'] + $intervalle, $fin + 0.5) : $fin + $intervalle;
+		}
+
+		// 4. Lectures secondaires (entrées, écran, listes, favoris) : un peu à chaque tour, après les états ; le lecteur servi il y a le plus longtemps d'abord
+		$aLire = array();
+		foreach ($equipements as $id => $eqLogic) {
+			if (isset($planning[$id]) && $planning[$id]['echecs'] == 0 && $eqLogic->lecturesEnAttente()) {
+				$aLire[$id] = $planning[$id]['lectures'];
+			}
+		}
+		asort($aLire);
+		$finTour = microtime(true) + BUDGET_TOUR;
+		foreach (array_keys($aLire) as $id) {
+			$reste = $finTour - microtime(true);
+			if ($reste <= 0) {
+				break;
+			}
+			$verrou = $equipements[$id]->prendreVerrou(0, 'démon pid ' . getmypid());
+			if ($verrou === null) {
+				continue;
+			}
+			try {
+				$equipements[$id]->lireSecondaires(min(BUDGET_LECTEUR, $reste));
+			} finally {
+				$planning[$id]['lectures'] = microtime(true);
+				eversoloApi::deverrouiller($verrou);
+			}
 		}
 	} catch (Throwable $e) {
 		// Aucune erreur ne doit arrêter le démon : on la journalise et on continue

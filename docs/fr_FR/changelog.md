@@ -4,6 +4,12 @@
 
 Les versions sont classées de la plus récente à la plus ancienne. Le détail est dans un fichier par étape. Dates et heures de Paris.
 
+## Versions 0.3.x : optimisation
+
+| Version | Date | En bref |
+| --- | --- | --- |
+| [0.3.0](changelog/0.3.x.md#version-030) | 31 décembre 2026 | Moins de demandes au lecteur, volume plus réactif, démarrage plus rapide |
+
 ## Versions 0.2.x : fonctions avancées
 
 | Version | Date | En bref |

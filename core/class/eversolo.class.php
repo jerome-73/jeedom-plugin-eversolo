@@ -218,12 +218,22 @@ class eversolo extends eqLogic {
 	 * @return array vu [g, d] et sp (bandes) de 0 à 1, age (s) ; vide si rien de récent
 	 */
 	public function niveauxTuile() {
-		cache::set('eversolo::niveauxDemande::' . intval($this->getId()), time(), 60);
+		// Demande notée au plus toutes les 2 secondes : elle reste valable NIVEAUX_DEMANDE_MAX secondes
+		$cle = 'eversolo::niveauxDemande::' . intval($this->getId());
+		if (time() - intval(cache::byKey($cle)->getValue(0)) >= 2) {
+			cache::set($cle, time(), 60);
+		}
 		$n = cache::byKey('eversolo::niveaux::' . intval($this->getId()))->getValue(null);
 		if (!is_array($n) || !isset($n['t']) || microtime(true) - floatval($n['t']) > 3) {
 			return array();
 		}
 		return array('vu' => $n['vu'], 'sp' => $n['sp']);
+	}
+
+	/** Ce que montre l'afficheur du template : niveaux gauche et droite, ou spectre ; @return string 'vu' ou 'sp' (une seule demande au lecteur suffit) */
+	public function niveauxUtiles() {
+		$tpl = $this->templateActif();
+		return $tpl !== null && in_array($tpl['sombre']['afficheur']['type'], array('vu', 'vu1', 'vu2', 'barre', 'led', 'dial'), true) ? 'vu' : 'sp';
 	}
 
 	/** Catalogue des commandes standard (core/config/commands.json) */
@@ -536,20 +546,16 @@ class eversolo extends eqLogic {
 	 */
 	public static function descriptionVersion() {
 		return array(
-			'titre' => __('Sauvegarde du plugin, recherche de playlists et musique en Bluetooth', __FILE__),
+			'titre' => __('Moins de demandes au lecteur et volume plus réactif', __FILE__),
 			'puces' => array(
-				__('Entrée Bluetooth : la tuile montre le titre, l\'artiste, l\'album, le format et le nom du téléphone, au lieu du dernier titre du lecteur.', __FILE__),
-				__('Pochette et durée en Bluetooth : cherchées chez Deezer si vous l\'activez dans « Options tous templates » de l\'équipement.', __FILE__),
-				__('Paroles en Bluetooth : cherchées sur LRCLIB, si « Paroles de secours » est sur « Oui ».', __FILE__),
-				__('« À suivre » : cœur et « + » sur chaque titre, pour les favoris et les playlists de l\'appareil.', __FILE__),
-				__('Sauvegarde du plugin : créer, télécharger et restaurer, avec le nom des équipements de chaque sauvegarde, en bas des « Paramètres avancés expérimentaux » de l\'équipement.', __FILE__),
-				__('Configuration du plugin : « Nettoyer les fichiers » inutiles, ou tout effacer avant de supprimer le plugin.', __FILE__),
-				__('Recherches Qobuz, Apple Music et Deezer : bouton « Playlists », une playlist touchée se lance en entier.', __FILE__),
-				__('Fondu de volume : inactif pendant une entrée externe.', __FILE__),
-				__('Réglages avancés et réveil : fenêtres plus compactes, réveil sur deux colonnes.', __FILE__),
-				__('Profils DSP et égaliseur : les boutons restent sous le graphique pendant le défilement.', __FILE__),
+				__('Volume : la commande passe avant les lectures de fond, et le lecteur n\'est plus relu après chaque appui.', __FILE__),
+				__('Démarrage plus rapide avec plusieurs lecteurs.', __FILE__),
+				__('Entrées, sorties, écran et favoris : relus moins souvent quand rien ne change.', __FILE__),
+				__('Lecture arrêtée depuis 5 minutes : un relevé toutes les 3 secondes, rythme normal dès une commande.', __FILE__),
+				__('Vumètre synchronisé : deux fois moins de demandes au lecteur.', __FILE__),
 			),
 			'versions' => array(
+				'0.2.13' => __('sauvegarde du plugin, recherche de playlists et musique en Bluetooth.', __FILE__),
 				'0.2.12' => __('favoris de streaming, applications et entrées externes, tuile adaptable.', __FILE__),
 				'0.2.11' => __('réveil progressif et albums de l\'artiste.', __FILE__),
 				'0.2.10' => __('fenêtres plus homogènes, curseurs et listes au même style.', __FILE__),
@@ -950,7 +956,11 @@ class eversolo extends eqLogic {
 	 * @return array capacité => bool
 	 */
 	public function detecterCapacites($api = null) {
-		$api = ($api === null) ? $this->getApi() : $api;
+		return self::terminer($this->etapesDetection(($api === null) ? $this->getApi() : $api));
+	}
+
+	/** Détection des fonctions, une demande au lecteur par étape (voir lireSecondaires) ; @return Generator, résultat : capacités (nom => bool) */
+	private function etapesDetection($api) {
 		// Un appel qui échoue compte comme une absence, sauf lecteur injoignable (détection impossible)
 		$essayer = function ($appel) {
 			try {
@@ -962,28 +972,39 @@ class eversolo extends eqLogic {
 		};
 		$capacites = array();
 		$capacites['luminositeEcran'] = $essayer(function () use ($api) { return $api->getLuminositeEcran(); }) !== null;
+		yield;
 		$capacites['luminositeMolette'] = $essayer(function () use ($api) { return $api->getLuminositeMolette(); }) !== null;
 		// « Écran éteint » seul : la molette doit avoir un écran à luminosité réglable
+		yield;
 		$capacites['ecranSeul'] = (bool) $essayer(function () use ($api) { return $api->aEcranMolette(); });
+		yield;
 		$menu = $essayer(function () use ($api) { return $api->getMenuMolette(); });
+		yield;
 		$themes = $essayer(function () use ($api, $menu) { return $api->getThemesMolette($menu); });
 		$capacites['themeMolette'] = is_array($themes) && count(eversoloApi::normaliserThemes($themes)) > 0;
+		yield;
 		$couleurs = $essayer(function () use ($api, $menu) { return $api->getCouleursMolette($menu); });
 		$capacites['couleurMolette'] = is_array($couleurs) && count(eversoloApi::normaliserCouleurs($couleurs)) > 0;
+		yield;
 		$alimentation = $essayer(function () use ($api) { return $api->getOptionsAlimentation(); });
 		$capacites['veille'] = is_array($alimentation) && eversoloApi::tagVeille($alimentation) !== '';
+		yield;
 		$vu = $essayer(function () use ($api) { return $api->getStylesVu(); });
 		$capacites['styleVu'] = is_array($vu) && count(eversoloApi::normaliserStyles($vu)) > 0;
+		yield;
 		$spectre = $essayer(function () use ($api) { return $api->getStylesSpectre(); });
 		$capacites['styleSpectre'] = is_array($spectre) && count(eversoloApi::normaliserStyles($spectre)) > 0;
 		// Styles de la pochette : la route est recherchée de nouveau
 		$this->setCache('routeStylesPochetteA', 0);
+		yield;
 		$pochette = $essayer(function () use ($api) { return $this->lireStylesPochette($api); });
 		$capacites['stylePochette'] = is_array($pochette) && count($pochette) > 0;
 		// Réglages avancés (arbre des réglages du lecteur, lecture seule)
+		yield;
 		$arbre = $essayer(function () use ($api) { return eversoloReglages::appeler($api, eversoloReglages::ARBRE); });
 		$capacites['reglagesAvances'] = is_array($arbre) && isset($arbre['settings']) && is_array($arbre['settings']) && count($arbre['settings']) > 0;
 		// Style sonore (firmware récent) : la lecture doit donner une sortie connue
+		yield;
 		$style = $essayer(function () use ($api) { return $api->getStyleSonore(null); });
 		$capacites['styleSonore'] = is_array($style) && eversoloStyle::sortieValide($style['sortieActive'] !== '' ? $style['sortieActive'] : $style['sortie']);
 		foreach ($capacites as $capacite => $presente) {
@@ -991,19 +1012,25 @@ class eversolo extends eqLogic {
 				$this->supprimerCommandesCapacite($capacite);
 			}
 		}
+		yield;
 		// La liaison réseau est relue en même temps (bouton « Redétecter les fonctions »)
 		try {
 			$this->detecterLiaison($api);
 		} catch (Throwable $e) {
 			log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('liaison réseau illisible', __FILE__) . ' : ' . $e->getMessage());
 		}
-		$this->setConfiguration('capacites', $capacites);
-		$this->setConfiguration('capacitesDetectees', date('Y-m-d H:i:s'));
+		// Enregistré sur une copie relue en base : la détection dure quelques secondes, un réglage changé entre-temps est gardé
+		$frais = eqLogic::byId($this->getId());
+		$frais = is_object($frais) ? $frais : $this;
+		foreach (array('capacites' => $capacites, 'capacitesDetectees' => date('Y-m-d H:i:s')) as $cle => $valeur) {
+			$this->setConfiguration($cle, $valeur);
+			$frais->setConfiguration($cle, $valeur);
+		}
 		log::add('eversolo', 'info', $this->getHumanName() . ' ' . __('fonctions détectées', __FILE__) . ' : ' . json_encode($capacites));
 		// postSave crée les commandes des fonctions présentes (creerCommandes)
-		$this->save();
+		$frais->save();
 		// Listes des choix (styles, thèmes, couleurs) remplies tout de suite
-		$this->majListesReglages(true);
+		yield from $this->etapesListes($api);
 		return $capacites;
 	}
 
@@ -1021,12 +1048,7 @@ class eversolo extends eqLogic {
 
 	/** Première détection si elle n'a pas encore été faite (lecteur éteint à la création, mise à jour depuis la 0.1.12) */
 	public function detecterSiBesoin($api = null) {
-		if (trim((string) $this->getConfiguration('ip', '')) === '') {
-			return;
-		}
-		// Déjà détecté : on ne refait la détection que si une version plus récente du plugin ajoute une fonction (ecranSeul en 0.1.14)
-		$connues = $this->getConfiguration('capacites', array());
-		if ($this->getConfiguration('capacitesDetectees', '') !== '' && is_array($connues) && count(array_diff(self::CAPACITES, array_keys($connues))) == 0) {
+		if (!$this->detectionNecessaire()) {
 			return;
 		}
 		try {
@@ -1034,6 +1056,15 @@ class eversolo extends eqLogic {
 		} catch (Exception $e) {
 			log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('détection des fonctions reportée', __FILE__) . ' : ' . $e->getMessage());
 		}
+	}
+
+	/** Vrai si les fonctions du lecteur n'ont pas été détectées, ou si une version plus récente du plugin en ajoute une */
+	private function detectionNecessaire() {
+		if (trim((string) $this->getConfiguration('ip', '')) === '') {
+			return false;
+		}
+		$connues = $this->getConfiguration('capacites', array());
+		return $this->getConfiguration('capacitesDetectees', '') === '' || !is_array($connues) || count(array_diff(self::CAPACITES, array_keys($connues))) > 0;
 	}
 
 	/** Supprime les commandes liées à une capacité (clé capacite de commands.json) que le lecteur n'a pas */
@@ -1294,8 +1325,155 @@ class eversolo extends eqLogic {
 	public $derniereErreur = '';
 	/** Relevé resserré (s) demandé par le fondu de volume au démon, null sinon */
 	public $intervalleFondu = null;
-	/** Relevé du démon écourté parce qu'une commande attendait le lecteur (listes relues au relevé suivant) */
-	public $listesReportees = false;
+	/** Lectures secondaires, de la plus utile à la moins urgente */
+	const LECTURES = array('entrees', 'ecran', 'reglages', 'detection', 'listes', 'favoris', 'recents', 'liaison');
+	/** Lectures secondaires demandées, par lecteur : objet eversolo qui les fait, et file (nom => Generator commencé ou null) */
+	private static $lectures = array();
+
+	/** Relecture par le démon des entrées et sorties, et de l'état de l'écran, sans changement remarqué (s) */
+	const DELAI_ENTREES = 60;
+	const DELAI_ECRAN = 30;
+	/** Lecture arrêtée depuis REPOS_APRES secondes : un relevé du démon toutes les REPOS_INTERVALLE secondes au plus */
+	const REPOS_APRES = 300;
+	const REPOS_INTERVALLE = 3;
+	/** Mémoire du démon, par lecteur : heure de la dernière demande de chaque lecture ('entrees', 'ecran') et de l'arrêt de la lecture ('arret') */
+	private static $rythme = array();
+
+	/** Vrai si la lecture $nom date de plus de $delai secondes pour ce lecteur, ou si $forcer ; elle est alors notée comme faite */
+	private function lectureEchue($nom, $delai, $forcer = false) {
+		$id = intval($this->getId());
+		if (!$forcer && time() - (self::$rythme[$id][$nom] ?? 0) < $delai) {
+			return false;
+		}
+		self::$rythme[$id][$nom] = time();
+		return true;
+	}
+
+	/** Note depuis quand la lecture est arrêtée ; @param bool $joue true : lecture en cours, ou commande reçue (retour au rythme normal) */
+	public function noterLecture($joue) {
+		$id = intval($this->getId());
+		if ($joue) {
+			unset(self::$rythme[$id]['arret']);
+		} elseif (!isset(self::$rythme[$id]['arret'])) {
+			self::$rythme[$id]['arret'] = time();
+		}
+	}
+
+	/** Vrai si la lecture est arrêtée depuis assez longtemps pour espacer les relevés (démon) */
+	public function auRepos() {
+		$arret = self::$rythme[intval($this->getId())]['arret'] ?? null;
+		return $arret !== null && time() - $arret >= self::REPOS_APRES;
+	}
+
+	/** Secondes jusqu'au relevé suivant du démon : intervalle choisi, plus long au repos ; @return int */
+	public function intervalleReleve() {
+		$intervalle = intval($this->getConfiguration('intervalle', self::INTERVALLE_DEFAUT));
+		return $this->auRepos() ? max($intervalle, self::REPOS_INTERVALLE) : $intervalle;
+	}
+
+	/** Ajoute à la file de ce lecteur les lectures marquées true dans $voulues (nom => bool) ; une lecture déjà commencée continue */
+	private function demanderLectures(array $voulues) {
+		$id = intval($this->getId());
+		if (!isset(self::$lectures[$id])) {
+			self::$lectures[$id] = array('objet' => $this, 'file' => array());
+		}
+		foreach (array_keys(array_filter($voulues)) as $nom) {
+			if (!array_key_exists($nom, self::$lectures[$id]['file'])) {
+				self::$lectures[$id]['file'][$nom] = null;
+			}
+		}
+	}
+
+	/** Vrai si des lectures secondaires restent à faire pour ce lecteur */
+	public function lecturesEnAttente() {
+		$id = intval($this->getId());
+		return isset(self::$lectures[$id]) && count(self::$lectures[$id]['file']) > 0;
+	}
+
+	/**
+	 * Fait les lectures secondaires en attente, étape par étape, sous le verrou du lecteur. Avec un budget (démon), s'arrête dès qu'il est dépassé ou
+	 * qu'une commande attend le lecteur : la suite est faite au passage suivant. @param float|null $budget secondes, null : tout lire
+	 */
+	public function lireSecondaires($budget = null) {
+		$id = intval($this->getId());
+		if (!isset(self::$lectures[$id])) {
+			return;
+		}
+		$suivi = &self::$lectures[$id];
+		// Équipement relu par le démon : une lecture commencée avec l'ancien objet repart du début, pour ne pas enregistrer d'anciens réglages
+		if ($suivi['objet'] !== $this) {
+			$suivi['objet'] = $this;
+			$suivi['file'] = array_fill_keys(array_keys($suivi['file']), null);
+		}
+		$fin = $budget === null ? INF : microtime(true) + $budget;
+		foreach (self::LECTURES as $nom) {
+			while (array_key_exists($nom, $suivi['file'])) {
+				if ($budget !== null && (microtime(true) >= $fin || eversoloApi::commandeEnAttente($this->fichierVerrou()))) {
+					return;
+				}
+				try {
+					if ($suivi['file'][$nom] === null) {
+						$suivi['file'][$nom] = $this->etapesLecture($nom);
+						$suivi['file'][$nom]->current();
+					} else {
+						$suivi['file'][$nom]->next();
+					}
+					$finie = !$suivi['file'][$nom]->valid();
+				} catch (Exception $e) {
+					$finie = true;
+					log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('lecture reportée', __FILE__) . ' (' . $nom . ') : ' . $e->getMessage());
+				}
+				if ($finie) {
+					unset($suivi['file'][$nom]);
+				}
+			}
+		}
+	}
+
+	/** Étapes d'une lecture secondaire ($nom : voir LECTURES) ; @return Generator, une pause possible après chaque étape */
+	private function etapesLecture($nom) {
+		$api = $this->getApi();
+		switch ($nom) {
+			case 'entrees':
+				$this->majEntreesSorties(eversoloApi::normaliserEntreesSorties($api->getEntreesSorties()));
+				break;
+			case 'ecran':
+				$this->lireEtatEcran($api);
+				break;
+			case 'reglages':
+				$this->majCommandesReglages(false);
+				break;
+			case 'detection':
+				// Relue après l'enregistrement de l'équipement, une détection finie ne recommence pas
+				if ($this->detectionNecessaire()) {
+					yield from $this->etapesDetection($api);
+				}
+				break;
+			case 'listes':
+				// La détection vient peut-être de les lire
+				if ($this->listesARelire()) {
+					yield from $this->etapesListes($api);
+				}
+				break;
+			case 'favoris':
+				yield from $this->etapesFavoris();
+				break;
+			case 'recents':
+				$this->lireRecents();
+				break;
+			case 'liaison':
+				$this->majLiaisonPeriodique();
+				break;
+		}
+	}
+
+	/** Va au bout d'une lecture par étapes ; @return mixed son résultat */
+	private static function terminer(Generator $etapes) {
+		while ($etapes->valid()) {
+			$etapes->next();
+		}
+		return $etapes->getReturn();
+	}
 
 	/**
 	 * Passe le lecteur hors ligne (appelé par le démon après ECHECS_HORS_LIGNE relevés manqués de suite).
@@ -1359,10 +1537,12 @@ class eversolo extends eqLogic {
 			return true;
 		}
 		if ($this->getCache('joignable', 1) == 0) {
+			// De retour : entrées, sorties et écran relus sans attendre
+			unset(self::$rythme[intval($this->getId())]);
 			log::add('eversolo', 'info', $this->getHumanName() . ' ' . __('répond de nouveau', __FILE__));
 		}
 		$this->majCache('joignable', 1);
-		$this->setCache('volumeMax', $etat['volumeMax']);
+		$this->majCache('volumeMax', $etat['volumeMax']);
 
 		$this->checkAndUpdateCmd('etat', 1);
 		$this->checkAndUpdateCmd('statut', $etat['statut']);
@@ -1415,45 +1595,45 @@ class eversolo extends eqLogic {
 		// Cœur de la tuile ; aussi pour un titre de streaming (liste gardée par le plugin)
 		$this->majFavoriTitre($favoriBiblio, intval($etat['idMorceau'] ?? 0), $aLui && $favoriBiblio === null ? $this->favoriEnCours($brut) : null);
 		$this->checkAndUpdateCmd('paroles_dispo', $this->etatParoles(!empty($etat['paroles']), intval($etat['idMorceau'] ?? 0), intval($etat['typeMorceau'] ?? 3), intval($etat['duree']) * 1000));
-		// Une commande attend le lecteur : lectures secondaires (favoris, listes, écran) reportées au relevé suivant
-		$this->listesReportees = $depuisDemon && eversoloApi::commandeEnAttente($this->fichierVerrou());
-		if (!$this->listesReportees) {
-			$this->majFavoris();
-			if ($depuisDemon) {
-				$this->prechargerRecents(intval($etat['idMorceau'] ?? 0));
-			}
-		}
 		$this->checkAndUpdateCmd('avance_possible', $etat['avancePossible'] ? 1 : 0);
 		if ($etat['modeLecture'] !== null) {
 			$this->checkAndUpdateCmd('mode_lecture', __(eversoloApi::MODES_LECTURE[$etat['modeLecture']], __FILE__));
 		}
 		$this->majCache('modeLecturePresent', $etat['modeLecture'] !== null);
-		$this->setCache('indexPiste', $etat['indexPiste']);
+		$this->majCache('indexPiste', $etat['indexPiste']);
 		// Fondu de volume entre les pistes (démon seulement, sous le verrou du lecteur)
 		$this->intervalleFondu = null;
 		if ($depuisDemon && !$this->reveilRelever($api, $etat)) {
 			$this->etapeFondu($api, $etat);
 		}
 		$this->majMac($etat['mac']);
-		$this->majLiaisonPeriodique();
-		if ($depuisDemon && !$this->listesReportees) {
+		if ($depuisDemon) {
 			$this->maintenirEcranEveille($api);
 		}
-
-		if (!$this->listesReportees && ($this->entreeSortieARelire($etat) || $avecEntreesSorties)) {
-			try {
-				$this->majEntreesSorties(eversoloApi::normaliserEntreesSorties($api->getEntreesSorties()));
-			} catch (Exception $e) {
-				log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('entrées/sorties illisibles', __FILE__) . ' : ' . $e->getMessage());
-			}
+		// Lectures secondaires (entrées, écran, listes, favoris) : le démon les fait ensuite, peu à peu ; une commande fait tout de suite celles qui la concernent
+		$change = $this->entreeSortieARelire($etat);
+		if ($depuisDemon) {
+			// Entrée externe, Bluetooth ou application : jamais au repos, le lecteur n'y annonce pas toujours la lecture
+			$this->noterLecture(!in_array($etat['statut'], array('Pause', 'Arrêt'), true) || !$this->titreDuLecteur($etat));
+			$entrees = ($change || $avecEntreesSorties) && $this->lectureEchue('entrees', self::DELAI_ENTREES, $change);
+			$ecran = $avecEntreesSorties && $this->lectureEchue('ecran', self::DELAI_ECRAN);
+		} else {
+			$entrees = $change || $avecEntreesSorties;
+			$ecran = $avecEntreesSorties;
 		}
-		if ($avecEntreesSorties && !$this->listesReportees) {
-			$this->lireEtatEcran($api);
-			$this->detecterSiBesoin($api);
-			$this->majListesReglages(false);
-			$this->majCommandesReglages(false);
-		} elseif (!$this->listesReportees && $this->choixRecent()) {
-			$this->majCommandesReglages(false);
+		$recents = $depuisDemon && $this->recentsARelire(intval($etat['idMorceau'] ?? 0));
+		$this->demanderLectures(array(
+			'entrees' => $entrees,
+			'ecran' => $ecran,
+			'reglages' => $avecEntreesSorties || $this->choixRecent(),
+			'detection' => $avecEntreesSorties && $this->detectionNecessaire(),
+			'listes' => $avecEntreesSorties && $this->listesARelire(),
+			'favoris' => ($depuisDemon || $avecEntreesSorties) && $this->favorisARelire(),
+			'recents' => $recents,
+			'liaison' => $depuisDemon || $avecEntreesSorties,
+		));
+		if (!$depuisDemon) {
+			$this->lireSecondaires();
 		}
 		return true;
 	}
@@ -1959,17 +2139,19 @@ class eversolo extends eqLogic {
 		}
 	}
 
-	/** Durées (s) : pochette trouvée, titre absent du catalogue, recherche en cours, catalogue injoignable */
-	const POCHETTE_TROUVEE = 2592000;
+	/** Durées (s) : titre absent du catalogue, recherche en cours, catalogue injoignable */
 	const POCHETTE_ABSENTE = 604800;
 	const POCHETTE_ATTENTE = 60;
 	const POCHETTE_ECHEC = 600;
 	const POCHETTE_CACHE = 'eversolo::pochetteBt::';
 	/** Écart (s) au-delà duquel la durée trouvée n'est pas celle du titre écouté */
 	const POCHETTE_ECART = 15;
-	/** Pochettes et durées trouvées, réunies pour la sauvegarde du plugin (empreinte du titre => image, duree), et leur nombre au plus */
+	/** Pochettes et durées trouvées (empreinte du titre => image, duree), et leur nombre au plus ; POCHETTE_CACHE ne garde que les titres en attente ou introuvables */
 	const POCHETTES_LISTE = 'eversolo::pochettesBt';
 	const POCHETTES_RETENUES = 1000;
+
+	/** Dernier titre Bluetooth trouvé (empreinte => image, duree) : le démon ne relit pas la liste à chaque relevé */
+	private static $pochetteCourante = array();
 
 	/** Recherche des pochettes en Bluetooth activée (option d'équipement, « Non » par défaut : le titre et l'artiste sont envoyés à Deezer) ? */
 	public function pochetteBluetoothActive() {
@@ -1986,7 +2168,15 @@ class eversolo extends eqLogic {
 		}
 		$titre = array('titre' => $etat['titre'], 'artiste' => $etat['artiste'], 'album' => $etat['album']);
 		$empreinte = sha1(implode("\n", $titre));
-		$connue = cache::byKey(self::POCHETTE_CACHE . $empreinte)->getValue(null);
+		if (!isset(self::$pochetteCourante[$empreinte])) {
+			$connue = cache::byKey(self::POCHETTE_CACHE . $empreinte)->getValue(null);
+			if (!is_array($connue)) {
+				$connue = self::pochettesTrouvees()[$empreinte] ?? null;
+				self::$pochetteCourante = is_array($connue) ? array($empreinte => $connue) : array();
+			}
+		} else {
+			$connue = self::$pochetteCourante[$empreinte];
+		}
 		if (is_array($connue) && isset($connue['image'])) {
 			$duree = intval($connue['duree'] ?? 0);
 			// Le titre dure un peu plus que prévu : la barre reste pleine ; bien plus : c'est un autre enregistrement, durée inconnue
@@ -2020,9 +2210,11 @@ class eversolo extends eqLogic {
 		}
 		$image = $trouve['image'];
 		log::add('eversolo', 'debug', $this->getHumanName() . ' ' . ($image !== '' ? __('pochette Bluetooth trouvée', __FILE__) : __('pochette Bluetooth : rien dans le catalogue', __FILE__)) . ' : ' . $titre['titre'] . ' - ' . $titre['artiste']);
-		cache::set($cle, $trouve, $image !== '' ? self::POCHETTE_TROUVEE : self::POCHETTE_ABSENTE);
 		if ($image !== '') {
 			cache::set(self::POCHETTES_LISTE, array_slice(array($empreinte => $trouve) + self::pochettesTrouvees(), 0, self::POCHETTES_RETENUES, true));
+			cache::byKey($cle)->remove();
+		} else {
+			cache::set($cle, $trouve, self::POCHETTE_ABSENTE);
 		}
 		return $image;
 	}
@@ -2048,7 +2240,7 @@ class eversolo extends eqLogic {
 		foreach (array_slice($pochettes, 0, self::POCHETTES_RETENUES, true) as $empreinte => $p) {
 			if (!isset($connues[$empreinte]) && preg_match('/^[0-9a-f]{40}$/D', (string) $empreinte) === 1 && is_string($p['image'] ?? null) && eversoloApi::imageExterneAutorisee($p['image'])) {
 				$neuves[$empreinte] = array('image' => $p['image'], 'duree' => is_int($p['duree'] ?? null) ? max(0, min(86400, $p['duree'])) : 0);
-				cache::set(self::POCHETTE_CACHE . $empreinte, $neuves[$empreinte], self::POCHETTE_TROUVEE);
+				cache::byKey(self::POCHETTE_CACHE . $empreinte)->remove();
 			}
 		}
 		if (count($neuves) > 0) {
@@ -2278,34 +2470,35 @@ class eversolo extends eqLogic {
 		return $groupes;
 	}
 
-	/** Délai entre deux comptages des favoris de la bibliothèque du lecteur, en secondes */
-	const DELAI_FAVORIS = 1800;
+	/** Délai entre deux comptages complets des favoris du lecteur, en secondes ; un ajout ou un retrait dans Jeedom est compté aussitôt */
+	const DELAI_FAVORIS = 21600;
 
-	/**
-	 * Compte les favoris de la bibliothèque du lecteur (4 catégories) au plus toutes les 30 minutes ;
-	 * la tuile est redessinée si le total change (puce « Favoris » affichée seulement s'il y en a). Erreurs ignorées.
-	 */
 	/** Délai après un changement de titre avant de relire les récents du lecteur (le temps qu'il les mette à jour), en secondes */
 	const DELAI_RECENTS = 30;
 
 	/**
 	 * Préchargement par le démon des 200 derniers titres du lecteur (cache recentsLecteur), relus une seule fois par
 	 * changement de titre, au moins DELAI_RECENTS s après ; les fenêtres Services et Ma musique les lisent sans attendre le lecteur.
-	 * @param int $idMorceau identifiant du titre en cours (0 si aucun)
+	 * @param int $idMorceau identifiant du titre en cours (0 si aucun) ; @return bool true : à lire maintenant (lireRecents)
 	 */
-	private function prechargerRecents($idMorceau) {
+	private function recentsARelire($idMorceau) {
 		$suivi = $this->getCache('recentsSuivi', array());
 		$suivi = is_array($suivi) ? $suivi : array();
 		if (!isset($suivi['id']) || intval($suivi['id']) !== $idMorceau) {
 			// Nouveau titre : relecture prévue dans DELAI_RECENTS s
 			$this->setCache('recentsSuivi', array('id' => $idMorceau, 'depuis' => time(), 'lu' => false));
-			return;
+			return false;
 		}
 		if (!empty($suivi['lu']) || time() - intval($suivi['depuis']) < self::DELAI_RECENTS) {
-			return;
+			return false;
 		}
 		$suivi['lu'] = true;
 		$this->setCache('recentsSuivi', $suivi);
+		return true;
+	}
+
+	/** Lit les 200 derniers titres du lecteur et les garde en cache (recentsLecteur) */
+	private function lireRecents() {
 		try {
 			$this->setCache('recentsLecteur', array('le' => time(), 'titres' => $this->getApi()->recemmentEcoutes(0, 200)['titres'], 'demon' => true));
 		} catch (Exception $e) {
@@ -2313,26 +2506,24 @@ class eversolo extends eqLogic {
 		}
 	}
 
-	/** Compte les favoris (titres gardés par le plugin, favoris de l'appareil, bibliothèque) et les titres de la bibliothèque, toutes les 30 minutes ; redessine la tuile si un nombre change */
-	private function majFavoris() {
-		// Liste du plugin jamais lue (mise à jour) : lecture tout de suite
-		if (time() - intval($this->getCache('favorisLus', 0)) < self::DELAI_FAVORIS && intval($this->getCache('favorisVersion', 0)) === self::VERSION_FAVORIS) {
-			return;
-		}
-		$this->setCache('favorisLus', time());
-		$this->majCache('favorisVersion', self::VERSION_FAVORIS);
+	/** Compte les favoris (titres gardés par le plugin, favoris de l'appareil, bibliothèque) et les titres de la bibliothèque, toutes les 6 heures ; redessine la tuile si un nombre change ; @return Generator, une lecture par étape */
+	private function etapesFavoris() {
 		$total = 0;
 		try {
 			$total = count($this->lireFavorisStreaming(true));
 		} catch (Exception $e) {
 			log::add('eversolo', 'warning', $this->getHumanName() . ' ' . __('favoris de streaming illisibles', __FILE__) . ' : ' . $e->getMessage());
 		}
+		yield;
 		try {
 			$total += count($this->favorisAppareil(0)['favoris']);
+			yield;
 			$total += array_sum($this->favorisBibliotheque());
 		} catch (Exception $e) {
+			$this->setCache('favorisLus', time());
 			return;
 		}
+		yield;
 		// Nombre de titres de la bibliothèque (sources de dossiers), pour le bouton « Bibliothèque » de la tuile
 		$titres = intval($this->getCache('biblioTitres', 0));
 		try {
@@ -2345,6 +2536,13 @@ class eversolo extends eqLogic {
 			$this->setCache('biblioTitres', $titres);
 			$this->refreshWidget();
 		}
+		$this->setCache('favorisLus', time());
+		$this->majCache('favorisVersion', self::VERSION_FAVORIS);
+	}
+
+	/** Vrai si les favoris sont à recompter : toutes les 6 heures, ou liste du plugin jamais lue (mise à jour) */
+	private function favorisARelire() {
+		return time() - intval($this->getCache('favorisLus', 0)) >= self::DELAI_FAVORIS || intval($this->getCache('favorisVersion', 0)) !== self::VERSION_FAVORIS;
 	}
 
 	/** Version des favoris gardés en cache : un changement les fait relire dès le relevé suivant */
@@ -2578,7 +2776,14 @@ class eversolo extends eqLogic {
 			$volumeMax = max(1, intval($this->getCache('volumeMax', 100)));
 		}
 		$pas = eversoloApi::pasVolumeBrut($this->unitePas(), $this->pasVolume(), floatval($this->getCache('pasDb', 0)), $volumeMax);
-		$brut = max(0, min($volumeMax, $brut + $sens * $pas));
+		$this->envoyerVolume($api, max(0, min($volumeMax, $brut + $sens * $pas)), $volumeMax);
+	}
+
+	/**
+	 * Envoie un volume au lecteur et met la tuile à jour sans relire le lecteur : l'appui suivant part plus tôt, et le démon confirme au relevé suivant.
+	 * @param int $brut volume voulu, en pas du lecteur ; $volumeMax maximum du lecteur
+	 */
+	public function envoyerVolume($api, $brut, $volumeMax) {
 		$api->setVolume($brut);
 		$this->setCache('volumeVoulu', array('brut' => $brut, 'max' => $volumeMax, 'a' => microtime(true)));
 		$this->checkAndUpdateCmd('volume', intval(round($brut * 100 / $volumeMax)));
@@ -2698,29 +2903,42 @@ class eversolo extends eqLogic {
 	 * DELAI_LISTES_REGLAGES secondes (elles changent rarement), ou tout de suite si $forcer.
 	 */
 	public function majListesReglages($forcer = true) {
-		if (!$forcer && (time() - intval($this->getCache('listesReglagesLues', 0))) < self::DELAI_LISTES_REGLAGES) {
+		if (!$forcer && !$this->listesARelire()) {
 			return;
 		}
-		$this->setCache('listesReglagesLues', time());
-		$api = $this->getApi();
+		self::terminer($this->etapesListes($this->getApi()));
+	}
+
+	/** Vrai si les listes de majListesReglages ont plus de DELAI_LISTES_REGLAGES secondes */
+	private function listesARelire() {
+		return (time() - intval($this->getCache('listesReglagesLues', 0))) >= self::DELAI_LISTES_REGLAGES;
+	}
+
+	/** Lecture des listes de majListesReglages, en étapes courtes ; l'heure est notée à la fin : une lecture abandonnée est refaite. @return Generator */
+	private function etapesListes($api) {
 		$this->lireListesStyles($api);
-		$this->lireReglagesAffichage($api);
+		yield;
+		yield from $this->etapesReglagesAffichage($api);
+		yield;
 		try {
 			$this->listePlaylists(false, $api);
 		} catch (Exception $e) {
 			log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('playlists de l\'appareil illisibles', __FILE__) . ' : ' . $e->getMessage());
 		}
+		yield;
 		try {
 			$this->majListeServices($this->lireServices($api));
 		} catch (Exception $e) {
 			log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('services de streaming illisibles', __FILE__) . ' : ' . $e->getMessage());
 		}
+		yield;
 		// Services intégrés (fenêtres Services et Radios)
 		try {
 			$this->lirePlateformes($api);
 		} catch (Exception $e) {
 			log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('services intégrés illisibles', __FILE__) . ' : ' . $e->getMessage());
 		}
+		$this->setCache('listesReglagesLues', time());
 	}
 
 	/** Styles de l'écran (VU, Spectre, Pochette) avec le style courant ; partagé avec relireEcran */
@@ -2747,7 +2965,11 @@ class eversolo extends eqLogic {
 	 * @return array luminositeEcran et luminositeMolette (en %, null si absent), couleurs (comme normaliserStyles)
 	 */
 	public function lireReglagesAffichage($api = null) {
-		$api = ($api === null) ? $this->getApi() : $api;
+		return self::terminer($this->etapesReglagesAffichage(($api === null) ? $this->getApi() : $api));
+	}
+
+	/** Corps de lireReglagesAffichage, une demande au lecteur par étape ; @return Generator, résultat : réglages lus */
+	private function etapesReglagesAffichage($api) {
 		$reglages = array('luminositeEcran' => null, 'luminositeMolette' => null, 'couleurs' => array());
 		foreach (array('luminositeEcran' => array('getLuminositeEcran', 'luminosite_ecran'), 'luminositeMolette' => array('getLuminositeMolette', 'luminosite_molette')) as $cle => $infos) {
 			try {
@@ -2760,6 +2982,7 @@ class eversolo extends eqLogic {
 			if ($reglages[$cle] !== null) {
 				$this->checkAndUpdateCmd($infos[1], $reglages[$cle]);
 			}
+			yield;
 		}
 		$reglages['themes'] = array();
 		// Menu de la molette lu une fois : chaque réglage n'est proposé que s'il y est annoncé (adapté au modèle)
@@ -2768,6 +2991,7 @@ class eversolo extends eqLogic {
 		} catch (Exception $e) {
 			return $reglages;
 		}
+		yield;
 		try {
 			// Thèmes (DMP-A10 : 13, avec leur image)
 			$themes = $api->getThemesMolette($menu);
@@ -2776,6 +3000,7 @@ class eversolo extends eqLogic {
 		} catch (Exception $e) {
 			log::add('eversolo', 'debug', $this->getHumanName() . ' ' . __('thèmes de la molette illisibles', __FILE__) . ' : ' . $e->getMessage());
 		}
+		yield;
 		try {
 			// Couleur de l'anneau (DMP-A6) ; sur DMP-A10 la liste répond mais n'est pas annoncée et reste sans effet
 			$couleurs = $api->getCouleursMolette($menu);
@@ -4233,7 +4458,7 @@ class eversolo extends eqLogic {
 	}
 
 	/** Numéros de titres gardés au plus par service */
-	const TITRES_RETENUS = 3000;
+	const TITRES_RETENUS = 1000;
 
 	/**
 	 * Numéro d'un titre chez un service dont la recherche ne le donne pas : gardé, sinon lu sur le lecteur avec ceux de tout l'album (eversoloApi::titresAlbum), sans rien lancer.
@@ -5219,7 +5444,7 @@ class eversolo extends eqLogic {
 
 	/** Enregistre une liste en cache et met à jour la liste de la commande de choix si besoin ($proposes : éléments proposés, tous par défaut) */
 	private function majListe($logicalId, $cleCache, array $elements, $proposes = null) {
-		$this->setCache($cleCache, $elements);
+		$this->majCache($cleCache, $elements);
 		$cmd = $this->getCmd('action', $logicalId);
 		if (!is_object($cmd)) {
 			return;
@@ -10947,19 +11172,21 @@ class eversoloCmd extends cmd {
 				break;
 			case 'volume_regler':
 				$pourcentage = max(0, min(100, intval(isset($_options['slider']) ? $_options['slider'] : 0)));
-				$volumeMax = intval($eqLogic->getCache('volumeMax', 100));
+				$volumeMax = intval($eqLogic->getCache('volumeMax', 0));
 				if ($volumeMax <= 0) {
-					$volumeMax = 100;
+					// Maximum du lecteur pas encore lu : 100 par défaut, et relecture ci-dessous
+					$api->setVolume($pourcentage);
+					$eqLogic->setCache('volumeVoulu', null);
+					break;
 				}
-				$api->setVolume(intval(round($pourcentage * $volumeMax / 100)));
-				$eqLogic->setCache('volumeVoulu', null);
-				break;
+				$eqLogic->envoyerVolume($api, intval(round($pourcentage * $volumeMax / 100)), $volumeMax);
+				return;
 			case 'volume_monter':
 			case 'volume_baisser':
 				// La tuile peut demander plusieurs pas d'un coup (appuis cumulés pendant un ralentissement)
 				$nombre = max(1, min(self::PAS_VOLUME_ENSEMBLE, intval(is_array($_options) && isset($_options['pas']) ? $_options['pas'] : 1)));
 				$eqLogic->changerVolume($api, $this->getLogicalId() == 'volume_monter' ? $nombre : -$nombre);
-				break;
+				return;
 			case 'muet_on':
 				$api->setMuet(true);
 				break;
@@ -11133,7 +11360,7 @@ class eversoloCmd extends cmd {
 			case 'dsp_entree_activer':
 			case 'dsp_entree_couper':
 			case 'dsp_profil_choisir':
-				// Lot D : agit sur l'entrée DSP en cours lue sur le lecteur (jamais sur une entrée donnée par l'appelant)
+				// Agit sur l'entrée DSP en cours lue sur le lecteur (jamais sur une entrée donnée par l'appelant)
 				$courant = eversoloReglages::etatCommandes($api);
 				if ($courant['entreeId'] <= 0) {
 					throw new Exception(__('Entrée DSP en cours illisible', __FILE__));

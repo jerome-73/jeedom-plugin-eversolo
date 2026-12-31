@@ -178,7 +178,11 @@ switch ($chemin) {
 		$d = json_decode(file_get_contents($fixtures . 'getModel.json'), true);
 		repondre($d, $dossier, $nom, $debut, $chemin);
 	case '/ZidooMusicControl/v2/getInputAndOutputList':
-		repondre(json_decode(file_get_contents($fixtures . 'getInputAndOutputList.json'), true), $dossier, $nom, $debut, $chemin);
+		// L'entrée en cours est celle de l'état du faux lecteur
+		$es = json_decode(file_get_contents($fixtures . 'getInputAndOutputList.json'), true);
+		$rang = array_search(explode('-', str_replace('/', '-', $etat['entree']))[0], array_column($es['inputData'], 'tag'), true);
+		$es['inputIndex'] = $rang === false ? $es['inputIndex'] : $rang;
+		repondre($es, $dossier, $nom, $debut, $chemin);
 	case '/ZidooMusicControl/v2/getStreamMediaAppList':
 		repondre(json_decode(file_get_contents($fixtures . 'getStreamMediaAppList_dmpa10_reel.json'), true), $dossier, $nom, $debut, $chemin);
 	case '/ZidooControlCenter/Apps/getApps':

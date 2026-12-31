@@ -3,8 +3,8 @@
  * Banc de test du démon multi-lecteurs, hors Jeedom : php tests/simulateur/test_demon.php [T1 T3 …] [--comparer]
  *
  * Monte une arborescence Jeedom factice (jeedom_factice.php) avec le plugin, lance des faux lecteurs
- * (routeur.php) sur 127.0.0.11 et suivants, puis joue les scénarios T1 à T20 (T1 à T11 : analyse
- * « Démon Eversolo : plusieurs lecteurs et appels concurrents » ; T12 à T16 : verrou, extinction, volume, écran, clics rapides, relevé de l'écran ; T18 : re-clic plein écran ; T19 : réveil progressif).
+ * (routeur.php) sur 127.0.0.11 et suivants, puis joue les scénarios T1 à T21 (T1 à T11 : analyse
+ * « Démon Eversolo : plusieurs lecteurs et appels concurrents » ; T12 à T16 : verrou, extinction, volume, écran, clics rapides, relevé de l'écran ; T18 : re-clic plein écran ; T19 : réveil progressif ; T21 : volume pendant les lectures du démarrage).
  * --comparer : rejoue aussi T1 à T5 avec le démon 0.1.7 (commit cc2889d) ; --ancien : seulement le 0.1.7.
  * Sortie : tableau des résultats, et rapport Markdown dans tests/simulateur/etat/rapport-demon.md.
  */
@@ -80,7 +80,7 @@ function panne($a, $i, $mode, $mediaPlayIgnore = true) {
 function equipements($a, $liste) {
 	$e = array();
 	foreach ($liste as $l) {
-		$e[] = array('id' => $l[0], 'nom' => $l[1], 'actif' => isset($l[3]) ? $l[3] : 1, 'conf' => array('ip' => $l[2], 'port' => 9529, 'intervalle' => 2));
+		$e[] = array('id' => $l[0], 'nom' => $l[1], 'actif' => isset($l[3]) ? $l[3] : 1, 'conf' => array('ip' => $l[2], 'port' => 9529, 'intervalle' => 2, 'reglagesModifiables' => 'playlists'));
 	}
 	file_put_contents($a . '/equipements.json', json_encode($e));
 }
@@ -405,7 +405,7 @@ foreach ($versions as $version => $commit) {
 		$d = demarrerDemon($a);
 		sleep(3);
 		$code = 'require getenv("SIMU_JEEDOM") . "/plugins/eversolo/core/class/eversolo.class.php";'
-			. '$e = eqLogic::byId(11); $v = $e->prendreVerrou(0); sleep(8); eversoloApi::deverrouiller($v);';
+			. '$e = eqLogic::byId(11); $v = $e->prendreVerrou(3000); sleep(8); eversoloApi::deverrouiller($v);';
 		$t = microtime(true);
 		shell_exec('SIMU_JEEDOM=' . escapeshellarg($a) . ' php -r ' . escapeshellarg($code));
 		$libere = microtime(true); // fin réelle du verrou (démarrage de php compris)
@@ -471,8 +471,49 @@ foreach ($versions as $version => $commit) {
 			$vu[] = $ecran();
 		}
 		$vivant = arreterDemon($d);
-		$attendu = array('spectre', 'spectre', 'spectre', 'spectre', 'vu', 'pochette');
+		// Re-clic sur l'écran affiché : bascule plein écran (voir T18)
+		$attendu = array('spectre', 'spectre-zoom', 'spectre', 'spectre-zoom', 'vu', 'pochette');
 		resultat('T15', 'Écran : Spectre ×4, VU-mètres, Pochette', $vivant && $vu == $attendu, implode(', ', $vu));
+	}
+
+	if (joue('T21')) {
+		// Volume pendant les longues lectures du démarrage (détection, listes, favoris) : une commande passe entre deux lectures, sans attendre la fin de la série
+		$a = arbre('t21');
+		lancerLecteurs($a, 1);
+		equipements($a, lecteurs(1));
+		$d = demarrerDemon($a);
+		usleep(400000);
+		$durees = array();
+		for ($k = 0; $k < 10; $k++) {
+			$t = microtime(true);
+			attendre(array(commande($a, 11, 'volume_monter')));
+			$durees[] = microtime(true) - $t;
+		}
+		sleep(4);
+		$vivant = arreterDemon($d);
+		$lu = strpos((string) @file_get_contents($a . '/etat/lecteur11.log'), 'getFavoriteComposers') !== false;
+		resultat('T21', 'Volume pendant les lectures du démarrage', $vivant && $lu && max($durees) <= 0.8, sprintf('commande la plus longue %.2f s, lectures %s', max($durees), $lu ? 'terminées' : 'inachevées'));
+	}
+
+	if (joue('T22')) {
+		// Lecture arrêtée : relevés espacés (attente ramenée ici à 4 s) ; une commande fait revenir aussitôt le rythme normal
+		$a = arbre('t22');
+		$classe = $a . '/plugins/eversolo/core/class/eversolo.class.php';
+		file_put_contents($classe, str_replace('const REPOS_APRES = 300;', 'const REPOS_APRES = 4;', file_get_contents($classe), $remplace));
+		lancerLecteurs($a, 1);
+		file_put_contents($a . '/equipements.json', json_encode(array(array('id' => 11, 'nom' => 'L11', 'actif' => 1, 'conf' => array('ip' => '127.0.0.11', 'port' => 9529, 'intervalle' => 1)))));
+		$releves = function () use ($a) { return substr_count((string) @file_get_contents($a . '/etat/lecteur11.log'), 'getState'); };
+		$d = demarrerDemon($a);
+		sleep(6);
+		$avant = $releves();
+		sleep(9);
+		$repos = $releves() - $avant;
+		attendre(array(commande($a, 11, 'lecture')));
+		$avant = $releves();
+		sleep(6);
+		$reprise = $releves() - $avant;
+		$vivant = arreterDemon($d);
+		resultat('T22', 'Relevés espacés au repos, rythme normal après une commande', $vivant && $remplace === 1 && $repos >= 2 && $repos <= 4 && $reprise >= 5, sprintf('%d relevés en 9 s au repos, %d en 6 s après « Lecture »', $repos, $reprise));
 	}
 
 	if (joue('T16')) {

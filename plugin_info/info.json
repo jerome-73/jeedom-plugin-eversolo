@@ -1,7 +1,7 @@
 {
 	"id": "eversolo",
 	"name": "Eversolo",
-	"pluginVersion": "0.2.13",
+	"pluginVersion": "0.3.0",
 	"description": {
 		"fr_FR": "Pilotez vos lecteurs réseau Eversolo (DMP-A6, DMP-A8, DMP-A10, Play...) depuis Jeedom : lecture, volume, sources, sorties, écran et alimentation, en local sur votre réseau."
 	},

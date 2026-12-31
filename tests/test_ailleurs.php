@@ -10,8 +10,8 @@ class eqLogic { public static function byId($i) { return null; } public static f
 class cmd {}
 class log { public static function add($a, $b, $c = "") {} }
 class config { public static function byKey($k, $p = "core", $d = "") { return $d; } public static function save() {} }
-class cacheValeur { public $v; public function __construct($v) { $this->v = $v; } public function getValue($d = null) { return $this->v === null ? $d : $this->v; } public function remove() {} }
-class cache { public static $v = array(); public static function byKey($k) { return new cacheValeur(self::$v[$k] ?? null); } public static function set($k, $v, $d = 0) { self::$v[$k] = $v; } }
+class cacheValeur { public $v; public $k; public function __construct($v, $k = "") { $this->v = $v; $this->k = $k; } public function getValue($d = null) { return $this->v === null ? $d : $this->v; } public function remove() { unset(cache::$v[$this->k]); } }
+class cache { public static $v = array(); public static function byKey($k) { return new cacheValeur(self::$v[$k] ?? null, $k); } public static function set($k, $v, $d = 0) { self::$v[$k] = $v; } }
 ');
 exec('cp -r ' . escapeshellarg(realpath(__DIR__ . '/../core')) . ' ' . escapeshellarg(realpath(__DIR__ . '/../desktop')) . ' ' . escapeshellarg($racine . '/plugins/eversolo/'));
 require $racine . '/plugins/eversolo/core/class/eversolo.class.php';
@@ -231,6 +231,7 @@ $suivre = function ($nom = 'bluetooth') use ($b, $lire) { $b->rafraichir(false, 
 verifier('Option sur Oui : un nouveau titre lance une seule recherche', array(array('', 1), array('', 1)), array($suivre(), $suivre()));
 $b->chercherPochetteBluetooth($b->lances[0]);
 verifier('Pochette trouvée : affichée au relevé suivant, sans autre recherche', array($image('4'), 1), $suivre());
+verifier('Pochette trouvée : gardée à un seul endroit', array(1, 0), array(count(eversolo::pochettesTrouvees()), count(array_filter(array_keys(cache::$v), function ($k) { return strpos($k, eversolo::POCHETTE_CACHE) === 0; }))));
 $temps = function ($s) use ($b, $lire) { $e = $lire('bluetooth'); $e['position'] = $e['everSoloPlayInfo']['currentPosition'] = $s * 1000; $b->rafraichir(false, false, $e); return array($b->infos['position'], $b->infos['duree']); };
 verifier('Temps : position du lecteur, durée de Deezer ; un peu dépassée : barre pleine ; bien dépassée : inconnue', array(array(196, 240), array(245, 245), array(300, 0)), array($temps(196), $temps(245), $temps(300)));
 verifier('Mémoire : ni nom de téléphone, ni adresse Bluetooth', false, strpos(json_encode(cache::$v), 'Telephone') !== false || strpos(json_encode(cache::$v), '001122334455') !== false);

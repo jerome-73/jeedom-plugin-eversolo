@@ -95,7 +95,7 @@ Avec « animé », le mouvement est dessiné par le navigateur : aucune demande 
 
 | Où | Impact |
 | --- | --- |
-| Lecteur | Environ 6 petites demandes en plus par seconde (niveaux et spectre, 3 fois chacun) |
+| Lecteur | Environ 3 petites demandes en plus par seconde : les niveaux ou le spectre, selon l'afficheur |
 | Jeedom, démon | Un second démon fait ces lectures, à part. Il n'attend pas le démon principal et ne le retarde pas |
 | Jeedom, serveur web | Environ 3 demandes par seconde **pour chaque écran** qui affiche la tuile |
 | Base de données et historique | Aucun : les niveaux restent en mémoire quelques secondes |
@@ -110,6 +110,7 @@ Avec « animé », le mouvement est dessiné par le navigateur : aucune demande 
 **Bon à savoir**
 
 - Plusieurs écrans ouverts ne chargent pas plus le lecteur, seulement Jeedom.
+- Exemple mesuré sur une machine virtuelle à 2 cœurs, avec un DMP-A10 et une seule page ouverte : environ 2 % d'un cœur de plus qu'avec « animé ». Chaque page ouverte en plus en ajoute.
 - Plusieurs lecteurs synchronisés sont lus l'un après l'autre : le mouvement peut être moins fluide.
 - L'aiguille a un léger retard sur le son. C'est un effet visuel, pas un instrument de mesure.
 

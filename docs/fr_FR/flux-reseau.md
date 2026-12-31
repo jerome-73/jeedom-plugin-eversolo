@@ -37,8 +37,8 @@ La musique ne passe jamais par Jeedom : le lecteur la reçoit directement du ser
 
 | De | Vers | Port | Quand | À quoi ça sert |
 | --- | --- | --- | --- | --- |
-| Jeedom (démon) | Lecteur | 9529, TCP | À chaque relevé : toutes les secondes par défaut | Lire l'état : titre, volume, entrée, sortie, écran |
-| Jeedom (démon des niveaux) | Lecteur | 9529, TCP | Environ 6 fois par seconde, si le vumètre est « synchronisé », pendant la musique et tuile visible | Lire les niveaux et le spectre |
+| Jeedom (démon) | Lecteur | 9529, TCP | À chaque relevé : toutes les secondes par défaut, toutes les 3 secondes quand la lecture est arrêtée depuis 5 minutes | Lire l'état : titre, volume, entrée, sortie, écran |
+| Jeedom (démon des niveaux) | Lecteur | 9529, TCP | Environ 3 fois par seconde, si le vumètre est « synchronisé », pendant la musique et tuile visible | Lire les niveaux ou le spectre |
 | Jeedom | Lecteur | 9529, TCP | Quand vous touchez un bouton ou qu'un scénario agit | Envoyer une commande |
 | Jeedom | Tout le réseau | 9 et 7, UDP | Commande « Allumer » | Réveil réseau, avec l'adresse MAC du lecteur |
 | Jeedom | Tout le réseau | 1900, UDP | Bouton « SCAN » | Chercher les lecteurs |

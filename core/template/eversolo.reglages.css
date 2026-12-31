@@ -96,7 +96,7 @@
 .evs-reg-stat.at::before { content: ""; display: inline-block; box-sizing: border-box; width: 10px; height: 10px; margin-right: 4px; border: 2px solid var(--r-ligne); border-top-color: var(--r-accent); border-radius: 50%; vertical-align: middle; animation: evs-reg-tourne 1s linear infinite; }
 @keyframes evs-reg-tourne { to { transform: rotate(360deg); } }
 .evs-reg-ecart { margin: 6px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid #b91c1c; background: rgba(185,28,28,.12); font-size: 12px; }
-/* Lot C : entrées DSP en mode modification (interrupteur + profil) ; l'état lu est remplacé par les contrôles */
+/* Entrées DSP en mode modification (interrupteur + profil) ; l'état lu est remplacé par les contrôles */
 .evs-reg-edition [data-evs-edit="dsp"] .evs-reg-v { display: none; }
 [data-evs-edit="dsp"] .evs-reg-ctl { gap: 8px; align-items: center; }
 [data-evs-edit="dsp"] .evs-reg-sel { min-width: 0; }

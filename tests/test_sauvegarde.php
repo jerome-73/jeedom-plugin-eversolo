@@ -162,7 +162,7 @@ $rv = $neuf->reveilConfig();
 verifier('... réveil actif, scénario retrouvé sous son nouveau numéro', array(true, 435, array(6, 7), 'playlist:12', 8, true), array($rv['actif'], $rv['heure'], $rv['jours'], $rv['musique'], $rv['scenario'], $rv['modifie'] >= time() - 5));
 verifier('... favoris, ordre gardé, adresse Amazon relisible', array(array('amazon', 'qobuz'), 'https://jeton-secret.exemple.invalid/amazon/track/B0ABCDEF12', 2), array(array_column(eversoloFavoris::lire($neuf->getId())['titres'], 'service'), eversoloFavoris::adresse(eversoloFavoris::lire($neuf->getId())['titres'][0]), $neuf->getCache('favorisTotal')));
 verifier('... paroles avec leur date, pochette, numéros, services appris, templates cachés', array(true, true, array(111 => '222'), array('nouveausdk' => 'Nouveau'), array(99 => 'Quatre-vingt-dix-neuf'), array('laiton')),
-	array(abs(filemtime($tmp . '/paroles/' . $parole . '.json') - (time() - 86400)) < 60, cache::$v[eversolo::POCHETTE_CACHE . $pochette]['duree'] === 215, cache::$v['eversolo::titres::qobuz'], config::$v['servicesDecouverts'], config::$v['sourcesApprises'], config::$v['templatesDesactives']));
+	array(abs(filemtime($tmp . '/paroles/' . $parole . '.json') - (time() - 86400)) < 60, eversolo::pochettesTrouvees()[$pochette]['duree'] === 215, cache::$v['eversolo::titres::qobuz'], config::$v['servicesDecouverts'], config::$v['sourcesApprises'], config::$v['templatesDesactives']));
 
 // Réveil : tous ses réglages dans la sauvegarde, dits dans la fenêtre, et remis même sans les options
 $regle = array('actif' => false, 'heure' => 390, 'jours' => array(1, 7), 'musique' => 'radio:abc-1', 'musiqueNom' => 'Radio : Essai', 'depart' => 22.5, 'final' => 61.5, 'montee' => 14, 'scenario' => 8, 'quand' => 'apres', 'delai' => 20);

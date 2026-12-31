@@ -43,7 +43,9 @@ class eversoloRecherche {
 	const MEMOIRE_ABSENT = 604800;
 	/** Numéro trouvé par le moteur web : gardé un an, pour ne pas dépenser une autre recherche */
 	const MEMOIRE_NUMERO = 31536000;
-	const MEMOIRE_MAX = 3000;
+	const MEMOIRE_MAX = 1000;
+	/** Numéros trouvés par le moteur web : davantage d'entrées, car les retrouver compte dans le quota du moteur */
+	const MEMOIRE_NUMEROS_MAX = 3000;
 	/** Résultats SoundCloud décrits au plus */
 	const SOUNDCLOUD_MAX = 12;
 	/** Mots qui désignent une autre version que celle cherchée, et ceux des reprises par d'autres (écartées) */
@@ -589,7 +591,7 @@ class eversoloRecherche {
 		if (count($valeurs) > 0) {
 			$duree = $quoi === 'numeros' ? self::MEMOIRE_NUMERO : self::MEMOIRE_TROUVE;
 			$neuf = array_map(function ($v) use ($duree) { return array($v, time() + ($v === false || $v === '' ? self::MEMOIRE_ABSENT : $duree)); }, $valeurs);
-			cache::set('eversolo::verifies::' . $quoi, array_slice($neuf + self::memoire($quoi), 0, self::MEMOIRE_MAX, true));
+			cache::set('eversolo::verifies::' . $quoi, array_slice($neuf + self::memoire($quoi), 0, $quoi === 'numeros' ? self::MEMOIRE_NUMEROS_MAX : self::MEMOIRE_MAX, true));
 		}
 	}
 

@@ -253,13 +253,14 @@ verifier('Lecteur supprimé : liste effacée', false, is_file($fichier));
 $ancien = function ($piste, $source, $nom) { return array('id' => -$piste, 'trackId' => (string) $piste, 'sourceType' => $source, 'title' => $nom, 'artist' => 'Essai', 'duration' => 200000); };
 file_put_contents($anciens, json_encode(array($ancien(900, 10, 'Titre A'), $ancien(901, 31, 'Titre B'), $ancien(5, 0, 'Fichier du NAS'))));
 $eq->memo = array('favorisLus' => time() - 60, 'favorisStreaming' => array('qobuz:900' => 1));
-$eq->appeler('majFavoris');
+$compter = function () use ($eq) { if ($eq->appeler('favorisARelire')) { foreach ($eq->appeler('etapesFavoris') as $rien) { } } };
+$compter();
 verifier('Playlist « Favoris » reprise tout de suite, le dernier ajouté d\'abord', array(array('applemusic:901', 'qobuz:900'), 2, 2), array($garde(), $eq->memo['favorisTotal'], $eq->relever($brut('qobuz', '900', 'Titre A'))));
 verifier('Playlist du lecteur intacte', 3, count(json_decode(file_get_contents($anciens), true)));
-eversoloFavoris::retirer(5, 'qobuz:900'); $eq->memo['favorisLus'] = 0; $eq->appeler('majFavoris');
+eversoloFavoris::retirer(5, 'qobuz:900'); $eq->memo['favorisLus'] = 0; $compter();
 verifier('Reprise faite une seule fois', array('applemusic:901'), $garde());
 $lu = $eq->memo['favorisLus'] = time() - 60;
-$eq->appeler('majFavoris');
+$compter();
 verifier('Pas de relecture avant 30 minutes', $lu, $eq->memo['favorisLus']);
 
 // Cœur et « + » des titres trouvés dans une recherche : le navigateur n'envoie que des numéros, le titre est relu dans le catalogue

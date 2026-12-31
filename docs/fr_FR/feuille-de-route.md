@@ -10,7 +10,7 @@ La version **0.2.13** est stable et complète pour un usage quotidien avec un DM
 | --- | --- | --- |
 | 0.1.x | Piloter le lecteur : lecture, volume, entrées, sorties, écran, radios, podcasts | Terminée |
 | 0.2.x | Réglages audio, templates, streaming, paroles, réveil, sauvegarde | Terminée |
-| 0.3.x | Revue complète du code et optimisation | Prochaine étape |
+| 0.3.x | Revue complète du code et optimisation | En cours |
 | 0.4.x | Tests de sécurité | À venir |
 | 0.5.x | Plugin et documentation en plusieurs langues | À venir |
 | 0.6.x | Préparation du Market, version bêta | À venir |
@@ -20,10 +20,14 @@ Chaque étape a son thème principal. **Les améliorations et les corrections co
 
 Le détail des versions passées est dans le [changelog](changelog.md).
 
-## Prochaine étape : 0.3.x
+## Étape en cours : 0.3.x
 
-- Démarrage plus rapide avec plusieurs lecteurs.
-- Volume plus réactif quand on appuie plusieurs fois de suite.
+- 0.3.0 : moins de demandes au lecteur, volume plus réactif, démarrage plus rapide avec plusieurs lecteurs. Terminée.
+- 0.3.1 : tuile et fenêtres plus légères.
+- 0.3.2 : rangement du code.
+
+Ensuite, dans une version suivante :
+
 - Pochettes de streaming et logos des radios lus par Jeedom, plus par le navigateur.
 - Taille minimale de la tuile, et quelques cas de largeur et de hauteur à mieux disposer.
 - Tuile compacte un peu plus complète sur les anciens téléphones.

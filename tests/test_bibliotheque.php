@@ -119,14 +119,15 @@ class eversoloRecents025 extends eversolo {
 	public function setCache($k, $v = null) { $this->cache[$k] = $v; }
 }
 $er = new eversoloRecents025();
-$pr = new ReflectionMethod('eversolo', 'prechargerRecents'); $pr->setAccessible(true);
-$pr->invoke($er, 5); $pr->invoke($er, 5);
+$privee = function ($nom) { $m = new ReflectionMethod('eversolo', $nom); $m->setAccessible(true); return $m; };
+$suivre = function ($idMorceau) use ($er, $privee) { if ($privee('recentsARelire')->invoke($er, $idMorceau)) { $privee('lireRecents')->invoke($er); } };
+$suivre(5); $suivre(5);
 verifier('Récents : rien avant le délai', 0, eversoloApiRecents025::$lectures);
 $er->cache['recentsSuivi']['depuis'] = time() - 31;
-$pr->invoke($er, 5); $pr->invoke($er, 5);
+$suivre(5); $suivre(5);
 verifier('Récents : une seule lecture par titre', 1, eversoloApiRecents025::$lectures);
 verifier('Récents : cache marqué démon', true, !empty($er->cache['recentsLecteur']['demon']));
-$pr->invoke($er, 6);
+$suivre(6);
 verifier('Récents : nouveau titre = nouvelle attente', 1, eversoloApiRecents025::$lectures);
 
 verifier('Chemin : racine', true, eversoloBiblio::cheminValide(''));
@@ -208,6 +209,8 @@ verifier('Laut.fm genres : tableau simple', 2, count(eversoloBiblio::stationsDep
 $n = $api->niveaux();
 verifier('Niveaux : vumètre étalé (70 et 115)', array(0.21, 0.83), $n['vu']);
 verifier('Niveaux : spectre borné', array(0.0, 1.0, 0.44, 1.0), $n['sp']);
+verifier('Niveaux : aiguilles seules, sans le spectre', array(array(0.21, 0.83), array()), array_values($api->niveaux('vu')));
+verifier('Niveaux : spectre seul, sans les aiguilles', array(array(0, 0), array(0.0, 1.0, 0.44, 1.0)), array_values($api->niveaux('sp')));
 verifier('Niveaux : format réel (data) lu', array(0.34, 0.25), eversoloApi::normaliserNiveaux(array('status' => 200, 'data' => array('available' => true, 'leftVoltage' => 81, 'rightVoltage' => 74)), array())['vu']);
 verifier('Niveaux : indisponible = zéro', array(0, 0), eversoloApi::normaliserNiveaux(array('available' => false, 'leftVoltage' => 90), array())['vu']);
 verifier('Niveaux : crête 100 vers le milieu', 0.59, eversoloApi::normaliserNiveaux(array('available' => true, 'leftVoltage' => 100, 'rightVoltage' => 100), array())['vu'][0]);

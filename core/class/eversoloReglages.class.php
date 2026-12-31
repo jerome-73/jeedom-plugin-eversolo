@@ -899,7 +899,7 @@ class eversoloReglages {
 	}
 
 	/**
-	 * Lot C : active ou coupe le DSP d'une entrée et/ou change son profil (setDSPSource), puis relit l'entrée.
+	 * Active ou coupe le DSP d'une entrée et/ou change son profil (setDSPSource), puis relit l'entrée.
 	 * Le type de source vient du lecteur (jamais du navigateur) ; le profil doit exister sur le lecteur ; une valeur non fournie (null) garde l'état actuel.
 	 * @param bool $dsp true : entrées DSP ; false : sorties numériques ; $id identifiant de la source ; $actif true/false/null ; $eqId profil ou null
 	 * @return array ok, reel[actif, eqId, profil], message
@@ -1384,7 +1384,7 @@ class eversoloReglages {
 	const TAG_CAISSON = 'SettingsItemTagSubSwitchEnable';
 
 	/**
-	 * Lot D : état lu pour les commandes Jeedom (entrée DSP en cours et son profil, profils DSP existants, gapless). Lecture seule, quelques appels.
+	 * État lu pour les commandes Jeedom (entrée DSP en cours et son profil, profils DSP existants, gapless). Lecture seule, quelques appels.
 	 * Un élément illisible reste à sa valeur vide (null pour le gapless) sans empêcher les autres.
 	 * @return array entreeId, entree (nom), actif (bool|null), profilId, profil (nom), profils[id => nom], gapless (bool|null), egaliseurs (sorties à égaliseur, voir normaliserSources ; null si illisible)
 	 */

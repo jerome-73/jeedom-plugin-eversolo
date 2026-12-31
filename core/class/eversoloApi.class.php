@@ -258,16 +258,23 @@ class eversoloApi {
 
 	/**
 	 * Niveaux audio réels (relevé DMP-A10, réponses dans « data ») : getVuData?type=0 (gauche/droite, 25 au repos, ~115 au plus fort)
-	 * et getSpectrumData (20 bandes de 0 à 45, à zéro en pause). @return array vu [g, d] et sp (bandes), de 0 à 1
+	 * et getSpectrumData (20 bandes de 0 à 45, à zéro en pause). @param string $utile 'vu' ou 'sp' : une seule demande au lecteur, '' : les deux
+	 * @return array vu [g, d] et sp (bandes), de 0 à 1 ; sans spectre lisible, les niveaux gauche et droite le remplacent
 	 */
-	public function niveaux() {
-		$vu = $this->requete('/ZidooMusicControl/v2/getVuData', array('type' => 0));
-		try {
-			$sp = $this->requete('/ZidooMusicControl/v2/getSpectrumData');
-		} catch (Exception $e) {
-			$sp = array();
+	public function niveaux($utile = '') {
+		$sp = array();
+		if ($utile !== 'vu') {
+			try {
+				$sp = $this->requete('/ZidooMusicControl/v2/getSpectrumData');
+			} catch (Exception $e) {
+				$sp = array();
+			}
+			$lus = self::normaliserNiveaux(array(), $sp);
+			if ($utile === 'sp' && count($lus['sp']) > 0) {
+				return $lus;
+			}
 		}
-		return self::normaliserNiveaux($vu, $sp);
+		return self::normaliserNiveaux($this->requete('/ZidooMusicControl/v2/getVuData', array('type' => 0)), $sp);
 	}
 
 	/** Ramène les réponses getVuData et getSpectrumData à des valeurs de 0 à 1 ; @param array $vu ; array $sp ; @return array vu, sp */

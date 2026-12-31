@@ -31,7 +31,7 @@ class eversoloIndicateurs extends eversolo {
 	public function reglagesNiveau() { return 2; }
 	public function aCapacite($nom) { return $nom === 'reglagesAvances' || ($nom === 'styleSonore' && $this->style); }
 	public function checkAndUpdateCmd($l, $v, $d = null, ...$a) { $this->infos[$l] = $v; }
-	public $dessins = 0; public $style = false; public $listesReportees = false;
+	public $dessins = 0; public $style = false;
 	public function refreshWidget() { $this->dessins++; }
 	public function getCmd($type = null, $lid = null, $v = null, $m = false) { return $type === 'info' && isset($this->infos[$lid]) ? new commandeLue($this->infos[$lid]) : null; }
 }

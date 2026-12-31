@@ -708,7 +708,7 @@ if (isset($rg[$chemin])) {
 		if (basename($chemin) === 'getAnalogInputSignalMode' && isset($donnees['url'])) {
 			$donnees['url'] = str_replace('type=1', 'type=' . (isset($_GET['type']) ? preg_replace('/[^0-9]/', '', $_GET['type']) : '1'), $donnees['url']);
 		}
-		// Lot D : l'entrée en cours reflète aussi l'état DSP gardé
+		// L'entrée en cours reflète aussi l'état DSP gardé
 		if ($chemin == '/ZidooMusicControl/v2/getDSPCurrentSource' && isset($donnees['dspSource']['id']) && isset($etat['dsp_1_' . $donnees['dspSource']['id']])) {
 			$cfg = json_decode(file_get_contents(__DIR__ . '/fixtures/reglages/getDSPConfigList-true' . ($charge ? '-8profils' : '') . '.json'), true);
 			$e = $etat['dsp_1_' . $donnees['dspSource']['id']];
@@ -720,7 +720,7 @@ if (isset($rg[$chemin])) {
 				}
 			}
 		}
-		// Lot C : état DSP gardé (marche/arrêt et profil d'une entrée), nom du profil pris dans la liste des configurations
+		// État DSP gardé (marche/arrêt et profil d'une entrée), nom du profil pris dans la liste des configurations
 		if ($chemin == '/ZidooMusicControl/v2/getDSPSourceInList' && isset($donnees['eqSourceList'])) {
 			$dspEntrees = !(isset($_GET['isDSP']) && $_GET['isDSP'] === '0');
 			$configs = json_decode(file_get_contents(__DIR__ . '/fixtures/reglages/' . ($dspEntrees ? 'getDSPConfigList-true' . ($charge ? '-8profils' : '') : 'getDSPConfigList-false') . '.json'), true);

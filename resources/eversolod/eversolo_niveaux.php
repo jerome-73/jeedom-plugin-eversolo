@@ -58,6 +58,8 @@ if (function_exists('pcntl_async_signals')) {
 log::add('eversolo', 'info', 'Démon des niveaux démarré (PID ' . getmypid() . ')');
 
 $lecteurs = array();
+// Ce que l'afficheur de chaque lecteur montre : niveaux ('vu') ou spectre ('sp')
+$utiles = array();
 $relecture = 0;
 $echecs = array();
 while ($continuer) {
@@ -71,6 +73,7 @@ while ($continuer) {
 			foreach (eqLogic::byType('eversolo', true) as $eq) {
 				if ($eq->getConfiguration('ip', '') !== '' && $eq->getConfiguration('affichage', 'standard') === 'template' && $eq->modeAfficheur() === 'synchro') {
 					$lecteurs[$eq->getId()] = $eq;
+					$utiles[$eq->getId()] = $eq->niveauxUtiles();
 				}
 			}
 			$relecture = microtime(true) + RELECTURE;
@@ -90,7 +93,7 @@ while ($continuer) {
 			}
 			$actif = true;
 			try {
-				$n = $eq->getApi(DELAI_LECTURE)->niveaux();
+				$n = $eq->getApi(DELAI_LECTURE)->niveaux($utiles[$id]);
 				$n['t'] = microtime(true);
 				cache::set('eversolo::niveaux::' . $id, $n, 10);
 				unset($echecs[$id]);
