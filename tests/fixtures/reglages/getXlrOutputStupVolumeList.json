@@ -1,0 +1,27 @@
+{
+ "status": 200,
+ "currentIndex": 1,
+ "url": "/SystemSettings/audioSettings/xlrOutputOption/setStupVolume?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "0.5 dB",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "1 dB",
+   "itemDescription": ""
+  },
+  {
+   "index": 2,
+   "title": "2 dB",
+   "itemDescription": ""
+  },
+  {
+   "index": 3,
+   "title": "3 dB",
+   "itemDescription": ""
+  }
+ ]
+}

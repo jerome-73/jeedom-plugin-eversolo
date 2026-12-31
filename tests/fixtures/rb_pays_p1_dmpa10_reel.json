@@ -1,0 +1,308 @@
+{
+ "type": 7,
+ "offset": 0,
+ "limit": 60,
+ "sort": 0,
+ "data": [
+  {
+   "label": "Andorra",
+   "name": "AD",
+   "stationcount": 8
+  },
+  {
+   "label": "United Arab Emirates",
+   "name": "AE",
+   "stationcount": 654
+  },
+  {
+   "label": "Afghanistan",
+   "name": "AF",
+   "stationcount": 98
+  },
+  {
+   "label": "Antigua and Barbuda",
+   "name": "AG",
+   "stationcount": 6
+  },
+  {
+   "label": "Anguilla",
+   "name": "AI",
+   "stationcount": 4
+  },
+  {
+   "label": "Albania",
+   "name": "AL",
+   "stationcount": 109
+  },
+  {
+   "label": "Armenia",
+   "name": "AM",
+   "stationcount": 13
+  },
+  {
+   "label": "Angola",
+   "name": "AO",
+   "stationcount": 67
+  },
+  {
+   "label": "Antarctica",
+   "name": "AQ",
+   "stationcount": 8
+  },
+  {
+   "label": "Argentina",
+   "name": "AR",
+   "stationcount": 1231
+  },
+  {
+   "label": "American Samoa",
+   "name": "AS",
+   "stationcount": 10
+  },
+  {
+   "label": "Austria",
+   "name": "AT",
+   "stationcount": 438
+  },
+  {
+   "label": "Australia",
+   "name": "AU",
+   "stationcount": 1721
+  },
+  {
+   "label": "Aruba",
+   "name": "AW",
+   "stationcount": 18
+  },
+  {
+   "label": "Azerbaijan",
+   "name": "AZ",
+   "stationcount": 52
+  },
+  {
+   "label": "Bosnia and Herzegovina",
+   "name": "BA",
+   "stationcount": 175
+  },
+  {
+   "label": "Barbados",
+   "name": "BB",
+   "stationcount": 16
+  },
+  {
+   "label": "Bangladesh",
+   "name": "BD",
+   "stationcount": 31
+  },
+  {
+   "label": "Belgium",
+   "name": "BE",
+   "stationcount": 602
+  },
+  {
+   "label": "Burkina Faso",
+   "name": "BF",
+   "stationcount": 4
+  },
+  {
+   "label": "Bulgaria",
+   "name": "BG",
+   "stationcount": 375
+  },
+  {
+   "label": "Bahrain",
+   "name": "BH",
+   "stationcount": 16
+  },
+  {
+   "label": "Burundi",
+   "name": "BI",
+   "stationcount": 7
+  },
+  {
+   "label": "Benin",
+   "name": "BJ",
+   "stationcount": 18
+  },
+  {
+   "label": "Bermuda",
+   "name": "BM",
+   "stationcount": 11
+  },
+  {
+   "label": "Brunei Darussalam",
+   "name": "BN",
+   "stationcount": 3
+  },
+  {
+   "label": "Plurinational State of Bolivia",
+   "name": "BO",
+   "stationcount": 149
+  },
+  {
+   "label": "Bonaire, Sint Eustatius and Saba",
+   "name": "BQ",
+   "stationcount": 10
+  },
+  {
+   "label": "Brazil",
+   "name": "BR",
+   "stationcount": 2540
+  },
+  {
+   "label": "Bahamas",
+   "name": "BS",
+   "stationcount": 10
+  },
+  {
+   "label": "Bhutan",
+   "name": "BT",
+   "stationcount": 1
+  },
+  {
+   "label": "Botswana",
+   "name": "BW",
+   "stationcount": 8
+  },
+  {
+   "label": "Belarus",
+   "name": "BY",
+   "stationcount": 59
+  },
+  {
+   "label": "Belize",
+   "name": "BZ",
+   "stationcount": 5
+  },
+  {
+   "label": "Canada",
+   "name": "CA",
+   "stationcount": 1691
+  },
+  {
+   "label": "Cocos Islands",
+   "name": "CC",
+   "stationcount": 1
+  },
+  {
+   "label": "The Democratic Republic of the Congo",
+   "name": "CD",
+   "stationcount": 24
+  },
+  {
+   "label": "Central African Republic",
+   "name": "CF",
+   "stationcount": 3
+  },
+  {
+   "label": "Congo",
+   "name": "CG",
+   "stationcount": 5
+  },
+  {
+   "label": "Switzerland",
+   "name": "CH",
+   "stationcount": 704
+  },
+  {
+   "label": "Côte d'Ivoire",
+   "name": "CI",
+   "stationcount": 59
+  },
+  {
+   "label": "Cook Islands",
+   "name": "CK",
+   "stationcount": 1
+  },
+  {
+   "label": "Chile",
+   "name": "CL",
+   "stationcount": 745
+  },
+  {
+   "label": "Cameroon",
+   "name": "CM",
+   "stationcount": 52
+  },
+  {
+   "label": "China",
+   "name": "CN",
+   "stationcount": 2382
+  },
+  {
+   "label": "Colombia",
+   "name": "CO",
+   "stationcount": 1403
+  },
+  {
+   "label": "Costa Rica",
+   "name": "CR",
+   "stationcount": 58
+  },
+  {
+   "label": "Cuba",
+   "name": "CU",
+   "stationcount": 28
+  },
+  {
+   "label": "Cape Verde",
+   "name": "CV",
+   "stationcount": 16
+  },
+  {
+   "label": "Cura/u00E7ao",
+   "name": "CW",
+   "stationcount": 24
+  },
+  {
+   "label": "Christmas Island",
+   "name": "CX",
+   "stationcount": 2
+  },
+  {
+   "label": "Cyprus",
+   "name": "CY",
+   "stationcount": 84
+  },
+  {
+   "label": "Czech Republic",
+   "name": "CZ",
+   "stationcount": 325
+  },
+  {
+   "label": "Germany",
+   "name": "DE",
+   "stationcount": 6654
+  },
+  {
+   "label": "Djibouti",
+   "name": "DJ",
+   "stationcount": 1
+  },
+  {
+   "label": "Denmark",
+   "name": "DK",
+   "stationcount": 294
+  },
+  {
+   "label": "Dominica",
+   "name": "DM",
+   "stationcount": 14
+  },
+  {
+   "label": "Dominican Republic",
+   "name": "DO",
+   "stationcount": 162
+  },
+  {
+   "label": "Algeria",
+   "name": "DZ",
+   "stationcount": 97
+  },
+  {
+   "label": "Ecuador",
+   "name": "EC",
+   "stationcount": 309
+  }
+ ]
+}

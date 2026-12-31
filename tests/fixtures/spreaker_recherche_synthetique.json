@@ -1,0 +1,175 @@
+{
+ "response": {
+  "items": [
+   {
+    "show_id": 100,
+    "title": "Émission numéro un",
+    "site_url": "https://www.spreaker.com/show/100",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x100.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 101,
+    "title": "Une émission au titre vraiment très long pour vérifier la coupure sur un petit téléphone",
+    "site_url": "https://www.spreaker.com/show/101",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x101.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 102,
+    "title": "Histoires du soir",
+    "site_url": "https://www.spreaker.com/show/102",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x102.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 103,
+    "title": "Le journal des essais",
+    "site_url": "https://www.spreaker.com/show/103",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x103.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 104,
+    "title": "Émission numéro un (4)",
+    "site_url": "https://www.spreaker.com/show/104",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x104.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 105,
+    "title": "Une émission au titre vraiment très long pour vérifier la coupure sur un petit téléphone (5)",
+    "site_url": "https://www.spreaker.com/show/105",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x105.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 106,
+    "title": "Histoires du soir (6)",
+    "site_url": "https://www.spreaker.com/show/106",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x106.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 107,
+    "title": "Le journal des essais (7)",
+    "site_url": "https://www.spreaker.com/show/107",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x107.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 108,
+    "title": "Émission numéro un (8)",
+    "site_url": "https://www.spreaker.com/show/108",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x108.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 109,
+    "title": "Une émission au titre vraiment très long pour vérifier la coupure sur un petit téléphone (9)",
+    "site_url": "https://www.spreaker.com/show/109",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x109.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 110,
+    "title": "Histoires du soir (10)",
+    "site_url": "https://www.spreaker.com/show/110",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x110.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 111,
+    "title": "Le journal des essais (11)",
+    "site_url": "https://www.spreaker.com/show/111",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x111.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 112,
+    "title": "Émission numéro un (12)",
+    "site_url": "https://www.spreaker.com/show/112",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x112.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 113,
+    "title": "Une émission au titre vraiment très long pour vérifier la coupure sur un petit téléphone (13)",
+    "site_url": "https://www.spreaker.com/show/113",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x113.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 114,
+    "title": "Histoires du soir (14)",
+    "site_url": "https://www.spreaker.com/show/114",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x114.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 115,
+    "title": "Le journal des essais (15)",
+    "site_url": "https://www.spreaker.com/show/115",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x115.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 116,
+    "title": "Émission numéro un (16)",
+    "site_url": "https://www.spreaker.com/show/116",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x116.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 117,
+    "title": "Une émission au titre vraiment très long pour vérifier la coupure sur un petit téléphone (17)",
+    "site_url": "https://www.spreaker.com/show/117",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x117.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 118,
+    "title": "Histoires du soir (18)",
+    "site_url": "https://www.spreaker.com/show/118",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x118.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 119,
+    "title": "Le journal des essais (19)",
+    "site_url": "https://www.spreaker.com/show/119",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x119.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 0,
+    "title": "Sans identifiant"
+   },
+   {
+    "show_id": 555,
+    "title": ""
+   }
+  ],
+  "next_url": "https://api.spreaker.com/v2/search?q=essai&type=shows&offset=20&limit=20"
+ }
+}

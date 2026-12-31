@@ -1,0 +1,38 @@
+{
+ "data": [
+  {
+   "id": 3000000002,
+   "title": "Suite",
+   "duration": 301,
+   "preview": "https://exemple.invalid/extrait.mp3",
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "album": {
+    "id": 4305070002,
+    "title": "Les heures claires",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg"
+   },
+   "type": "track"
+  },
+  {
+   "id": 3000000009,
+   "title": "Jusant",
+   "duration": 188,
+   "artist": {
+    "id": 91,
+    "name": "Marée Haute",
+    "type": "artist"
+   },
+   "album": {
+    "id": 500,
+    "title": "Marée basse",
+    "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg"
+   },
+   "type": "track"
+  }
+ ],
+ "total": 2
+}

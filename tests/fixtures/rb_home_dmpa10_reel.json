@@ -1,0 +1,45 @@
+{
+ "status": 200,
+ "data": [
+  {
+   "name": "Favoris",
+   "type": 0
+  },
+  {
+   "name": "Radio Perso",
+   "type": 9
+  },
+  {
+   "name": "Radio Locale",
+   "type": 1
+  },
+  {
+   "name": "Accès Haut",
+   "type": 2
+  },
+  {
+   "name": "Haut de page",
+   "type": 3
+  },
+  {
+   "name": "Récemment ajoutés",
+   "type": 4
+  },
+  {
+   "name": "En lecture",
+   "type": 5
+  },
+  {
+   "name": "Tags",
+   "type": 6
+  },
+  {
+   "name": "Pays",
+   "type": 7
+  },
+  {
+   "name": "Langue",
+   "type": 8
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "data": [
+  {
+   "id": 4100000001,
+   "title": "Essai du soir 1",
+   "public": true,
+   "nb_tracks": 37,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000001/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000002,
+   "title": "Une seule <b>piste</b>",
+   "public": true,
+   "nb_tracks": 1,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000002/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000003,
+   "title": "Essai du soir 3",
+   "public": true,
+   "nb_tracks": 0,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000003/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000004,
+   "title": "Essai du soir 4",
+   "public": true,
+   "nb_tracks": 24,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000004/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000005,
+   "title": "Essai du soir 5",
+   "public": true,
+   "nb_tracks": 25,
+   "picture_medium": "https://images.exemple.invalid/x.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000006,
+   "title": "Essai du soir 6",
+   "public": true,
+   "nb_tracks": 26,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000006/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000007,
+   "title": "Essai du soir 7",
+   "public": true,
+   "nb_tracks": 27,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000007/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000008,
+   "title": "Essai du soir 8",
+   "public": true,
+   "nb_tracks": 28,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000008/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000009,
+   "title": "Essai du soir 9",
+   "public": true,
+   "nb_tracks": 29,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000009/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000010,
+   "title": "Essai du soir 10",
+   "public": true,
+   "nb_tracks": 30,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000000a/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000011,
+   "title": "Essai du soir 11",
+   "public": true,
+   "nb_tracks": 31,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000000b/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000012,
+   "title": "Essai du soir 12",
+   "public": true,
+   "nb_tracks": 32,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000000c/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000013,
+   "title": "Essai du soir 13",
+   "public": true,
+   "nb_tracks": 33,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000000d/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000014,
+   "title": "Essai du soir 14",
+   "public": true,
+   "nb_tracks": 34,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000000e/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000015,
+   "title": "Essai du soir 15",
+   "public": true,
+   "nb_tracks": 35,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000000f/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000016,
+   "title": "Essai du soir 16",
+   "public": true,
+   "nb_tracks": 36,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000010/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000017,
+   "title": "Essai du soir 17",
+   "public": true,
+   "nb_tracks": 37,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000011/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000018,
+   "title": "Essai du soir 18",
+   "public": true,
+   "nb_tracks": 38,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000012/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000019,
+   "title": "Essai du soir 19",
+   "public": true,
+   "nb_tracks": 39,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000013/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000020,
+   "title": "Essai du soir 20",
+   "public": true,
+   "nb_tracks": 40,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000014/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000021,
+   "title": "Essai du soir 21",
+   "public": true,
+   "nb_tracks": 41,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000015/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000022,
+   "title": "Essai du soir 22",
+   "public": true,
+   "nb_tracks": 42,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000016/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000023,
+   "title": "Essai du soir 23",
+   "public": true,
+   "nb_tracks": 43,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000017/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000024,
+   "title": "Essai du soir 24",
+   "public": true,
+   "nb_tracks": 44,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000018/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000025,
+   "title": "Essai du soir 25",
+   "public": true,
+   "nb_tracks": 45,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000019/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000026,
+   "title": "Essai du soir 26",
+   "public": true,
+   "nb_tracks": 46,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000001a/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  },
+  {
+   "id": 4100000027,
+   "title": "Essai du soir 27",
+   "public": true,
+   "nb_tracks": 47,
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/0000000000000000000000000000001b/250x250-000000-80-0-0.jpg",
+   "user": {
+    "id": 1,
+    "name": "Collectif Lagune"
+   },
+   "type": "playlist"
+  }
+ ],
+ "total": 27
+}

@@ -1,0 +1,48 @@
+name: Contrôles PHP
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          tools: none
+      - name: php -l sur tous les fichiers PHP
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Tests du client API (simulateur de lecteur)
+        run: |
+          php -S 127.0.0.1:9529 tests/routeur_simulateur.php > /tmp/simulateur.log 2>&1 &
+          sleep 1
+          php tests/test_api.php
+          php tests/test_fondu.php
+          php tests/test_paroles.php
+          php tests/test_bibliotheque.php
+          php tests/test_lrclib.php
+          php tests/test_reveil.php
+          php tests/test_recherche.php
+          php tests/test_favoris.php
+          php tests/test_indicateurs.php
+          php tests/test_sauvegarde.php
+          php tests/test_ajax.php
+          php tests/test_ailleurs.php
+          php tests/test_albums.php
+          php tests/test_amazon.php
+          php tests/test_templates.php
+      - name: Autorisation du serveur web (faux Apache)
+        run: bash tests/csp/test.sh

@@ -1,0 +1,55 @@
+{
+ "album": {
+  "id": 4305070002,
+  "title": "Les heures claires",
+  "link": "https://exemple.invalid/4305070002",
+  "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+  "nb_tracks": 2,
+  "record_type": "album",
+  "explicit_lyrics": false,
+  "artist": {
+   "id": 90,
+   "name": "Collectif Lagune",
+   "type": "artist"
+  },
+  "type": "album",
+  "upc": "884977570328",
+  "release_date": "2024-02-09",
+  "duration": 555,
+  "tracks": {
+   "data": []
+  }
+ },
+ "titres": {
+  "data": [
+   {
+    "id": 3000000002,
+    "title": "Suite",
+    "duration": 301,
+    "track_position": 2,
+    "disk_number": 1,
+    "artist": {
+     "id": 90,
+     "name": "Collectif Lagune",
+     "type": "artist"
+    },
+    "type": "track"
+   },
+   {
+    "id": 3000000001,
+    "title": "Ouverture",
+    "duration": 254,
+    "track_position": 1,
+    "disk_number": 1,
+    "preview": "https://exemple.invalid/extrait.mp3",
+    "artist": {
+     "id": 90,
+     "name": "Collectif Lagune",
+     "type": "artist"
+    },
+    "type": "track"
+   }
+  ],
+  "total": 2
+ }
+}

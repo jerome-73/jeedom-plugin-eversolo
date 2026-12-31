@@ -1,0 +1,18 @@
+{
+ "status": 200,
+ "currentIndex": 0,
+ "url": "/SystemSettings/audioSettings/analogInputOption/setAnalogInputSignalMode?type=1&index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "ADC",
+   "itemDescription": "Entrée analogique -> ADC -> DSP -> Sortie coaxiale/Sortie analogique"
+  },
+  {
+   "index": 1,
+   "title": "Analogique",
+   "itemDescription": "Entrée analogique -> R2R -> Sortie analogique"
+  }
+ ],
+ "_reconstitue": "réponse reconstituée d'après les captures d'écran de l'appli (la vraie page n'a pas été relevée) : adresse d'écriture avec type=N supposée"
+}

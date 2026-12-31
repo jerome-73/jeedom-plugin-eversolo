@@ -1,0 +1,308 @@
+{
+ "type": 7,
+ "offset": 60,
+ "limit": 60,
+ "sort": 0,
+ "data": [
+  {
+   "label": "Estonia",
+   "name": "EE",
+   "stationcount": 131
+  },
+  {
+   "label": "Egypt",
+   "name": "EG",
+   "stationcount": 70
+  },
+  {
+   "label": "Eritrea",
+   "name": "ER",
+   "stationcount": 6
+  },
+  {
+   "label": "Spain",
+   "name": "ES",
+   "stationcount": 1766
+  },
+  {
+   "label": "Ethiopia",
+   "name": "ET",
+   "stationcount": 30
+  },
+  {
+   "label": "Finland",
+   "name": "FI",
+   "stationcount": 149
+  },
+  {
+   "label": "Fiji",
+   "name": "FJ",
+   "stationcount": 17
+  },
+  {
+   "label": "Falkland Islands",
+   "name": "FK",
+   "stationcount": 4
+  },
+  {
+   "label": "Faroe Islands",
+   "name": "FO",
+   "stationcount": 11
+  },
+  {
+   "label": "France",
+   "name": "FR",
+   "stationcount": 3135
+  },
+  {
+   "label": "Gabon",
+   "name": "GA",
+   "stationcount": 3
+  },
+  {
+   "label": "United Kingdom",
+   "name": "GB",
+   "stationcount": 1987
+  },
+  {
+   "label": "Grenada",
+   "name": "GD",
+   "stationcount": 13
+  },
+  {
+   "label": "Georgia",
+   "name": "GE",
+   "stationcount": 32
+  },
+  {
+   "label": "French Guiana",
+   "name": "GF",
+   "stationcount": 4
+  },
+  {
+   "label": "Guemsey",
+   "name": "GG",
+   "stationcount": 1
+  },
+  {
+   "label": "Ghana",
+   "name": "GH",
+   "stationcount": 178
+  },
+  {
+   "label": "Gibraltar",
+   "name": "GI",
+   "stationcount": 6
+  },
+  {
+   "label": "Greenland",
+   "name": "GL",
+   "stationcount": 6
+  },
+  {
+   "label": "Gambia",
+   "name": "GM",
+   "stationcount": 2
+  },
+  {
+   "label": "Guinea",
+   "name": "GN",
+   "stationcount": 7
+  },
+  {
+   "label": "Guadeloupe",
+   "name": "GP",
+   "stationcount": 27
+  },
+  {
+   "label": "Greece",
+   "name": "GR",
+   "stationcount": 2090
+  },
+  {
+   "label": "Guatemala",
+   "name": "GT",
+   "stationcount": 88
+  },
+  {
+   "label": "Guam",
+   "name": "GU",
+   "stationcount": 11
+  },
+  {
+   "label": "Guinea-Bissau",
+   "name": "GW",
+   "stationcount": 1
+  },
+  {
+   "label": "Guyana",
+   "name": "GY",
+   "stationcount": 15
+  },
+  {
+   "label": "Hong Kong",
+   "name": "HK",
+   "stationcount": 69
+  },
+  {
+   "label": "Honduras",
+   "name": "HN",
+   "stationcount": 140
+  },
+  {
+   "label": "Croatia",
+   "name": "HR",
+   "stationcount": 302
+  },
+  {
+   "label": "Haiti",
+   "name": "HT",
+   "stationcount": 57
+  },
+  {
+   "label": "Hungary",
+   "name": "HU",
+   "stationcount": 379
+  },
+  {
+   "label": "Indonesia",
+   "name": "ID",
+   "stationcount": 662
+  },
+  {
+   "label": "Ireland",
+   "name": "IE",
+   "stationcount": 240
+  },
+  {
+   "label": "Israel",
+   "name": "IL",
+   "stationcount": 171
+  },
+  {
+   "label": "Isle of Man",
+   "name": "IM",
+   "stationcount": 6
+  },
+  {
+   "label": "India",
+   "name": "IN",
+   "stationcount": 745
+  },
+  {
+   "label": "British Indian Ocean Territory",
+   "name": "IO",
+   "stationcount": 2
+  },
+  {
+   "label": "Iraq",
+   "name": "IQ",
+   "stationcount": 25
+  },
+  {
+   "label": "Islamic Republic of Iran",
+   "name": "IR",
+   "stationcount": 25
+  },
+  {
+   "label": "Iceland",
+   "name": "IS",
+   "stationcount": 41
+  },
+  {
+   "label": "Italy",
+   "name": "IT",
+   "stationcount": 1789
+  },
+  {
+   "label": "Jersey",
+   "name": "JE",
+   "stationcount": 2
+  },
+  {
+   "label": "Jamaica",
+   "name": "JM",
+   "stationcount": 65
+  },
+  {
+   "label": "Jordan",
+   "name": "JO",
+   "stationcount": 29
+  },
+  {
+   "label": "Japan",
+   "name": "JP",
+   "stationcount": 138
+  },
+  {
+   "label": "Kenya",
+   "name": "KE",
+   "stationcount": 143
+  },
+  {
+   "label": "Kyrgyzstan",
+   "name": "KG",
+   "stationcount": 8
+  },
+  {
+   "label": "Cambodia",
+   "name": "KH",
+   "stationcount": 11
+  },
+  {
+   "label": "Kiribati",
+   "name": "KI",
+   "stationcount": 2
+  },
+  {
+   "label": "Comoros",
+   "name": "KM",
+   "stationcount": 7
+  },
+  {
+   "label": "Saint Kitts and Nevis",
+   "name": "KN",
+   "stationcount": 4
+  },
+  {
+   "label": "Democratic People's Republic of Korea",
+   "name": "KP",
+   "stationcount": 10
+  },
+  {
+   "label": "Republic of Korea",
+   "name": "KR",
+   "stationcount": 97
+  },
+  {
+   "label": "Kuwait",
+   "name": "KW",
+   "stationcount": 207
+  },
+  {
+   "label": "Cayman Islands",
+   "name": "KY",
+   "stationcount": 11
+  },
+  {
+   "label": "Kazakhstan",
+   "name": "KZ",
+   "stationcount": 52
+  },
+  {
+   "label": "Lao People's Democratic Republic",
+   "name": "LA",
+   "stationcount": 3
+  },
+  {
+   "label": "Lebanon",
+   "name": "LB",
+   "stationcount": 125
+  },
+  {
+   "label": "Saint Lucia",
+   "name": "LC",
+   "stationcount": 12
+  }
+ ]
+}

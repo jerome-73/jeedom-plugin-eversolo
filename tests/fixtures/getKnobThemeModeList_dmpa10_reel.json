@@ -1,0 +1,86 @@
+{
+ "status": 200,
+ "currentIndex": 2,
+ "option": 5,
+ "url": "/SystemSettings/displaySettings/setKnobThemeMode?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "Off",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default01.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "Thème 1",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default05.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 2,
+   "title": "Thème 2",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default06.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 3,
+   "title": "Thème 3",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default07.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 4,
+   "title": "Thème 4",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default10.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 5,
+   "title": "Thème 5",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default13.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 6,
+   "title": "Thème 6",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default11.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 7,
+   "title": "Thème 7",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default12.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 8,
+   "title": "Thème 8",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default03.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 9,
+   "title": "Thème 9",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default04.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 10,
+   "title": "Thème 10",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default02.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 11,
+   "title": "Thème 11",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default08.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 12,
+   "title": "Thème 12",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_knob_default09.png",
+   "itemDescription": ""
+  }
+ ]
+}

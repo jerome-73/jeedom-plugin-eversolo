@@ -1,0 +1,32 @@
+{
+ "status": 200,
+ "dataRadioStation": {
+  "DeletedOnServer": 0,
+  "StationId": "",
+  "bitrate": 128,
+  "changeuuid": "037a3029-5778-4a8e-9df6-e1f888f569ef",
+  "clickcount": 300,
+  "clicktrend": 15,
+  "codec": "MP3",
+  "country": "France",
+  "countrycode": "FR",
+  "createTime": 0,
+  "custom": false,
+  "customSortOrder": 0,
+  "favicon": "https://www.jazzradio.fr/apple-touch-icon-120x120.png",
+  "favor": true,
+  "favorCustomSortOrder": 1797201087652,
+  "favorTime": 1797201087652,
+  "homepage": "http://www.jazzradio.fr/radio/webradio/13/soul",
+  "id": 1,
+  "language": "french",
+  "lastcheckok": 1,
+  "name": "Jazz Radio Soul",
+  "refreshretrycount": 0,
+  "state": "",
+  "stationuuid": "96135b8e-0601-11e8-ae97-52543be04c81",
+  "tags": "soul",
+  "url": "***",
+  "votes": 5840
+ }
+}

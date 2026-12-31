@@ -1,0 +1,19 @@
+{
+ "qobuz": [
+  {"title": "Playlist Essai del mar - Streaming Hi-Res - Qobuz", "url": "https://www.qobuz.com/es-es/playlists/essai-del-mar/2100001", "content": "x", "score": 0.9},
+  {"title": "Playlist Essai au piano : soirée calme - Streaming Hi-Res - Qobuz", "url": "https://www.qobuz.com/fr-fr/playlists/essai-au-piano-soiree-calme/2100002", "content": "x", "score": 0.9},
+  {"title": "Playlist Piano rehearsal - Hi-Res Streaming - Qobuz", "url": "https://www.qobuz.com/us-en/playlists/piano-rehearsal/2100002", "content": "x", "score": 0.8},
+  {"title": "Les heures claires - Collectif Lagune - Qobuz", "url": "https://www.qobuz.com/fr-fr/album/les-heures-claires-collectif-lagune/xk3tk5ab12cd", "content": "x", "score": 0.8},
+  {"title": "Playlists", "url": "https://www.qobuz.com/fr-fr/playlists", "content": "x", "score": 0.7},
+  {"title": "", "url": "https://open.qobuz.com/playlist/2100003", "content": "x", "score": 0.7},
+  {"title": "Playlist Essai refusé - Streaming Hi-Res - Qobuz", "url": "https://www.qobuz.com/be-fr/playlists/essai-refuse/2100404", "content": "x", "score": 0.6}
+ ],
+ "applemusic": [
+  {"title": "‎Prova generale - Playlist - Apple Music", "url": "https://music.apple.com/it/playlist/prova-generale/pl.0a1b2c3d4e5f60718293a4b5c6d7e8f9", "content": "x", "score": 0.9},
+  {"title": "‎Essai de soirée 🎷 par Marée Haute – Apple Music", "url": "https://music.apple.com/fr/playlist/essai-de-soir%C3%A9e/pl.u-EssaiAbc123", "content": "x", "score": 0.9},
+  {"title": "‎Essais au bord de l’eau – Liste de lecture – Apple Music", "url": "https://music.apple.com/fr/playlist/essais-au-bord-de-leau/pl.1a1b2c3d4e5f60718293a4b5c6d7e8f9?l=fr", "content": "x", "score": 0.8},
+  {"title": "‎Un essai par jour - Apple Music", "url": "https://music.apple.com/fr/playlist/un-essai-par-jour/pl.2a1b2c3d4e5f60718293a4b5c6d7e8f9", "content": "x", "score": 0.8},
+  {"title": "‎Les heures claires – Album par Collectif Lagune – Apple Music", "url": "https://music.apple.com/fr/album/les-heures-claires/1000", "content": "x", "score": 0.7},
+  {"title": "https://music.apple.com/fr/playlist/essai-sans-titre/pl.3a1b2c3d4e5f60718293a4b5c6d7e8f9", "url": "https://music.apple.com/fr/playlist/essai-sans-titre/pl.3a1b2c3d4e5f60718293a4b5c6d7e8f9", "content": "x", "score": 0.6}
+ ]
+}

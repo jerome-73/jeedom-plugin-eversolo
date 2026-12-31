@@ -1,0 +1,17 @@
+{
+ "status": 200,
+ "currentIndex": 0,
+ "url": "/SystemSettings/audioSettings/setARCOutput?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "ARC",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "EARC",
+   "itemDescription": ""
+  }
+ ]
+}

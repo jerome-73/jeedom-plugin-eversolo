@@ -1,0 +1,114 @@
+{
+ "response": {
+  "categories": [
+   {
+    "category_id": 50,
+    "name": "News & Information",
+    "permalink": "news-&-information",
+    "level": 1
+   },
+   {
+    "category_id": 58,
+    "name": "Current Events",
+    "permalink": "current-events",
+    "level": 2
+   },
+   {
+    "category_id": 1,
+    "name": "Arts",
+    "permalink": "arts",
+    "level": 1
+   },
+   {
+    "category_id": 2,
+    "name": "Business",
+    "permalink": "business",
+    "level": 1
+   },
+   {
+    "category_id": 3,
+    "name": "Comedy",
+    "permalink": "comedy",
+    "level": 1
+   },
+   {
+    "category_id": 4,
+    "name": "Education",
+    "permalink": "education",
+    "level": 1
+   },
+   {
+    "category_id": 5,
+    "name": "Health & Fitness",
+    "permalink": "health-&-fitness",
+    "level": 1
+   },
+   {
+    "category_id": 6,
+    "name": "History",
+    "permalink": "history",
+    "level": 1
+   },
+   {
+    "category_id": 7,
+    "name": "Kids & Family",
+    "permalink": "kids-&-family",
+    "level": 1
+   },
+   {
+    "category_id": 8,
+    "name": "Music",
+    "permalink": "music",
+    "level": 1
+   },
+   {
+    "category_id": 9,
+    "name": "Religion & Spirituality",
+    "permalink": "religion-&-spirituality",
+    "level": 1
+   },
+   {
+    "category_id": 10,
+    "name": "Science",
+    "permalink": "science",
+    "level": 1
+   },
+   {
+    "category_id": 11,
+    "name": "Society & Culture",
+    "permalink": "society-&-culture",
+    "level": 1
+   },
+   {
+    "category_id": 12,
+    "name": "Sports",
+    "permalink": "sports",
+    "level": 1
+   },
+   {
+    "category_id": 13,
+    "name": "Technology",
+    "permalink": "technology",
+    "level": 1
+   },
+   {
+    "category_id": 14,
+    "name": "True Crime",
+    "permalink": "true-crime",
+    "level": 1
+   },
+   {
+    "category_id": 15,
+    "name": "TV & Film",
+    "permalink": "tv-&-film",
+    "level": 1
+   },
+   {
+    "category_id": 16,
+    "name": "Zoologie Expérimentale",
+    "permalink": "zoologie-expérimentale",
+    "level": 1
+   }
+  ]
+ }
+}

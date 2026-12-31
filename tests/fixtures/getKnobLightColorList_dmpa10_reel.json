@@ -1,0 +1,121 @@
+{
+ "status": 200,
+ "currentIndex": 8,
+ "option": 1,
+ "url": "/SystemSettings/displaySettings/setKnobLightColor?index=",
+ "customColorEnabled": true,
+ "data": [
+  {
+   "index": 0,
+   "displayColor": "#FFAAF4,#9196FF",
+   "title": "Près de la lune",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "displayColor": "#90FFC2,#DEF2AE",
+   "title": "Vert céladon",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 2,
+   "displayColor": "#BD9FE6,#8ACADC",
+   "title": "Ciel rosé",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 3,
+   "displayColor": "#FFD6FF,#00D8FF",
+   "title": "Aube et crépuscule",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 4,
+   "displayColor": "#E9C498,#E69D86",
+   "title": "Or champagne",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 5,
+   "displayColor": "#C8E6FF,#D2C05B",
+   "title": "Feuilles d'automne",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 6,
+   "displayColor": "#FFD2FA,#1DD032",
+   "title": "Planète de la vie",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 7,
+   "displayColor": "#FF89F8,#EE7328",
+   "title": "Passion",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 8,
+   "displayColor": "#ffffff",
+   "title": "Ivoire",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 9,
+   "displayColor": "#EF8307",
+   "title": "Or brillant",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 10,
+   "displayColor": "#00ffff",
+   "title": "Bleu glacier",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 11,
+   "displayColor": "#FF1A85",
+   "title": "Rouge",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 12,
+   "displayColor": "#00ff32",
+   "title": "Vert nuit",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 13,
+   "displayColor": "#c486e6",
+   "title": "Lavande",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 14,
+   "displayColor": "#ff9600",
+   "title": "Orange vif",
+   "isCustom": false,
+   "itemDescription": ""
+  },
+  {
+   "index": 15,
+   "displayColor": "#e36d57",
+   "title": "Rouge vermillon",
+   "isCustom": false,
+   "itemDescription": ""
+  }
+ ]
+}

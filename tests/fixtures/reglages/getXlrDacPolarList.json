@@ -1,0 +1,21 @@
+{
+ "status": 200,
+ "currentIndex": 0,
+ "option": 5,
+ "isShowTitle": true,
+ "url": "/SystemSettings/audioSettings/xlrOutputOption/setXlrDacPolarList?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "Normale",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_xlr_phone_hot.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "Inversée",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_xlr_phone_cold.png",
+   "itemDescription": ""
+  }
+ ]
+}

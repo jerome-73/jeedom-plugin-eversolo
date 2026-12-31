@@ -1,0 +1,26 @@
+{
+ "status": 200,
+ "items": [
+  {
+   "title": "Luminosité de l'écran",
+   "icon": "",
+   "option": 6,
+   "tag": "SettingsItemTagKnobScreenBrightness",
+   "url": "/SystemSettings/displaySettings/setKnobScreenBrightness?index=",
+   "selectTitle": "100%",
+   "currentValue": 60,
+   "maxValue": 60,
+   "minValue": 0
+  },
+  {
+   "title": "Mode thème",
+   "icon": "",
+   "option": 5,
+   "tag": "SettingsItemTagKnobThemeMode",
+   "url": "/SystemSettings/displaySettings/getKnobThemeModeList",
+   "itemDescription": "",
+   "selectTitle": "Thème 2",
+   "isLastList": true
+  }
+ ]
+}

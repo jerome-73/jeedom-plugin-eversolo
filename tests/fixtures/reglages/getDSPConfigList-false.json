@@ -1,0 +1,1270 @@
+{
+ "status": "200",
+ "limit": 50,
+ "offset": 0,
+ "isHasDrcNew": true,
+ "isHasFir": true,
+ "isHasLoudness": true,
+ "dspConfig": [
+  {
+   "attackTime": 1,
+   "attackTimeRight": 1,
+   "audioThresholdRatios": [
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    }
+   ],
+   "audioThresholdRatiosRight": [
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    }
+   ],
+   "audioTunningEQList": [
+    {
+     "bw": 31,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 63,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 125,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 250,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 500,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 1000,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 2000,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 4000,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 8000,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 16000,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "audioTunningEQListRight": [
+    {
+     "bw": 31,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 63,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 125,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 250,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 500,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 1000,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 2000,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 4000,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 8000,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 16000,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "balance": 0,
+   "biasGain": 0,
+   "biasGainRight": 0,
+   "createTime": 0,
+   "enableCompress": false,
+   "enableCompressRight": false,
+   "enableEQ": true,
+   "enableEQRight": false,
+   "enableFir": false,
+   "enableGeq": true,
+   "enableGeqRight": false,
+   "enableHpf": false,
+   "enableHpfRight": false,
+   "enableLHPF": false,
+   "enableLHPFRight": false,
+   "enableLeftFir": false,
+   "enableLoudness": false,
+   "enableLoudnessRight": false,
+   "enableLpf": false,
+   "enableLpfRight": false,
+   "enablePeqFir": false,
+   "enablePeqLeftFir": false,
+   "enablePeqRightFir": false,
+   "enableRightFir": false,
+   "eqGeqGainBeans": [
+    {
+     "freq": 25,
+     "gain": 5.1
+    },
+    {
+     "freq": 40,
+     "gain": 9.5
+    },
+    {
+     "freq": 63,
+     "gain": 7.5
+    },
+    {
+     "freq": 100,
+     "gain": 4.9
+    },
+    {
+     "freq": 160,
+     "gain": 6.8
+    },
+    {
+     "freq": 250,
+     "gain": 10
+    },
+    {
+     "freq": 400,
+     "gain": 12.3
+    },
+    {
+     "freq": 630,
+     "gain": 15.5
+    },
+    {
+     "freq": 1000,
+     "gain": 13.8
+    },
+    {
+     "freq": 1600,
+     "gain": 10.9
+    },
+    {
+     "freq": 2500,
+     "gain": 10
+    },
+    {
+     "freq": 4000,
+     "gain": 9.6
+    },
+    {
+     "freq": 6300,
+     "gain": 11.9
+    },
+    {
+     "freq": 10000,
+     "gain": 14.4
+    },
+    {
+     "freq": 16000,
+     "gain": 14.9
+    }
+   ],
+   "eqGeqGainBeansRight": [
+    {
+     "freq": 25,
+     "gain": 0
+    },
+    {
+     "freq": 40,
+     "gain": 0
+    },
+    {
+     "freq": 63,
+     "gain": 0
+    },
+    {
+     "freq": 100,
+     "gain": 0
+    },
+    {
+     "freq": 160,
+     "gain": 0
+    },
+    {
+     "freq": 250,
+     "gain": 0
+    },
+    {
+     "freq": 400,
+     "gain": 0
+    },
+    {
+     "freq": 630,
+     "gain": 0
+    },
+    {
+     "freq": 1000,
+     "gain": 0
+    },
+    {
+     "freq": 1600,
+     "gain": 0
+    },
+    {
+     "freq": 2500,
+     "gain": 0
+    },
+    {
+     "freq": 4000,
+     "gain": 0
+    },
+    {
+     "freq": 6300,
+     "gain": 0
+    },
+    {
+     "freq": 10000,
+     "gain": 0
+    },
+    {
+     "freq": 16000,
+     "gain": 0
+    }
+   ],
+   "eqPresetType": 0,
+   "eqPresetTypeRight": 0,
+   "eqType": 0,
+   "highFrequency": 100,
+   "highFrequencyRight": 100,
+   "id": 2,
+   "isDSP": false,
+   "isHasDrcNew": true,
+   "isHasFir": true,
+   "isHasLoudness": true,
+   "isOEMSTARK": false,
+   "leftDelay": 300,
+   "loudness": 0,
+   "loudnessRight": 0,
+   "lowFrequency": 5000,
+   "lowFrequencyRight": 5000,
+   "name": "Config 1",
+   "order": 0,
+   "orderRight": 0,
+   "peqFirList": [
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "peqFirListRight": [
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "peqPresetType": 0,
+   "peqPresetTypeRight": 0,
+   "releaseTime": 1,
+   "releaseTimeRight": 1,
+   "rightDelay": 300,
+   "settingType": 0,
+   "type": 0,
+   "unit": 0
+  },
+  {
+   "attackTime": 1,
+   "attackTimeRight": 1,
+   "audioThresholdRatios": [
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    }
+   ],
+   "audioThresholdRatiosRight": [
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    },
+    {
+     "ratio": 1,
+     "threshold": 0
+    }
+   ],
+   "audioTunningEQList": [
+    {
+     "bw": 31,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 63,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 125,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 250,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 500,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 1000,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 2000,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 4000,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 8000,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 16000,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "audioTunningEQListRight": [
+    {
+     "bw": 31,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 63,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 125,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 250,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 500,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 1000,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 2000,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 4000,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 8000,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 16000,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "balance": 0,
+   "biasGain": 0,
+   "biasGainRight": 0,
+   "createTime": 1754832886034,
+   "enableCompress": false,
+   "enableCompressRight": false,
+   "enableEQ": false,
+   "enableEQRight": false,
+   "enableFir": false,
+   "enableGeq": true,
+   "enableGeqRight": false,
+   "enableHpf": false,
+   "enableHpfRight": false,
+   "enableLHPF": false,
+   "enableLHPFRight": false,
+   "enableLeftFir": false,
+   "enableLoudness": false,
+   "enableLoudnessRight": false,
+   "enableLpf": false,
+   "enableLpfRight": false,
+   "enablePeqFir": false,
+   "enablePeqLeftFir": false,
+   "enablePeqRightFir": false,
+   "enableRightFir": false,
+   "eqGeqGainBeans": [
+    {
+     "freq": 25,
+     "gain": 0
+    },
+    {
+     "freq": 40,
+     "gain": 0
+    },
+    {
+     "freq": 63,
+     "gain": 0
+    },
+    {
+     "freq": 100,
+     "gain": 0
+    },
+    {
+     "freq": 160,
+     "gain": -0.7
+    },
+    {
+     "freq": 250,
+     "gain": 0
+    },
+    {
+     "freq": 400,
+     "gain": 0
+    },
+    {
+     "freq": 630,
+     "gain": 0
+    },
+    {
+     "freq": 1000,
+     "gain": 0
+    },
+    {
+     "freq": 1600,
+     "gain": 0
+    },
+    {
+     "freq": 2500,
+     "gain": 0
+    },
+    {
+     "freq": 4000,
+     "gain": 0
+    },
+    {
+     "freq": 6300,
+     "gain": 0
+    },
+    {
+     "freq": 10000,
+     "gain": 0
+    },
+    {
+     "freq": 16000,
+     "gain": 0
+    }
+   ],
+   "eqGeqGainBeansRight": [
+    {
+     "freq": 25,
+     "gain": 0
+    },
+    {
+     "freq": 40,
+     "gain": 0
+    },
+    {
+     "freq": 63,
+     "gain": 0
+    },
+    {
+     "freq": 100,
+     "gain": 0
+    },
+    {
+     "freq": 160,
+     "gain": 0
+    },
+    {
+     "freq": 250,
+     "gain": 0
+    },
+    {
+     "freq": 400,
+     "gain": 0
+    },
+    {
+     "freq": 630,
+     "gain": 0
+    },
+    {
+     "freq": 1000,
+     "gain": 0
+    },
+    {
+     "freq": 1600,
+     "gain": 0
+    },
+    {
+     "freq": 2500,
+     "gain": 0
+    },
+    {
+     "freq": 4000,
+     "gain": 0
+    },
+    {
+     "freq": 6300,
+     "gain": 0
+    },
+    {
+     "freq": 10000,
+     "gain": 0
+    },
+    {
+     "freq": 16000,
+     "gain": 0
+    }
+   ],
+   "eqPresetType": 0,
+   "eqPresetTypeRight": 0,
+   "eqType": 0,
+   "highFrequency": 100,
+   "highFrequencyRight": 100,
+   "id": 4,
+   "isDSP": false,
+   "isHasDrcNew": true,
+   "isHasFir": true,
+   "isHasLoudness": true,
+   "isOEMSTARK": false,
+   "leftDelay": 300,
+   "loudness": 0,
+   "loudnessRight": 0,
+   "lowFrequency": 5000,
+   "lowFrequencyRight": 5000,
+   "name": "config 2",
+   "order": 0,
+   "orderRight": 0,
+   "peqFirList": [
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "peqFirListRight": [
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 31.5,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 63,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 125,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 250,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 500,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 1000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 2000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 4000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 8000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    },
+    {
+     "bw": 0,
+     "bypass": false,
+     "fc": 16000,
+     "gain": 0,
+     "q": 1,
+     "type": 6,
+     "volume": -50
+    }
+   ],
+   "peqPresetType": 0,
+   "peqPresetTypeRight": 0,
+   "releaseTime": 1,
+   "releaseTimeRight": 1,
+   "rightDelay": 300,
+   "settingType": 1,
+   "type": 1,
+   "unit": 0
+  }
+ ],
+ "dspRange": {
+  "compress": {
+   "attackMax": 256,
+   "attackMin": 1,
+   "attackRange": 0.01,
+   "attackUnit": "ms",
+   "colors": [
+    "#2380FF",
+    "#00C8E0",
+    "#70D34D",
+    "#E5A417",
+    "#D2275B"
+   ],
+   "rMax": 100,
+   "rMin": 0,
+   "rRange": 0.1,
+   "rUnit": "",
+   "releaseMax": 256,
+   "releaseMin": 1,
+   "releaseRange": 0.01,
+   "releaseUnit": "ms",
+   "tMax": 0,
+   "tMin": -40,
+   "tRange": 0.01,
+   "tUnit": "dB"
+  },
+  "fcMax": 20000,
+  "fcMin": 20,
+  "firFileFilter": [
+   "wav",
+   "bin"
+  ],
+  "gain": {
+   "gainMax": 15,
+   "gainMin": -15,
+   "gainRange": 0.1,
+   "gainUnit": "dB"
+  },
+  "geqBalanceMax": 6,
+  "geqBalanceMin": -6,
+  "geqColors": [
+   "#008AFF",
+   "#58E8CF",
+   "#A2D970",
+   "#DBC00D",
+   "#FF9B26",
+   "#D33939",
+   "#FF3B9C",
+   "#AF48FF",
+   "#5854FF",
+   "#5F97DB"
+  ],
+  "geqGainMax": 20,
+  "geqGainMin": -20,
+  "isSupportCustomFc": true,
+  "lhpf": {
+   "HPFMax": 20000,
+   "HPFMin": 20,
+   "LHPFMax": 20000,
+   "LHPFMin": 20,
+   "LHPFRange": 1,
+   "LHPFUnit": "Hz",
+   "LPFMax": 20000,
+   "LPFMin": 20
+  },
+  "q": {
+   "qMax": 100,
+   "qMin": 0.1,
+   "qRange": 0.01,
+   "qUnit": ""
+  },
+  "volume": {
+   "max": 12,
+   "min": -30,
+   "range": 0.1,
+   "unit": "dB"
+  }
+ }
+}

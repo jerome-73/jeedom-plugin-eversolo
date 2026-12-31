@@ -1,0 +1,1 @@
+{"status": 200, "data": [{"name": "Hors-tension", "tag": "poweroff"}, {"name": "Redémarrer", "tag": "reboot"}, {"name": "Ecran allumé", "tag": "screen"}, {"name": "Arret programmé", "tag": "timeshutdown"}]}

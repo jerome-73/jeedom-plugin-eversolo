@@ -1,0 +1,31 @@
+{
+ "response": {
+  "items": [
+   {
+    "show_id": 300,
+    "title": "Émission de catégorie 0",
+    "site_url": "https://www.spreaker.com/show/300",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x300.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 301,
+    "title": "Émission de catégorie 1",
+    "site_url": "https://www.spreaker.com/show/301",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x301.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   },
+   {
+    "show_id": 302,
+    "title": "Émission de catégorie 2",
+    "site_url": "https://www.spreaker.com/show/302",
+    "image_url": "https://d3wo5wojvuv7l.cloudfront.net/t_square_limited_160/images.spreaker.com/original/x302.jpg",
+    "image_original_url": null,
+    "author_id": 9
+   }
+  ],
+  "next_url": "https://api.spreaker.com/v2/explore/categories/1/items?last_id=302&limit=20"
+ }
+}

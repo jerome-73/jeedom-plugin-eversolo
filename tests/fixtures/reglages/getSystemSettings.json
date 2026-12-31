@@ -1,0 +1,400 @@
+{
+ "status": 200,
+ "settings": [
+  {
+   "title": "Audio",
+   "tag": "audio",
+   "items": [
+    {
+     "title": "Entrée et Sortie",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_cd.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_cd_light.png",
+     "option": 4,
+     "tag": "theme_input_settings",
+     "url": "",
+     "selectTitle": ""
+    },
+    {
+     "title": "Sortie XLR/RCA",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_xlr_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_xlr_xxxhdpi_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagXLROutput",
+     "url": "/SystemSettings/audioSettings/getXlrOutputOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Entrée analogique",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_analog.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_analog_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagAnalogInput",
+     "url": "/SystemSettings/audioSettings/getAnalogInputOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Caisson de basses",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_sub.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_sub_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagSubOutput",
+     "url": "/SystemSettings/audioSettings/getSubOutputOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Sortie SPDIF",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_coaxial_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_coaxial_xxxhdpi_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagSpdifOutput",
+     "url": "/SystemSettings/audioSettings/getSpdifOutputOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Sortie USB DAC",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_usbdac_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_usbdac_xxxhdpi_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagUsbDacOutput",
+     "url": "/SystemSettings/audioSettings/getUsbDacOutputOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Mode ARC",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_hdmi_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_hdmi_xxxhdpi_light.png",
+     "option": 1,
+     "tag": "SettingsItemTagARCOutput",
+     "url": "/SystemSettings/audioSettings/getARCOutputList",
+     "selectTitle": "ARC",
+     "itemDescription": ""
+    }
+   ]
+  },
+  {
+   "title": "Lecture",
+   "tag": "play",
+   "items": [
+    {
+     "title": "ReplayGain source mode",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_gain.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_gain_light.png",
+     "option": 1,
+     "tag": "SettingsItemTagReplaygain",
+     "url": "/SystemSettings/playSettings/getReplaygainList",
+     "selectTitle": "Off",
+     "itemDescription": "Effective only when the playback source is the internal player. It supports local non-DSD tracks and partially supports integrated music services with Replay GAIN."
+    },
+    {
+     "title": "Lecture automatique du CD",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_cd.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_cd_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagCDAutoPlay",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setCDAutoPlay?switch=",
+     "switchStatus": false,
+     "itemDescription": "Lorsque le CD est détecté, il est lu automatiquement."
+    },
+    {
+     "title": "Gapless playback",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_analog_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_analog_xxxhdpi_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagGallessnewPlay",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setGallessnewPlay?switch=",
+     "switchStatus": true,
+     "itemDescription": "Eliminates time gaps between track transitions for a smooth and continuous music playback experience."
+    },
+    {
+     "title": "Réinitialisation de la lecture avec le bouton Précédent",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_previous.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_previous_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagSeekZeroPlay",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setSeekZeroPlay?switch=",
+     "switchStatus": false,
+     "itemDescription": "Après 5 secondes de lecture du morceau en cours, cliquez sur le bouton lecture précédent pour réinitialiser le morceau"
+    },
+    {
+     "title": "Changer automatiquement la source d'entrée",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_analog.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_analog_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagAutoChangeSource",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setAutoChangeSource?switch=",
+     "switchStatus": false,
+     "itemDescription": "Basculez automatiquement vers la source d'entrée correspondante (prend uniquement en charge le lecteur interne et l'entrée ARC); le lecteur interne comprend un service de musique intégré et Connect"
+    },
+    {
+     "title": "Saut d'un album",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=settings_play_album_skip.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=settings_play_album_skip_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagAlbumSkipPlay",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setAlbumSkipPlay?switch=",
+     "switchStatus": false,
+     "itemDescription": "Lorsque la lecture est en mode séquentiel, lorsque la dernière chanson de l'album est lue, elle passe a la suivante. S’applique uniquement �  la bibliothèque musicale locale."
+    },
+    {
+     "title": "Lecture avec saut de dossier",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=settings_play_file_skip.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=settings_play_file_skip_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagFolderSkipPlay",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setFolderSkipPlay?switch=",
+     "switchStatus": false,
+     "itemDescription": "Lorsque la lecture est en mode séquentiel, la lecture de la dernière chanson du dossier passe �  la suivante"
+    },
+    {
+     "title": "Passer �  la playlist suivante de l’appareil",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_skip.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_skip_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagPlaylistSkipPlay",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setPlaylistSkipPlay?switch=",
+     "switchStatus": false,
+     "itemDescription": "Activez cette option pour lire automatiquement la playlist suivante de l’appareil après la dernière chanson de la playlist actuelle en mode de lecture séquentielle."
+    },
+    {
+     "title": "Aller �  l'écran de lecture au démarrage",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_details_play.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_details_play_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagPlayOpenDetail",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setPlayOpenDetail?switch=",
+     "switchStatus": true,
+     "itemDescription": "Lors de la lecture depuis la liste des pistes, passer �  l'écran de lecture"
+    },
+    {
+     "title": "Comportement de lecture automatique au démarrage",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_playlist.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_playlist_light.png",
+     "option": 1,
+     "tag": "SettingsItemTagBootPlayMode",
+     "url": "/SystemSettings/playSettings/getAudioBootUpAutoPlayModeList",
+     "selectTitle": "Aucun",
+     "itemDescription": ""
+    },
+    {
+     "title": "Ouvrir automatiquement l'écran de lecture au démarrage",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_details.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_play_icon_details_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagAutoOpenDetail",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setAutoOpenDetail?switch=",
+     "switchStatus": true,
+     "itemDescription": "Efficace uniquement avec le lecteur intégré et si la file d'attente contient des pistes"
+    },
+    {
+     "title": "Ouvrir automatiquement l’interface du vu-mètre au démarrage",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_vu_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_vu_xxxhdpi_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagAutoOpenVuTable",
+     "isShowTips": false,
+     "contentTips": "",
+     "url": "/SystemSettings/playSettings/setAutoOpenVuTable?switch=",
+     "switchStatus": false,
+     "itemDescription": "Efficace uniquement avec le lecteur intégré et si la file d'attente contient des pistes"
+    },
+    {
+     "title": "Moteur audio Eversolo �  taux d'échantillonnage original",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_eos_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_audio_icon_eos_xxxhdpi_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagEOSEngine",
+     "isShowTips": true,
+     "contentTips": "Moteur audio Eversolo �  taux d'échantillonnage original, aussi connu comme moteur EOS, est le moteur audio créé indépendamment par Eversolo. Il permet la fréquence d'échantillonnage globale du système, la sortie directe, les données en point-flottant provenant d'applications tierces, le traitement audio DSD et PCM et la lecture sans interruption des fichiers musicaux locaux. Une expérience musicale transparente et de haute fidélité est proposée. Essayez de désactiver ce moteur si vous rencontrez des anomalies sonores dues �  des applications tierces.",
+     "url": "/SystemSettings/playSettings/setEOSEngine?switch=",
+     "switchStatus": true,
+     "isLastList": true,
+     "itemDescription": "Sortie de la fréquence d'échantillonnage brute du système"
+    }
+   ]
+  },
+  {
+   "title": "Affichage",
+   "tag": "display",
+   "items": [
+    {
+     "title": "Paramètres des boutons",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_display_icon_knob.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_display_icon_knob_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagKnobSetting",
+     "url": "/SystemSettings/displaySettings/getKnobSettingOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Luminosité de l'écran",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pmld_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pmld_xxxhdpi_light.png",
+     "option": 6,
+     "tag": "SettingsItemTagScreenBrightness",
+     "url": "/SystemSettings/displaySettings/setScreenBrightness?index=",
+     "selectTitle": "60%",
+     "currentValue": 70,
+     "maxValue": 115,
+     "minValue": 0
+    },
+    {
+     "title": "Economiseur d'écran",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pb_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pb_xxxhdpi_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagScreensaver",
+     "url": "/SystemSettings/displaySettings/getScreensaverSettingList",
+     "selectTitle": "",
+     "itemDescription": ""
+    },
+    {
+     "title": "VUmètre",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_vu_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_vu_xxxhdpi_light.png",
+     "option": 5,
+     "tag": "SettingsItemTagVUMode",
+     "url": "/SystemSettings/displaySettings/getVUModeList",
+     "selectTitle": "VUmètre 19",
+     "isLastList": true,
+     "itemDescription": ""
+    },
+    {
+     "title": "Choix de Thème",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_layout_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_layout_xxxhdpi_light.png",
+     "option": 5,
+     "tag": "SettingsItemTagPlayMode",
+     "url": "/SystemSettings/displaySettings/getPlayModeList",
+     "selectTitle": "Thème 3",
+     "isLastList": true,
+     "itemDescription": ""
+    },
+    {
+     "title": "Afficher le cache des détails de lecture",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pinpubg_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pinpubg_xxxhdpi_light.png",
+     "option": 0,
+     "tag": "SettingsItemTagShowSpBg",
+     "isSwitchOpenHint": false,
+     "contentTips": "",
+     "url": "/SystemSettings/displaySettings/setShowSpBg?switch=",
+     "switchStatus": true,
+     "itemDescription": ""
+    },
+    {
+     "title": "Mode Spectre",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pinpu_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_screen_icon_pinpu_xxxhdpi_light.png",
+     "option": 5,
+     "tag": "SettingsItemTagSpPlayMode",
+     "url": "/SystemSettings/displaySettings/getSpPlayModeList",
+     "selectTitle": "Spectre 3",
+     "isLastList": true,
+     "itemDescription": ""
+    }
+   ]
+  },
+  {
+   "title": "Général",
+   "tag": "general",
+   "items": [
+    {
+     "title": "Langage",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_language_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_language_xxxhdpi_light.png",
+     "option": 1,
+     "tag": "SettingsItemTagLanguage",
+     "url": "/SystemSettings/geneicSettings/getLanguageList",
+     "selectTitle": "Français (France)",
+     "itemDescription": ""
+    },
+    {
+     "title": "Méthode d'entrée",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_srf_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_srf_xxxhdpi_light.png",
+     "option": 1,
+     "tag": "SettingsItemTagKeyboard",
+     "url": "/SystemSettings/geneicSettings/getKeyboardList",
+     "selectTitle": "Clavier Android (AOSP)",
+     "itemDescription": ""
+    },
+    {
+     "title": "Port USB-OTG",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_usbotg_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_usbotg_xxxhdpi_light.png",
+     "option": 1,
+     "tag": "SettingsItemTagUsbotg",
+     "url": "/SystemSettings/geneicSettings/getUsbotgList",
+     "selectTitle": "Dispositif de stockage externe",
+     "itemDescription": ""
+    },
+    {
+     "title": "Mode d'Alimentation",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_dyms_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_dyms_xxxhdpi_light.png",
+     "option": 1,
+     "tag": "SettingsItemPowerMode",
+     "url": "/SystemSettings/geneicSettings/getPowerModeList",
+     "selectTitle": "Mise en veille après mise sous tension",
+     "itemDescription": ""
+    },
+    {
+     "title": "Touche Marche/Arrêt",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_general_icon_power.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_general_icon_power_light.png",
+     "option": 1,
+     "tag": "SettingsItemPowerMode",
+     "url": "/SystemSettings/geneicSettings/getPowerKeyModeList",
+     "selectTitle": "Menu Éteindre",
+     "itemDescription": ""
+    },
+    {
+     "title": "Heure",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_time.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_time_light.png",
+     "option": 3,
+     "tag": "SettingsItemTagDataTime",
+     "url": "/SystemSettings/geneicSettings/getDataTimeOption",
+     "selectTitle": ""
+    },
+    {
+     "title": "Réinitialisation usine",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_hfcc_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_hfcc_xxxhdpi_light.png",
+     "option": 4,
+     "tag": "SettingsItemTagResetFactory",
+     "url": "/SystemSettings/geneicSettings/factoryReset",
+     "selectTitle": ""
+    },
+    {
+     "title": "A propos",
+     "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_about_xxxhdpi.png",
+     "lightIcon": "/SystemSettings/getItemSettingIcon?iconName=setting_tongyong_icon_about_xxxhdpi_light.png",
+     "option": 4,
+     "tag": "SettingsItemTagAbout",
+     "url": "/ControlCenter/getModel",
+     "selectTitle": "",
+     "isLastList": true
+    }
+   ]
+  }
+ ]
+}

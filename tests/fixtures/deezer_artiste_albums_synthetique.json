@@ -1,0 +1,29 @@
+{
+ "data": [
+  {
+   "id": 502,
+   "title": "Premier jour",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "record_type": "ep",
+   "release_date": "2019-05-03",
+   "type": "album"
+  },
+  {
+   "id": 4305070002,
+   "title": "Les heures claires",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "record_type": "album",
+   "release_date": "2024-02-09",
+   "type": "album"
+  },
+  {
+   "id": 503,
+   "title": "Sans date",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "record_type": "single",
+   "release_date": "0000-00-00",
+   "type": "album"
+  }
+ ],
+ "total": 3
+}

@@ -1,0 +1,27 @@
+{
+ "status": 200,
+ "currentIndex": 2,
+ "option": 5,
+ "isShowTitle": true,
+ "url": "/SystemSettings/displaySettings/setPlayModeList?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "Thème 1",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_theme_mode_08.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "Thème 2",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_theme_mode_09.png",
+   "itemDescription": ""
+  },
+  {
+   "index": 2,
+   "title": "Thème 3",
+   "icon": "/SystemSettings/getItemSettingIcon?iconName=setting_theme_mode_07.png",
+   "itemDescription": ""
+  }
+ ]
+}

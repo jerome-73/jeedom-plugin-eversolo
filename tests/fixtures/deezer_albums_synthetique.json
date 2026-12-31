@@ -1,0 +1,395 @@
+{
+ "data": [
+  {
+   "id": 4305070002,
+   "title": "Les heures claires",
+   "link": "https://exemple.invalid/4305070002",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 2,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 500,
+   "title": "Marée basse",
+   "link": "https://exemple.invalid/500",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 9,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 91,
+    "name": "Marée Haute",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 501,
+   "title": "Une très longue compilation enregistrée en public avec un titre qui ne tient pas sur une ligne de téléphone & \"co\"",
+   "link": "https://exemple.invalid/501",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 31,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 601,
+   "title": "Album 1",
+   "link": "https://exemple.invalid/601",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 11,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 602,
+   "title": "Album 2",
+   "link": "https://exemple.invalid/602",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 12,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 603,
+   "title": "Album 3",
+   "link": "https://exemple.invalid/603",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 13,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 604,
+   "title": "Album 4",
+   "link": "https://exemple.invalid/604",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 14,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 605,
+   "title": "Album 5",
+   "link": "https://exemple.invalid/605",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 15,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 606,
+   "title": "Album 6",
+   "link": "https://exemple.invalid/606",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 16,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 607,
+   "title": "Album 7",
+   "link": "https://exemple.invalid/607",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 17,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 608,
+   "title": "Album 8",
+   "link": "https://exemple.invalid/608",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 18,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 609,
+   "title": "Album 9",
+   "link": "https://exemple.invalid/609",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 19,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 610,
+   "title": "Album 10",
+   "link": "https://exemple.invalid/610",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 20,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 611,
+   "title": "Album 11",
+   "link": "https://exemple.invalid/611",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 21,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 612,
+   "title": "Album 12",
+   "link": "https://exemple.invalid/612",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 22,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 613,
+   "title": "Album 13",
+   "link": "https://exemple.invalid/613",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 23,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 614,
+   "title": "Album 14",
+   "link": "https://exemple.invalid/614",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 24,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 615,
+   "title": "Album 15",
+   "link": "https://exemple.invalid/615",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 25,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 616,
+   "title": "Album 16",
+   "link": "https://exemple.invalid/616",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 26,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 617,
+   "title": "Album 17",
+   "link": "https://exemple.invalid/617",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 27,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 618,
+   "title": "Album 18",
+   "link": "https://exemple.invalid/618",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 28,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 619,
+   "title": "Album 19",
+   "link": "https://exemple.invalid/619",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 29,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 620,
+   "title": "Album 20",
+   "link": "https://exemple.invalid/620",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 30,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 621,
+   "title": "Album 21",
+   "link": "https://exemple.invalid/621",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 31,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 622,
+   "title": "Album 22",
+   "link": "https://exemple.invalid/622",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 32,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  },
+  {
+   "id": 623,
+   "title": "Album 23",
+   "link": "https://exemple.invalid/623",
+   "cover_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_tracks": 33,
+   "record_type": "album",
+   "explicit_lyrics": false,
+   "artist": {
+    "id": 90,
+    "name": "Collectif Lagune",
+    "type": "artist"
+   },
+   "type": "album"
+  }
+ ],
+ "total": 26
+}

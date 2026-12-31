@@ -1,0 +1,700 @@
+{
+ "playlist": [
+  {
+   "coverUrl": "https://m.media-amazon.com/images/I/liste1.jpg",
+   "favoriteAt": 1766800000000,
+   "favoriteType": "playlist",
+   "fromType": 11,
+   "itemId": "amzn1.pl.1",
+   "navigation": {
+    "detailUrl": "https://jeton-secret.exemple.invalid/amazon/playlist/amzn1.pl.1"
+   },
+   "platformTag": "amazon",
+   "rawJson": {
+    "content": {
+     "collection": {
+      "limit": 20,
+      "offset": 0,
+      "size": 265
+     },
+     "entries": [
+      {
+       "album": {
+        "title": "Album B0LISTE001"
+       },
+       "artist": {
+        "id": [
+         "amazon",
+         "artist",
+         "AB0LISTE001"
+        ],
+        "title": "Aurore Delmas"
+       },
+       "duration": 200,
+       "explicit": false,
+       "id": [
+        "amazon",
+        "track",
+        "B0LISTE001"
+       ],
+       "images": [
+        {
+         "size": "large",
+         "type": "cover",
+         "url": "https://m.media-amazon.com/images/I/essaiB0LISTE001.jpg"
+        }
+       ],
+       "streams": [
+        {
+         "codec": {
+          "bitdepth": 16,
+          "bitrate": 850,
+          "channels": 2,
+          "distribution": "download",
+          "name": "flac",
+          "samplerate": 44100
+         },
+         "quality": "hd",
+         "type": "audio"
+        }
+       ],
+       "title": "Grande Ourse",
+       "url": "https://jeton-secret.exemple.invalid/amazon/track/B0LISTE001/jetonB"
+      },
+      {
+       "album": {
+        "title": "Album B0LISTE002"
+       },
+       "artist": {
+        "id": [
+         "amazon",
+         "artist",
+         "AB0LISTE002"
+        ],
+        "title": "Nina Orsel"
+       },
+       "duration": 200,
+       "explicit": false,
+       "id": [
+        "amazon",
+        "track",
+        "B0LISTE002"
+       ],
+       "images": [
+        {
+         "size": "large",
+         "type": "cover",
+         "url": "https://m.media-amazon.com/images/I/essaiB0LISTE002.jpg"
+        }
+       ],
+       "streams": [
+        {
+         "codec": {
+          "bitdepth": 16,
+          "bitrate": 850,
+          "channels": 2,
+          "distribution": "download",
+          "name": "flac",
+          "samplerate": 44100
+         },
+         "quality": "hd",
+         "type": "audio"
+        }
+       ],
+       "title": "La Digue",
+       "url": "https://jeton-secret.exemple.invalid/amazon/track/B0LISTE002/jetonB"
+      },
+      {
+       "album": {
+        "title": "Album B0LISTE003"
+       },
+       "artist": {
+        "id": [
+         "amazon",
+         "artist",
+         "AB0LISTE003"
+        ],
+        "title": "Kémia"
+       },
+       "duration": 200,
+       "explicit": false,
+       "id": [
+        "amazon",
+        "track",
+        "B0LISTE003"
+       ],
+       "images": [
+        {
+         "size": "large",
+         "type": "cover",
+         "url": "https://m.media-amazon.com/images/I/essaiB0LISTE003.jpg"
+        }
+       ],
+       "streams": [
+        {
+         "codec": {
+          "bitdepth": 16,
+          "bitrate": 850,
+          "channels": 2,
+          "distribution": "download",
+          "name": "flac",
+          "samplerate": 44100
+         },
+         "quality": "hd",
+         "type": "audio"
+        }
+       ],
+       "title": "Tambour",
+       "url": "https://jeton-secret.exemple.invalid/amazon/track/B0LISTE003/jetonB"
+      }
+     ],
+     "pagination": {}
+    },
+    "images": [
+     {
+      "size": "large",
+      "type": "cover",
+      "url": "https://m.media-amazon.com/images/I/liste1.jpg"
+     }
+    ],
+    "title": "Rivages du soir",
+    "url": "https://jeton-secret.exemple.invalid/amazon/playlist/amzn1.pl.1",
+    "id": [
+     "amazon",
+     "playlist",
+     "amzn1.pl.1"
+    ]
+   },
+   "routeType": 1,
+   "title": "Rivages du soir"
+  },
+  {
+   "coverUrl": "https://m.media-amazon.com/images/I/liste2.jpg",
+   "favoriteAt": 1766900000000,
+   "favoriteType": "playlist",
+   "fromType": 11,
+   "itemId": "amzn1.pl.2",
+   "navigation": {
+    "detailUrl": "https://jeton-secret.exemple.invalid/amazon/playlist/amzn1.pl.2"
+   },
+   "platformTag": "amazon",
+   "rawJson": {
+    "content": {
+     "collection": {
+      "limit": 20,
+      "offset": 0,
+      "size": 1
+     },
+     "entries": [
+      {
+       "album": {
+        "title": "Album B0LISTE004"
+       },
+       "artist": {
+        "id": [
+         "amazon",
+         "artist",
+         "AB0LISTE004"
+        ],
+        "title": "Sable Coast"
+       },
+       "duration": 200,
+       "explicit": false,
+       "id": [
+        "amazon",
+        "track",
+        "B0LISTE004"
+       ],
+       "images": [
+        {
+         "size": "large",
+         "type": "cover",
+         "url": "https://m.media-amazon.com/images/I/essaiB0LISTE004.jpg"
+        }
+       ],
+       "streams": [
+        {
+         "codec": {
+          "bitdepth": 16,
+          "bitrate": 850,
+          "channels": 2,
+          "distribution": "download",
+          "name": "flac",
+          "samplerate": 44100
+         },
+         "quality": "hd",
+         "type": "audio"
+        }
+       ],
+       "title": "Undertow",
+       "url": "https://jeton-secret.exemple.invalid/amazon/track/B0LISTE004/jetonB"
+      }
+     ],
+     "pagination": {}
+    },
+    "images": [
+     {
+      "size": "large",
+      "type": "cover",
+      "url": "https://m.media-amazon.com/images/I/liste2.jpg"
+     }
+    ],
+    "title": "Une playlist au nom vraiment très long pour vérifier qu'elle ne pousse rien hors de la fenêtre",
+    "url": "https://jeton-secret.exemple.invalid/amazon/playlist/amzn1.pl.2",
+    "id": [
+     "amazon",
+     "playlist",
+     "amzn1.pl.2"
+    ]
+   },
+   "routeType": 1,
+   "title": "Une playlist au nom vraiment très long pour vérifier qu'elle ne pousse rien hors de la fenêtre"
+  },
+  {
+   "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/essai/300x300bb.jpg",
+   "favoriteAt": 1766700000000,
+   "favoriteType": "playlist",
+   "fromType": 31,
+   "itemId": "pl.essai0001",
+   "navigation": {},
+   "platformTag": "applemusicsdks",
+   "rawJson": {
+    "attributes": {
+     "artwork": {
+      "height": 1080,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/liste.jpg/{w}x{h}cc.jpg",
+      "width": 4320
+     },
+     "curatorName": "Apple Music pour Essai",
+     "name": "Jazz du dimanche",
+     "playParams": {
+      "id": "pl.essai0001",
+      "isLibrary": false,
+      "kind": "playlist",
+      "reporting": false
+     },
+     "playlistType": "personal-mix",
+     "trackCount": 0
+    },
+    "id": "pl.essai0001",
+    "relationships": {
+     "tracks": {
+      "data": [
+       {
+        "attributes": {
+         "albumName": "Marées",
+         "artistName": "Aurore Delmas",
+         "artwork": {
+          "bgColor": "101010",
+          "height": 3000,
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/t1.jpg/{w}x{h}bb.jpg",
+          "width": 3000
+         },
+         "discNumber": 1,
+         "durationInMillis": 200017,
+         "name": "Les Quais",
+         "playParams": {
+          "id": "2001",
+          "isLibrary": false,
+          "kind": "song",
+          "reporting": false
+         },
+         "trackCount": 0,
+         "trackNumber": 1,
+         "url": "https://music.apple.com/fr/album/essai/2001"
+        },
+        "href": "/v1/catalog/fr/songs/2001?l=fr-FR",
+        "id": "2001",
+        "type": "songs"
+       },
+       {
+        "attributes": {
+         "albumName": "Tambours",
+         "artistName": "Kémia",
+         "artwork": {
+          "bgColor": "101010",
+          "height": 3000,
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/t4.jpg/{w}x{h}bb.jpg",
+          "width": 3000
+         },
+         "discNumber": 1,
+         "durationInMillis": 182000,
+         "name": "Brume",
+         "playParams": {
+          "id": "2002",
+          "isLibrary": false,
+          "kind": "song",
+          "reporting": false
+         },
+         "trackCount": 0,
+         "trackNumber": 4,
+         "url": "https://music.apple.com/fr/album/essai/2002"
+        },
+        "href": "/v1/catalog/fr/songs/2002?l=fr-FR",
+        "id": "2002",
+        "type": "songs"
+       },
+       {
+        "attributes": {
+         "albumName": "Vitrail",
+         "artistName": "Nina Orsel",
+         "artwork": {
+          "bgColor": "101010",
+          "height": 3000,
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/t2.jpg/{w}x{h}bb.jpg",
+          "width": 3000
+         },
+         "discNumber": 1,
+         "durationInMillis": 241500,
+         "name": "Contre-jour",
+         "playParams": {
+          "id": "2003",
+          "isLibrary": false,
+          "kind": "song",
+          "reporting": false
+         },
+         "trackCount": 0,
+         "trackNumber": 2,
+         "url": "https://music.apple.com/fr/album/essai/2003"
+        },
+        "href": "/v1/catalog/fr/songs/2003?l=fr-FR",
+        "id": "2003",
+        "type": "songs"
+       }
+      ],
+      "href": "/v1/catalog/fr/playlists/essai/tracks"
+     }
+    },
+    "type": "playlists"
+   },
+   "routeType": 0,
+   "title": "Jazz du dimanche",
+   "subtitle": "Apple Music pour Essai"
+  },
+  {
+   "coverUrl": "https://exemple.invalid/refusee.jpg",
+   "favoriteAt": 1766600000000,
+   "favoriteType": "playlist",
+   "fromType": 0,
+   "itemId": "77",
+   "navigation": {
+    "detailUrl": "https://jeton-secret.exemple.invalid/nouveausdk/playlist/77"
+   },
+   "platformTag": "nouveausdk",
+   "rawJson": {
+    "content": {
+     "collection": {
+      "limit": 20,
+      "offset": 0,
+      "size": 1
+     },
+     "entries": [
+      {
+       "album": {
+        "title": "Album 9"
+       },
+       "artist": {
+        "id": [
+         "nouveau",
+         "artist",
+         "A9"
+        ],
+        "title": "Theo Marsh"
+       },
+       "duration": 200,
+       "explicit": false,
+       "id": [
+        "nouveau",
+        "track",
+        "9"
+       ],
+       "images": [
+        {
+         "size": "large",
+         "type": "cover",
+         "url": "https://m.media-amazon.com/images/I/essai9.jpg"
+        }
+       ],
+       "streams": [
+        {
+         "codec": {
+          "bitdepth": 16,
+          "bitrate": 850,
+          "channels": 2,
+          "distribution": "download",
+          "name": "flac",
+          "samplerate": 44100
+         },
+         "quality": "hd",
+         "type": "audio"
+        }
+       ],
+       "title": "Room 12",
+       "url": "https://jeton-secret.exemple.invalid/nouveau/track/9/jetonB"
+      }
+     ],
+     "pagination": {}
+    },
+    "images": [
+     {
+      "size": "large",
+      "type": "cover",
+      "url": "https://exemple.invalid/refusee.jpg"
+     }
+    ],
+    "title": "Sélection",
+    "url": "https://jeton-secret.exemple.invalid/nouveausdk/playlist/77",
+    "id": [
+     "nouveausdk",
+     "playlist",
+     "77"
+    ]
+   },
+   "routeType": 1,
+   "title": "Sélection"
+  },
+  {
+   "coverUrl": "",
+   "favoriteAt": 1766500000000,
+   "favoriteType": "playlist",
+   "fromType": 0,
+   "itemId": "3",
+   "navigation": {},
+   "platformTag": "local",
+   "rawJson": {},
+   "routeType": 1,
+   "title": "Playlist du lecteur"
+  }
+ ],
+ "album": [
+  {
+   "coverUrl": "https://m.media-amazon.com/images/I/liste3.jpg",
+   "favoriteAt": 1766650000000,
+   "favoriteType": "album",
+   "fromType": 11,
+   "itemId": "B0ALBUM001",
+   "navigation": {
+    "detailUrl": "https://jeton-secret.exemple.invalid/amazon/album/B0ALBUM001"
+   },
+   "platformTag": "amazon",
+   "rawJson": {
+    "content": {
+     "collection": {
+      "limit": 20,
+      "offset": 0,
+      "size": 12
+     },
+     "entries": [
+      {
+       "album": {
+        "title": "Album B0LISTE005"
+       },
+       "artist": {
+        "id": [
+         "amazon",
+         "artist",
+         "AB0LISTE005"
+        ],
+        "title": "The Halden Line"
+       },
+       "duration": 200,
+       "explicit": false,
+       "id": [
+        "amazon",
+        "track",
+        "B0LISTE005"
+       ],
+       "images": [
+        {
+         "size": "large",
+         "type": "cover",
+         "url": "https://m.media-amazon.com/images/I/essaiB0LISTE005.jpg"
+        }
+       ],
+       "streams": [
+        {
+         "codec": {
+          "bitdepth": 16,
+          "bitrate": 850,
+          "channels": 2,
+          "distribution": "download",
+          "name": "flac",
+          "samplerate": 44100
+         },
+         "quality": "hd",
+         "type": "audio"
+        }
+       ],
+       "title": "Paper Moons",
+       "url": "https://jeton-secret.exemple.invalid/amazon/track/B0LISTE005/jetonB"
+      }
+     ],
+     "pagination": {}
+    },
+    "images": [
+     {
+      "size": "large",
+      "type": "cover",
+      "url": "https://m.media-amazon.com/images/I/liste3.jpg"
+     }
+    ],
+    "title": "Winter Radio",
+    "url": "https://jeton-secret.exemple.invalid/amazon/album/B0ALBUM001",
+    "id": [
+     "amazon",
+     "album",
+     "B0ALBUM001"
+    ],
+    "artist": {
+     "title": "The Halden Line"
+    }
+   },
+   "routeType": 1,
+   "title": "Winter Radio"
+  },
+  {
+   "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/essai2/300x300bb.jpg",
+   "favoriteAt": 1766640000000,
+   "favoriteType": "album",
+   "fromType": 31,
+   "itemId": "1000",
+   "navigation": {},
+   "platformTag": "applemusicsdks",
+   "rawJson": {
+    "attributes": {
+     "artistName": "Kémia",
+     "artwork": {
+      "height": 3000,
+      "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/a.jpg/{w}x{h}bb.jpg",
+      "width": 3000
+     },
+     "isComplete": true,
+     "name": "Les Heures claires",
+     "playParams": {
+      "id": "1000",
+      "isLibrary": false,
+      "kind": "album",
+      "reporting": false
+     },
+     "trackCount": 14
+    },
+    "id": "1000",
+    "relationships": {
+     "tracks": {
+      "data": [
+       {
+        "attributes": {
+         "albumName": "Les Heures claires",
+         "artistName": "Kémia",
+         "artwork": {
+          "bgColor": "101010",
+          "height": 3000,
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/t1.jpg/{w}x{h}bb.jpg",
+          "width": 3000
+         },
+         "discNumber": 1,
+         "durationInMillis": 326733,
+         "name": "Première heure",
+         "playParams": {
+          "id": "1001",
+          "isLibrary": false,
+          "kind": "song",
+          "reporting": false
+         },
+         "trackCount": 0,
+         "trackNumber": 1,
+         "url": "https://music.apple.com/fr/album/essai/1001"
+        },
+        "href": "/v1/catalog/fr/songs/1001?l=fr-FR",
+        "id": "1001",
+        "type": "songs"
+       },
+       {
+        "attributes": {
+         "albumName": "Les Heures claires",
+         "artistName": "Kémia",
+         "artwork": {
+          "bgColor": "101010",
+          "height": 3000,
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/essai/t2.jpg/{w}x{h}bb.jpg",
+          "width": 3000
+         },
+         "discNumber": 1,
+         "durationInMillis": 375760,
+         "name": "Seconde heure",
+         "playParams": {
+          "id": "1002",
+          "isLibrary": false,
+          "kind": "song",
+          "reporting": false
+         },
+         "trackCount": 0,
+         "trackNumber": 2,
+         "url": "https://music.apple.com/fr/album/essai/1002"
+        },
+        "href": "/v1/catalog/fr/songs/1002?l=fr-FR",
+        "id": "1002",
+        "type": "songs"
+       }
+      ],
+      "href": "/v1/catalog/fr/albums/1000/tracks"
+     }
+    },
+    "type": "albums"
+   },
+   "routeType": 0,
+   "title": "Les Heures claires",
+   "subtitle": "Kémia"
+  }
+ ],
+ "artist": [
+  {
+   "coverUrl": "https://m.media-amazon.com/images/I/liste4.jpg",
+   "favoriteAt": 1766630000000,
+   "favoriteType": "artist",
+   "fromType": 11,
+   "itemId": "B0ARTISTE1",
+   "navigation": {
+    "detailUrl": "https://jeton-secret.exemple.invalid/amazon/artist/B0ARTISTE1"
+   },
+   "platformTag": "amazon",
+   "rawJson": {
+    "content": {
+     "collection": {
+      "limit": 20,
+      "offset": 0,
+      "size": 1
+     },
+     "entries": [
+      {
+       "title": "Undertow",
+       "id": [
+        "amazon",
+        "album",
+        "B0ALBUM009"
+       ],
+       "url": "https://jeton-secret.exemple.invalid/amazon/album/B0ALBUM009"
+      }
+     ],
+     "pagination": {}
+    },
+    "images": [
+     {
+      "size": "large",
+      "type": "cover",
+      "url": "https://m.media-amazon.com/images/I/liste4.jpg"
+     }
+    ],
+    "title": "Sable Coast",
+    "url": "https://jeton-secret.exemple.invalid/amazon/artist/B0ARTISTE1",
+    "id": [
+     "amazon",
+     "artist",
+     "B0ARTISTE1"
+    ]
+   },
+   "routeType": 1,
+   "title": "Sable Coast"
+  }
+ ]
+}

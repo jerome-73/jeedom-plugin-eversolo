@@ -1,0 +1,1 @@
+{"inputIndex":1,"outputIndex":1,"inputData":[{"tag":"XMOS","name":"Lecteur interne"},{"tag":"BT","name":"Bluetooth"},{"tag":"SPDIF","name":"Optique"}],"outputData":[{"tag":"XLR","name":"XLR","enable":1},{"tag":"HDMI","name":"HDMI","enable":0},{"tag":"RCA","name":"RCA","enable":1}]}

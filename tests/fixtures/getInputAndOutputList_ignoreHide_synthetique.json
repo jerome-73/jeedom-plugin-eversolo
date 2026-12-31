@@ -1,0 +1,92 @@
+{
+ "status": 200,
+ "isSupportHideInput": true,
+ "hideInputTag": "[]",
+ "inputIndex": 1,
+ "outputIndex": 1,
+ "inputData": [
+  {
+   "name": "Lecteur interne",
+   "historyName": "Lecteur interne",
+   "tag": "XMOS",
+   "isEdit": false,
+   "index": 0
+  },
+  {
+   "name": "Entrée Bluetooth",
+   "historyName": "Entrée Bluetooth",
+   "tag": "BT",
+   "isEdit": true,
+   "index": 1
+  },
+  {
+   "name": "Entrée USB-B",
+   "historyName": "Entrée USB-B",
+   "tag": "USB",
+   "isEdit": true,
+   "index": 2
+  },
+  {
+   "name": "Entrée Optique 1",
+   "historyName": "Entrée Optique 1",
+   "tag": "SPDIF",
+   "isEdit": true,
+   "index": 3
+  },
+  {
+   "name": "Entrée Optique 2",
+   "historyName": "Entrée Optique 2",
+   "tag": "SPDIF1",
+   "isEdit": true,
+   "index": 4
+  },
+  {
+   "name": "Entrée Coaxiale 1",
+   "historyName": "Entrée Coaxiale 1",
+   "tag": "RCA",
+   "isEdit": true,
+   "index": 5
+  },
+  {
+   "name": "Entrée Coaxiale 2",
+   "historyName": "Entrée Coaxiale 2",
+   "tag": "RCA0",
+   "isEdit": true,
+   "index": 6
+  },
+  {
+   "name": "Entrée ARC",
+   "historyName": "Entrée ARC",
+   "tag": "EARC",
+   "isEdit": true,
+   "index": 7
+  },
+  {
+   "name": "RCA 1 In",
+   "historyName": "RCA 1 In",
+   "tag": "RCA_A",
+   "isEdit": true,
+   "index": 8
+  },
+  {
+   "name": "RCA 2 In",
+   "historyName": "RCA 2 In",
+   "tag": "RCA_A2",
+   "isEdit": true,
+   "index": 9
+  },
+  {
+   "name": "Entrée XLR",
+   "historyName": "Entrée XLR",
+   "tag": "XLR_A",
+   "isEdit": true,
+   "index": 10
+  }
+ ],
+ "outputData": [
+  {
+   "name": "XLR",
+   "tag": "XLR"
+  }
+ ]
+}

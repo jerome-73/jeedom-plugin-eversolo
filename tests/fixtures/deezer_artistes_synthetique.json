@@ -1,0 +1,21 @@
+{
+ "data": [
+  {
+   "id": 90,
+   "name": "Collectif Lagune",
+   "picture_medium": "https://cdn-images.dzcdn.net/images/cover/00000000000000000000000000000000/250x250-000000-80-0-0.jpg",
+   "nb_album": 3,
+   "nb_fan": 12,
+   "type": "artist"
+  },
+  {
+   "id": 91,
+   "name": "Marée Haute",
+   "picture_medium": "https://exemple.invalid/a.jpg",
+   "nb_album": 1,
+   "nb_fan": 0,
+   "type": "artist"
+  }
+ ],
+ "total": 2
+}

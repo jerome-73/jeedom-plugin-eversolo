@@ -1,0 +1,22 @@
+{
+ "status": 200,
+ "currentIndex": 0,
+ "url": "/SystemSettings/playSettings/setReplaygain?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "Off",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "Track",
+   "itemDescription": ""
+  },
+  {
+   "index": 2,
+   "title": "Album",
+   "itemDescription": ""
+  }
+ ]
+}

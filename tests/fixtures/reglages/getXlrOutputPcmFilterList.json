@@ -1,0 +1,42 @@
+{
+ "status": 200,
+ "currentIndex": 0,
+ "url": "/SystemSettings/audioSettings/xlrOutputOption/setPcmFilter?index=",
+ "data": [
+  {
+   "index": 0,
+   "title": "Phase minimale",
+   "itemDescription": ""
+  },
+  {
+   "index": 1,
+   "title": "Apodisation de phase linéaire",
+   "itemDescription": ""
+  },
+  {
+   "index": 2,
+   "title": "Décrochage rapide de phase linéaire",
+   "itemDescription": ""
+  },
+  {
+   "index": 3,
+   "title": "Décrochage lent de phase linéaire",
+   "itemDescription": ""
+  },
+  {
+   "index": 4,
+   "title": "Décrochage rapide de phase minimale",
+   "itemDescription": ""
+  },
+  {
+   "index": 5,
+   "title": "Décrochage lent de phase minimale",
+   "itemDescription": ""
+  },
+  {
+   "index": 6,
+   "title": "Décrochage lent de phase minimale faible dispersion",
+   "itemDescription": ""
+  }
+ ]
+}

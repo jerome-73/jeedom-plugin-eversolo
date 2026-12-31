@@ -1,0 +1,106 @@
+{
+ "status": 200,
+ "items": [
+  {
+   "title": "Caractéristiques du filtre DAC",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagXLROutputDacFilter",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/getXlrOutputPcmFilterList",
+   "itemDescription": "",
+   "selectTitle": "Phase minimale"
+  },
+  {
+   "title": "Equilibre du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagXlrRcaGlobalBalanceVolume",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/setXlrRcaGlobalBalanceVolume?index=",
+   "startTitle": "15 dB",
+   "endTitle": "15 dB",
+   "currentTitle": "0 dB",
+   "currentProgress": 150,
+   "maxProgress": 300,
+   "itemDescription": "",
+   "selectTitle": "0 dB"
+  },
+  {
+   "title": "Volume de démarrage",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagXLROutputBootVolume",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/getAnalogOutputBootVolumeList",
+   "itemDescription": "",
+   "selectTitle": "-60 dB"
+  },
+  {
+   "title": "Niveau de Volume",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagXLROutputStupVolume",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/getXlrOutputStupVolumeList",
+   "itemDescription": "",
+   "selectTitle": "1 dB"
+  },
+  {
+   "title": "Protection du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagXlrRcaVolumeSafe",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/setXlrRcaVolumeSafe?index=",
+   "startTitle": "-80 dB",
+   "endTitle": "-20 dB",
+   "currentTitle": "-20 dB",
+   "currentProgress": 60,
+   "maxProgress": 60,
+   "itemDescription": "",
+   "selectTitle": "Off",
+   "itemSettings": {
+    "title": "",
+    "icon": "",
+    "option": 0,
+    "tag": "SettingsItemTagXlrRcaVolumeSafeEnable",
+    "isShowTips": "",
+    "contentTips": "",
+    "url": "/SystemSettings/audioSettings/xlrOutputOption/setEnableXlrRcaVolumeSafe?switch=",
+    "switchStatus": false,
+    "isLastList": false,
+    "itemDescription": ""
+   }
+  },
+  {
+   "title": "Limite du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagXlrRcaVolumeLimit",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/setXlrRcaVolumeLimit?index=",
+   "startTitle": "-80 dB",
+   "endTitle": "0 dB",
+   "currentTitle": "-7 dB",
+   "currentProgress": 73,
+   "maxProgress": 80,
+   "itemDescription": "",
+   "selectTitle": "-7 dB"
+  },
+  {
+   "title": "Mode de transfert du Volume",
+   "icon": "",
+   "option": 0,
+   "tag": "SettingsItemTagXLRRCAVolumePassthrough",
+   "isSwitchOpenHint": true,
+   "contentTips": "Le système va donner le volume maximal et ne peut s'ajuster.\n Etes-vous certain de vouloir l'activer?",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/setXLRRCAVolumPassthrough?switch=",
+   "switchStatus": false,
+   "itemDescription": "Le volume de sortie maximum du système ne peut être ajusté"
+  },
+  {
+   "title": "Polarité du port XLR",
+   "icon": "",
+   "option": 5,
+   "tag": "SettingsItemTagXlrDacPolar",
+   "url": "/SystemSettings/audioSettings/xlrOutputOption/getXlrDacPolarList",
+   "selectTitle": "Normale",
+   "itemDescription": ""
+  }
+ ]
+}

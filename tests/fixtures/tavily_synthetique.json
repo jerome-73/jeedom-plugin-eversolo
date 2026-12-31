@@ -1,0 +1,90 @@
+{
+ "qobuz": [
+  {
+   "title": "Lagune - Autre chose - Qobuz",
+   "url": "https://www.qobuz.com/fr-fr/interpreter/lagune/download-streaming-albums",
+   "content": "x",
+   "score": 0.9
+  },
+  {
+   "title": "Les heures claires (Live), Collectif Lagune - Qobuz",
+   "url": "https://www.qobuz.com/us-en/album/les-heures-claires-live-collectif-lagune/live0live0",
+   "content": "x",
+   "score": 0.9
+  },
+  {
+   "title": "Les heures claires - Collectif Lagune - Qobuz",
+   "url": "https://www.qobuz.com/gb-en/album/les-heures-claires-collectif-lagune/xk3tk5ab12cd",
+   "content": "x",
+   "score": 0.8
+  },
+  {
+   "title": "Les heures claires - Karaoke Collectif Lagune",
+   "url": "https://www.qobuz.com/fr-fr/album/les-heures-claires-karaoke-collectif-lagune/karaoke0001",
+   "content": "x",
+   "score": 0.8
+  },
+  {
+   "title": "Les heures claires, Orchestre Inconnu",
+   "url": "https://www.qobuz.com/fr-fr/album/les-heures-claires-orchestre-inconnu/autre000001",
+   "content": "x",
+   "score": 0.7
+  }
+ ],
+ "soundcloud": [
+  {
+   "title": "Aube sur le port",
+   "url": "https://soundcloud.com/essai/titre?utm=1",
+   "content": "x",
+   "score": 0.9
+  },
+  {
+   "title": "Collectif Lagune",
+   "url": "https://soundcloud.com/essai",
+   "content": "x",
+   "score": 0.8
+  },
+  {
+   "title": "Fin de soirée",
+   "url": "https://soundcloud.com/essai/sets/playlist",
+   "content": "x",
+   "score": 0.8
+  },
+  {
+   "title": "Doublon",
+   "url": "https://m.soundcloud.com/Essai/titre",
+   "content": "x",
+   "score": 0.7
+  },
+  {
+   "title": "Recherche",
+   "url": "https://soundcloud.com/search/sounds?q=x",
+   "content": "x",
+   "score": 0.7
+  },
+  {
+   "title": "Tous les titres",
+   "url": "https://soundcloud.com/essai/tracks",
+   "content": "x",
+   "score": 0.7
+  },
+  {
+   "title": "Longue session",
+   "url": "https://soundcloud.com/essai/long",
+   "content": "x",
+   "score": 0.6
+  },
+  {
+   "title": "Refusé",
+   "url": "https://soundcloud.com/essai/refuse",
+   "content": "x",
+   "score": 0.6
+  },
+  {
+   "title": "Privé",
+   "url": "https://soundcloud.com/essai/prive",
+   "content": "x",
+   "score": 0.5
+  }
+ ]
+}

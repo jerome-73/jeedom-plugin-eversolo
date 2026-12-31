@@ -1,0 +1,21 @@
+{
+ "status": "200",
+ "eqSourceList": [
+  {
+   "id": 12,
+   "eqId": 2,
+   "name": "Sortie OPT/COAX",
+   "enable": false,
+   "sourceType": "SPDIFOUT",
+   "configName": "Config 1"
+  },
+  {
+   "id": 13,
+   "eqId": 2,
+   "name": "USB DAC",
+   "enable": false,
+   "sourceType": "USBOUT",
+   "configName": "Config 1"
+  }
+ ]
+}

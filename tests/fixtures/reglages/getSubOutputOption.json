@@ -1,0 +1,82 @@
+{
+ "status": 200,
+ "items": [
+  {
+   "title": "Sortie caisson de basses",
+   "icon": "",
+   "option": 0,
+   "tag": "SettingsItemTagSubSwitchEnable",
+   "contentTips": "",
+   "url": "/SystemSettings/audioSettings/subOutputOption/setSubSwitchEnable?switch=",
+   "switchStatus": false,
+   "itemDescription": ""
+  },
+  {
+   "title": "Mode",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSubOutputMode",
+   "url": "/SystemSettings/audioSettings/subOutputOption/getSubOutputMode",
+   "itemDescription": "",
+   "selectTitle": "Mode stéréo"
+  },
+  {
+   "title": "Niveau",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagSubOutputVolumeOffset",
+   "url": "/SystemSettings/audioSettings/subOutputOption/setSubOutputVolumeOffset?index=",
+   "startTitle": "-15 dB",
+   "endTitle": "15 dB",
+   "currentTitle": "0 dB",
+   "currentProgress": 30,
+   "maxProgress": 60,
+   "itemDescription": "",
+   "selectTitle": "0 dB"
+  },
+  {
+   "title": "Point de croisement",
+   "icon": "",
+   "option": 3,
+   "tag": "SettingsItemTagSubOutputCrossoverFrequency",
+   "url": "/SystemSettings/audioSettings/subOutputOption/setSubOutputCrossoverFrequency?index=%s&type=%s",
+   "crossoverObj": {
+    "startTitle": "40Hz",
+    "endTitle": "500Hz",
+    "currentTitle": "Point de croisement:80Hz",
+    "currentProgress": 40,
+    "maxProgress": 460
+   },
+   "hpCrossoverObj": {
+    "startTitle": "10Hz",
+    "endTitle": "70Hz",
+    "currentTitle": "HPF pour caisson de basses:10 Hz",
+    "currentProgress": 0,
+    "maxProgress": 60
+   },
+   "itemDescription": "Veuillez régler le point de croisement �  10–20 Hz en dessous de celui du caisson de basses lui-même"
+  },
+  {
+   "title": "Délai du caisson de basses",
+   "option": 3,
+   "tag": "SettingsItemTagSubOutputSubwooferDelay",
+   "url": "/SystemSettings/audioSettings/subOutputOption/setSubOutputSubwooferDelay?unit=%s&mainDistance=%s&subDistance=%s&type=%s",
+   "selectTitle": "0.0ms",
+   "unit": 0,
+   "mainDistance": 300,
+   "subDistance": 300,
+   "mainDelayStr": "Enceinte principale: délai de 0.0ms, distance de 300cm",
+   "subDelayStr": "Caisson de basses: délai de 0.0ms, distance de 300cm",
+   "itemDescription": ""
+  },
+  {
+   "title": "Phase",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSubOutputInvert",
+   "url": "/SystemSettings/audioSettings/subOutputOption/getSubOutputInvert",
+   "itemDescription": "",
+   "selectTitle": "0°"
+  }
+ ]
+}

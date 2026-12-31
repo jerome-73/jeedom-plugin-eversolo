@@ -1,0 +1,126 @@
+{
+ "status": 200,
+ "items": [
+  {
+   "title": "Mode de sortie",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSpdifOutputMode",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/getSpdifOutputModeList",
+   "itemDescription": "",
+   "selectTitle": "Bypass"
+  },
+  {
+   "title": "DSD audio",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSpdifOutputDSD",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/getSpdifOutputDSDList",
+   "itemDescription": "",
+   "selectTitle": "D2P (DSD to PCM)"
+  },
+  {
+   "title": "Max sample rate output",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSpdifOutputpcm",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/getSpdifOutputPCMList",
+   "itemDescription": "",
+   "selectTitle": "192kHz"
+  },
+  {
+   "title": "Profondeur de bits de sortie maximale",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSpdifOutputBitDepth",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/getSpdifOutputBitDepthList",
+   "itemDescription": "",
+   "selectTitle": "24 bit"
+  },
+  {
+   "title": "Continuous output",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagSpdifOutputContinuous",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/getSpdifOutputContinuouList",
+   "itemDescription": "Keep digital output active during pause or track change to prevent DAC relocking",
+   "selectTitle": "Off"
+  },
+  {
+   "title": "Sample rate switch latency",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagSpdifOutputSwitchLatency",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/setSpdifOutputSwitchLatency?index=",
+   "startTitle": "0",
+   "endTitle": "3000",
+   "currentTitle": "0 ms",
+   "currentProgress": 0,
+   "maxProgress": 3000,
+   "itemDescription": "Setting the sampling rate switching delay can prevent noise from occurring when the sampling rate is changed for external SPDIF",
+   "selectTitle": "0 ms"
+  },
+  {
+   "title": "Protection du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagSPDIFVolumeSafe",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/setSPDIFVolumeSafe?index=",
+   "startTitle": "-80 dB",
+   "endTitle": "-20 dB",
+   "currentTitle": "-50 dB",
+   "currentProgress": 30,
+   "maxProgress": 60,
+   "itemDescription": "",
+   "selectTitle": "Off",
+   "itemSettings": {
+    "title": "",
+    "icon": "",
+    "option": 0,
+    "tag": "SettingsItemTagSPDIFVolumeSafeEnable",
+    "isShowTips": "",
+    "contentTips": "",
+    "url": "/SystemSettings/audioSettings/SpdifOutputOption/setEnableSPDIFVolumeSafe?switch=",
+    "switchStatus": false,
+    "isLastList": false,
+    "itemDescription": ""
+   }
+  },
+  {
+   "title": "Limite du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagSPDIFVolumeLimit",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/setSPDIFVolumeLimit?index=",
+   "startTitle": "-80 dB",
+   "endTitle": "0 dB",
+   "currentTitle": "0 dB",
+   "currentProgress": 80,
+   "maxProgress": 80,
+   "itemDescription": "",
+   "selectTitle": "0 dB"
+  },
+  {
+   "title": "Mode de transfert du Volume",
+   "icon": "",
+   "option": 0,
+   "tag": "SettingsItemTagSPDIFVolumePassthrough",
+   "isSwitchOpenHint": true,
+   "contentTips": "Le système va donner le volume maximal et ne peut s'ajuster.\n Etes-vous certain de vouloir l'activer?",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/setSPDIFVolumPassthrough?switch=",
+   "switchStatus": false,
+   "itemDescription": "Le volume de sortie maximum du système ne peut être ajusté"
+  },
+  {
+   "title": "Compensation d'horloge",
+   "icon": "",
+   "option": 0,
+   "tag": "SettingsItemTagSpdifClockCompensation",
+   "isSwitchOpenHint": false,
+   "contentTips": "",
+   "url": "/SystemSettings/audioSettings/SpdifOutputOption/setSPDIFClockCompensation?switch=",
+   "switchStatus": true,
+   "itemDescription": "Optimiser la précision de l'horloge pour une meilleure stabilité de lecture"
+  }
+ ]
+}

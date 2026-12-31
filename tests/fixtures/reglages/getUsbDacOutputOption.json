@@ -1,0 +1,106 @@
+{
+ "status": 200,
+ "items": [
+  {
+   "title": "Controle du volume",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagUsbDacOutputVolume",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/getUsbDacOutputVolumeList",
+   "itemDescription": "",
+   "selectTitle": "Suivre les paramètres du système"
+  },
+  {
+   "title": "DSD audio",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagUsbDacOutputDSD",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/getUsbDacOutputDSDList",
+   "itemDescription": "",
+   "selectTitle": "DOP (DSD over PCM)"
+  },
+  {
+   "title": "Taux d'échantillonnage maximal du PCM",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagUsbDacPcmOutput",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/getUsbDacPcmOutputList",
+   "itemDescription": "Effectif uniquement lorsque la source d'entrée est le lecteur interne",
+   "selectTitle": "Auto"
+  },
+  {
+   "title": "Prise en charge maximal du DSD",
+   "icon": "",
+   "option": 1,
+   "tag": "SettingsItemTagUsbDacDsdOutput",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/getUsbDacDsdOutputList",
+   "itemDescription": "Effectif uniquement lorsque la source d'entrée est le lecteur interne",
+   "selectTitle": "Auto"
+  },
+  {
+   "title": "Sample rate switch latency",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagUsbDacOutputSwitchLatency",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/setUsbDacOutputSwitchLatency?index=",
+   "startTitle": "0",
+   "endTitle": "3000",
+   "currentTitle": "0 ms",
+   "currentProgress": 0,
+   "maxProgress": 3000,
+   "itemDescription": "Setting a sample rate switch latency helps to prevent the pop noise on the external DACs via USB DAC port when changes the sample rate",
+   "selectTitle": "0 ms"
+  },
+  {
+   "title": "Protection du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagUSBVolumeSafe",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/setUSBVolumeSafe?index=",
+   "startTitle": "-80 dB",
+   "endTitle": "-20 dB",
+   "currentTitle": "-50 dB",
+   "currentProgress": 30,
+   "maxProgress": 60,
+   "itemDescription": "",
+   "selectTitle": "Off",
+   "itemSettings": {
+    "title": "",
+    "icon": "",
+    "option": 0,
+    "tag": "SettingsItemTagUSBVolumeSafeEnable",
+    "isShowTips": "",
+    "contentTips": "",
+    "url": "/SystemSettings/audioSettings/UsbDacOutputOption/setEnableUSBVolumeSafe?switch=",
+    "switchStatus": false,
+    "isLastList": false,
+    "itemDescription": ""
+   }
+  },
+  {
+   "title": "Limite du volume",
+   "icon": "",
+   "option": 7,
+   "tag": "SettingsItemTagUSBVolumeLimit",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/setUSBVolumeLimit?index=",
+   "startTitle": "-80 dB",
+   "endTitle": "0 dB",
+   "currentTitle": "0 dB",
+   "currentProgress": 80,
+   "maxProgress": 80,
+   "itemDescription": "",
+   "selectTitle": "0 dB"
+  },
+  {
+   "title": "Mode de transfert du Volume",
+   "icon": "",
+   "option": 0,
+   "tag": "SettingsItemTagUSBVolumePassthrough",
+   "isSwitchOpenHint": true,
+   "contentTips": "Le système va donner le volume maximal et ne peut s'ajuster.\n Etes-vous certain de vouloir l'activer?",
+   "url": "/SystemSettings/audioSettings/UsbDacOutputOption/setUSBVolumPassthrough?switch=",
+   "switchStatus": false,
+   "itemDescription": "Le volume de sortie maximum du système ne peut être ajusté"
+  }
+ ]
+}

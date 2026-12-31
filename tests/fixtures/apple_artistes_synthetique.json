@@ -1,0 +1,19 @@
+{
+ "resultCount": 2,
+ "results": [
+  {
+   "wrapperType": "artist",
+   "artistType": "Artist",
+   "artistName": "Artiste Essai",
+   "artistId": 77,
+   "primaryGenreName": "Pop"
+  },
+  {
+   "wrapperType": "artist",
+   "artistType": "Artist",
+   "artistName": "Autre artiste",
+   "artistId": 78,
+   "primaryGenreName": "Rock"
+  }
+ ]
+}
